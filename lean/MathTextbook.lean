@@ -1,1 +1,4 @@
 import MathTextbook.Vol1.Ch01_Sec01_SetsLogic
+import MathTextbook.Vol1.Ch01_Sec02_WellDefined
+import MathTextbook.Vol1.Ch01_Sec03_AxiomOfChoice
+import MathTextbook.Vol1.Ch01_Sec04_Cardinality

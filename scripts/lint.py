@@ -219,22 +219,22 @@ def main() -> int:
             errors.append(f"[lean-ref] '{pid}' references missing file '{lean_file}' (line {line})")
             continue
         ltext = lp.read_text(encoding="utf-8")
+        lines = ltext.splitlines()
         begin_tag = f"-- @begin:{lean_id}"
         end_tag = f"-- @end:{lean_id}"
-        bcount = ltext.count(begin_tag)
-        ecount = ltext.count(end_tag)
-        if bcount != 1:
-            errors.append(f"[lean-ref] Expected exactly 1 '{begin_tag}' in {lean_file}, found {bcount}")
+        b_indices = [i for i, ln in enumerate(lines) if ln.strip() == begin_tag]
+        e_indices = [i for i, ln in enumerate(lines) if ln.strip() == end_tag]
+        if len(b_indices) != 1:
+            errors.append(f"[lean-ref] Expected exactly 1 '{begin_tag}' in {lean_file}, found {len(b_indices)}")
             continue
-        if ecount != 1:
-            errors.append(f"[lean-ref] Expected exactly 1 '{end_tag}' in {lean_file}, found {ecount}")
+        if len(e_indices) != 1:
+            errors.append(f"[lean-ref] Expected exactly 1 '{end_tag}' in {lean_file}, found {len(e_indices)}")
             continue
-        bpos = ltext.index(begin_tag) + len(begin_tag)
-        epos = ltext.index(end_tag)
-        if epos <= bpos:
+        bidx, eidx = b_indices[0], e_indices[0]
+        if eidx <= bidx:
             errors.append(f"[lean-ref] '{end_tag}' appears before '{begin_tag}' in {lean_file}")
             continue
-        snippet = ltext[bpos:epos].strip()
+        snippet = "\n".join(lines[bidx + 1 : eidx]).strip()
         if not snippet:
             errors.append(f"[lean-ref] Empty Lean snippet for '{lean_id}' in {lean_file}")
         cleaned = strip_lean_comments(snippet)

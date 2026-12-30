@@ -4,23 +4,46 @@
 // =========================================================================
 
 #let extract-lean-snippet(lean-file, lean-id) = {
-  let raw-text = read("/" + lean-file)
+  let raw-text = read("/" + lean-file).replace("\r\n", "\n")
   let begin-marker = "-- @begin:" + lean-id
   let end-marker = "-- @end:" + lean-id
-  let parts = raw-text.split(begin-marker)
+  let lines = raw-text.split("\n")
+  let start-idx = none
+  let end-idx = none
+  for (i, line) in lines.enumerate() {
+    let trimmed = line.trim()
+    if trimmed == begin-marker {
+      assert(
+        start-idx == none,
+        message: "Duplicate Lean begin marker: "
+          + begin-marker
+          + " in "
+          + lean-file,
+      )
+      start-idx = i + 1
+    } else if trimmed == end-marker {
+      assert(
+        end-idx == none,
+        message: "Duplicate Lean end marker: "
+          + end-marker
+          + " in "
+          + lean-file,
+      )
+      end-idx = i
+    }
+  }
   assert(
-    parts.len() == 2,
-    message: "Lean begin marker missing or duplicated: "
-      + begin-marker
+    start-idx != none,
+    message: "Lean begin marker missing: " + begin-marker + " in " + lean-file,
+  )
+  assert(
+    end-idx != none and end-idx > start-idx,
+    message: "Lean end marker missing or invalid: "
+      + end-marker
       + " in "
       + lean-file,
   )
-  let inner-parts = parts.at(1).split(end-marker)
-  assert(
-    inner-parts.len() >= 2,
-    message: "Lean end marker missing: " + end-marker + " in " + lean-file,
-  )
-  inner-parts.at(0).trim()
+  lines.slice(start-idx, end-idx).join("\n").trim()
 }
 
 #let _math-box(
@@ -45,9 +68,6 @@
         #html.elem("span", attrs: (class: "math-box__kind"))[#full-label]
         #if title != none {
           html.elem("span", attrs: (class: "math-box__title"))[#title]
-        }
-        #if id != none {
-          html.elem("span", attrs: (class: "math-box__id"))[#id]
         }
       ]
       #html.elem("div", attrs: (class: "math-box__body"))[#body]
@@ -204,34 +224,34 @@
         #html.elem("span")[#header-title]
         #html.elem("span", attrs: (
           class: "proof4__lean-ref",
-        ))[Lean 4 Verified · #effective-lean-id]
+        ))[Lean 4 Verified]
       ]
       #_proof-layer(
         "proof-layer--lv0",
         "Lv.0",
-        "直観・発想（なぜ成り立つか）",
+        "直観・発想",
         intuition,
       )
       #_proof-layer(
         "proof-layer--lv1",
         "Lv.1",
-        "標準証明（大学教科書レベル）",
+        "標準証明",
         standard,
       )
       #_proof-layer(
         "proof-layer--lv2",
         "Lv.2",
-        "徹底詳細証明（論理ステップ省略なし）",
+        "徹底詳細証明",
         detailed,
       )
       #_proof-layer(
         "proof-layer--lv3",
         "Lv.3",
-        "Lean 4 形式証明（機械検証済み）",
+        "Lean 4 形式証明",
       )[
         #html.elem("div", attrs: (
           class: "lean-meta",
-        ))[Source: #lean-file :: #effective-lean-id]
+        ))[Source: #lean-file]
         #raw(snippet, lang: "lean", block: true)
         #if lean-note != none {
           html.elem("div", attrs: (class: "lean-note"))[#lean-note]
@@ -302,9 +322,6 @@
         #html.elem("span", attrs: (class: "math-box__kind"))[#full-label]
         #if title != none {
           html.elem("span", attrs: (class: "math-box__title"))[#title]
-        }
-        #if id != none {
-          html.elem("span", attrs: (class: "math-box__id"))[#id]
         }
       ]
       #html.elem("div", attrs: (class: "math-box__body"))[

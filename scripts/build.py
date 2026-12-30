@@ -26,7 +26,37 @@ SECTIONS = [
         "src": "book/src/vol1/ch01/sec01.typ",
         "notes": "notes/vol1/ch01/sec01.md",
         "out": "vol1/ch01/sec01.html",
-        "description": "論理・量化子・集合演算・写像・像と逆像・単射/全射/全単射と逆写像。全 8 定理・命題に 4 層証明（発想→標準→詳細→Lean 4）を完備。",
+        "description": "論理・量化子・集合演算・写像・像と逆像・単射/全射/全単射と逆写像。全 8 定理・命題に 4 層証明（Lean 4 検証済み）。",
+    },
+    {
+        "vol": "第1巻 群論入門",
+        "chapter": "第1章 集合論",
+        "code": "1.2",
+        "title": "well-defined と自然な対象",
+        "src": "book/src/vol1/ch01/sec02.typ",
+        "notes": "notes/vol1/ch01/sec02.md",
+        "out": "vol1/ch01/sec02.html",
+        "description": "同値関係・商集合の普遍性・写像の標準分解・カリー化と自然性。全 4 定理・命題に 4 層証明（Lean 4 検証済み）。",
+    },
+    {
+        "vol": "第1巻 群論入門",
+        "chapter": "第1章 集合論",
+        "code": "1.3",
+        "title": "選択公理とツォルンの補題",
+        "src": "book/src/vol1/ch01/sec03.typ",
+        "notes": "notes/vol1/ch01/sec03.md",
+        "out": "vol1/ch01/sec03.html",
+        "description": "選択公理と切断・半順序と鎖・ツォルンの補題（Lewin の証明）・ハウスドルフの極大原理。全 3 定理・命題に 4 層証明（Lean 4 検証済み）。",
+    },
+    {
+        "vol": "第1巻 群論入門",
+        "chapter": "第1章 集合論",
+        "code": "1.4",
+        "title": "集合の濃度",
+        "src": "book/src/vol1/ch01/sec04.typ",
+        "notes": "notes/vol1/ch01/sec04.md",
+        "out": "vol1/ch01/sec04.html",
+        "description": "対等関係・ベルンシュタインの定理（Knaster–Tarski）・カントールの定理・ℕ×ℕ の可算性。全 4 定理・命題に 4 層証明（Lean 4 検証済み）。",
     },
 ]
 
@@ -314,8 +344,8 @@ def build_index() -> None:
       </p>
       <div class="doc-badges">
         <span class="badge">Typst v0.15+ MathML</span>
-        <span class="badge badge--lean">Lean 4 (Zero sorry)</span>
-        <span class="badge">4 層証明アコーディオン</span>
+        <span class="badge badge--lean">Lean 4 Verified (19/19 · Zero sorry)</span>
+        <span class="badge">第1章 完結（1.1〜1.4）</span>
       </div>
     </header>
 
@@ -335,10 +365,11 @@ def build_index() -> None:
 
     <h2>ロードマップ</h2>
     <ul>
-      <li>第1巻 第1章：<strong>1.1 集合と論理の復習</strong>（公開中）</li>
-      <li>第1巻 第1章：1.2 well-defined と自然な対象（予定）</li>
-      <li>第1巻 第1章：1.3 選択公理とツォルンの補題（予定）</li>
-      <li>第1巻 第1章：1.4 集合の濃度（予定）</li>
+      <li>第1巻 第1章：<strong>1.1 集合と論理の復習</strong>（公開中 · 8 定理/命題）</li>
+      <li>第1巻 第1章：<strong>1.2 well-defined と自然な対象</strong>（公開中 · 4 定理/命題）</li>
+      <li>第1巻 第1章：<strong>1.3 選択公理とツォルンの補題</strong>（公開中 · 3 定理/命題）</li>
+      <li>第1巻 第1章：<strong>1.4 集合の濃度</strong>（公開中 · 4 定理/命題）</li>
+      <li>第1巻 第2章：群の基本（予定）</li>
     </ul>
     """
     page = wrap_page(
@@ -364,11 +395,14 @@ def main() -> int:
     (DIST / "assets").mkdir(parents=True, exist_ok=True)
     shutil.copy2(ROOT / "book" / "assets" / "style.css", DIST / "assets" / "style.css")
 
-    for s in SECTIONS:
+    for idx, s in enumerate(SECTIONS):
         print(f"Building {s['src']} -> dist/{s['out']} ...")
         raw_html = compile_typst_html(typst_bin, s["src"])
         body_html = ensure_h2_ids(extract_body(raw_html))
         toc = extract_toc(body_html)
+
+        depth = len(Path(s["out"]).parts) - 1
+        root_prefix = "../" * depth
 
         notes_path = ROOT / s["notes"]
         if notes_path.is_file():
@@ -384,10 +418,28 @@ def main() -> int:
             </section>
             """
 
+        nav_links: list[str] = []
+        if idx > 0:
+            prev_s = SECTIONS[idx - 1]
+            nav_links.append(
+                f'<a class="section-nav__prev" href="{root_prefix}{prev_s["out"]}">'
+                f'<span class="section-nav__label">← 前の節</span>'
+                f'<span class="section-nav__title">{html.escape(prev_s["code"])} {html.escape(prev_s["title"])}</span>'
+                f"</a>"
+            )
+        if idx + 1 < len(SECTIONS):
+            next_s = SECTIONS[idx + 1]
+            nav_links.append(
+                f'<a class="section-nav__next" href="{root_prefix}{next_s["out"]}">'
+                f'<span class="section-nav__label">次の節 →</span>'
+                f'<span class="section-nav__title">{html.escape(next_s["code"])} {html.escape(next_s["title"])}</span>'
+                f"</a>"
+            )
+        if nav_links:
+            body_html += f'<nav class="section-nav" aria-label="節ナビゲーション">{"".join(nav_links)}</nav>'
+
         out_path = DIST / s["out"]
         out_path.parent.mkdir(parents=True, exist_ok=True)
-        depth = len(Path(s["out"]).parts) - 1
-        root_prefix = "../" * depth
         breadcrumbs = (
             f'<a href="{root_prefix}index.html">ホーム</a> / '
             f'{html.escape(s["chapter"])} / '

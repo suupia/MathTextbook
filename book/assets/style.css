@@ -441,13 +441,6 @@ math[display="block"] {
   font-weight: 700;
 }
 
-.math-box__id {
-  margin-left: auto;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--text-muted);
-}
-
 .math-box__body > :first-child {
   margin-top: 0.25rem;
 }
@@ -569,13 +562,10 @@ details.proof-layer > summary:hover {
   font-weight: 700;
   padding: 0.1rem 0.45rem;
   border-radius: 4px;
-  color: #fff;
+  background: var(--surface-subtle);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
 }
-
-.proof-layer--lv0 .layer-badge { background: #16a34a; }
-.proof-layer--lv1 .layer-badge { background: #2563eb; }
-.proof-layer--lv2 .layer-badge { background: #7c3aed; }
-.proof-layer--lv3 .layer-badge { background: #334155; }
 
 .proof-layer__body {
   padding: 0.25rem 1.15rem 1rem;
@@ -682,6 +672,54 @@ details.exer-fold > summary {
   font-family: var(--font-mono);
   font-size: 0.76rem;
   color: var(--text-muted);
+}
+
+/* ---------- Section Prev/Next Navigation ---------- */
+.section-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.section-nav a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  min-width: 180px;
+  flex: 1;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.section-nav a:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.section-nav__next {
+  text-align: right;
+  margin-left: auto;
+}
+
+.section-nav__label {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.section-nav__title {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--accent);
 }
 
 /* ---------- Landing Page Cards ---------- */
