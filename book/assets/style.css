@@ -154,7 +154,47 @@ body {
   letter-spacing: 0.05em;
   color: var(--text-muted);
   margin: 0.5rem 0 0.35rem;
-  padding-left: 0.5rem;
+  padding-left: 0.25rem;
+}
+
+.nav-group-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  border-radius: 5px;
+  padding: 0.25rem 0.5rem;
+  transition: background 0.15s, color 0.15s;
+}
+
+.nav-group-link:hover {
+  background: var(--surface-subtle);
+  color: var(--accent);
+}
+
+.nav-group-link.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.chapter-heading-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.chapter-heading-link::after {
+  content: " →";
+  font-size: 0.85em;
+  color: var(--text-muted);
+  transition: color 0.15s;
+}
+
+.chapter-heading-link:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.chapter-heading-link:hover::after {
+  color: var(--accent);
 }
 
 .nav-list {
@@ -261,10 +301,6 @@ body {
   border-color: var(--accent);
   color: var(--accent);
   background: var(--accent-soft);
-}
-
-.btn-menu {
-  display: none;
 }
 
 .content {
@@ -480,6 +516,151 @@ math[display="block"] {
 
 .math-box--lean { border-left-color: var(--c-lean); background: var(--c-lean-bg); }
 .math-box--lean .math-box__kind { background: var(--c-lean); }
+
+/* Collapsible Lean 4 / foundation note */
+details.math-box--collapsible {
+  padding: 0;
+  overflow: hidden;
+}
+
+details.math-box--collapsible > summary.math-box__summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  padding: 0.85rem 1.1rem;
+  user-select: none;
+  transition: background 0.15s;
+}
+
+details.math-box--collapsible > summary.math-box__summary::-webkit-details-marker {
+  display: none;
+}
+
+details.math-box--collapsible > summary.math-box__summary::before {
+  content: "▸";
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  transition: transform 0.15s ease;
+  width: 0.9rem;
+  text-align: center;
+}
+
+details.math-box--collapsible[open] > summary.math-box__summary::before {
+  transform: rotate(90deg);
+}
+
+details.math-box--collapsible > summary.math-box__summary:hover {
+  background: color-mix(in srgb, var(--c-lean) 8%, transparent);
+}
+
+details.math-box--collapsible > .math-box__body {
+  padding: 0.2rem 1.2rem 1rem;
+  border-top: 1px dashed var(--border);
+}
+
+/* ---------- Lazy-loaded Vector Diagrams (SVG) ---------- */
+details.diagram-fold {
+  margin: 1.35rem 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+details.diagram-fold > summary.diagram-fold__summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+  padding: 0.72rem 1rem;
+  background: var(--surface-subtle);
+  user-select: none;
+  transition: background 0.15s;
+}
+
+details.diagram-fold > summary.diagram-fold__summary::-webkit-details-marker {
+  display: none;
+}
+
+details.diagram-fold > summary.diagram-fold__summary::before {
+  content: "▸";
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  transition: transform 0.15s ease;
+  width: 0.9rem;
+  text-align: center;
+}
+
+details.diagram-fold[open] > summary.diagram-fold__summary::before {
+  transform: rotate(90deg);
+}
+
+details.diagram-fold > summary.diagram-fold__summary:hover {
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface-subtle));
+}
+
+.diagram-fold__badge {
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.12rem 0.5rem;
+  border-radius: 4px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+.diagram-fold__title {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.diagram-fold__hint {
+  margin-left: auto;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.diagram-fold__body {
+  padding: 1rem;
+  border-top: 1px dashed var(--border);
+  background: var(--surface);
+}
+
+.diagram-fold__canvas {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  text-align: center;
+}
+
+.diagram-fold__canvas svg.diagram-svg,
+.diagram-fold__canvas img.diagram-img {
+  display: block;
+  width: 100%;
+  max-width: 680px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.diagram-fold__status {
+  display: inline-block;
+  padding: 1.2rem 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.diagram-fold__caption {
+  margin: 0.75rem 0 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
 
 .math-box--column-galois { border-left-color: var(--c-col-galois); background: var(--c-col-galois-bg); }
 .math-box--column-galois .math-box__kind { background: var(--c-col-galois); }
@@ -796,18 +977,7 @@ details.exer-fold > summary {
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
   .sidebar {
-    position: fixed;
-    left: -100%;
-    top: 0;
-    z-index: 50;
-    transition: left 0.2s ease;
-    box-shadow: var(--shadow-md);
-  }
-  .sidebar.open {
-    left: 0;
-  }
-  .btn-menu {
-    display: inline-block;
+    display: none;
   }
   .content {
     padding: 1.5rem 1.1rem 3rem;
@@ -831,6 +1001,15 @@ details.exer-fold > summary {
   }
   .proof-layer__body {
     padding: 0.25rem 0.85rem 0.9rem;
+  }
+  details.math-box--collapsible > summary.math-box__summary {
+    padding: 0.75rem 0.9rem;
+  }
+  details.math-box--collapsible > .math-box__body {
+    padding: 0.2rem 0.9rem 0.9rem;
+  }
+  .diagram-fold__body {
+    padding: 0.75rem;
   }
   .content ul, .content ol {
     padding-left: 1.25rem;

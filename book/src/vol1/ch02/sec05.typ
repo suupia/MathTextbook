@@ -142,6 +142,14 @@
   - *非同型*：$(QQ, +)$ と $(QQ^(times), dot)$ は同型でない（$(QQ^(times), dot)$ には位数 2 の元 $-1$ があるが、$(QQ, +)$ には $x + x = 0$ を満たす非零元が存在しない）。
 ]
 
+#diagram-box(
+  id: "v1-c02-s05-fig-hom-ker-im",
+  num: "2.5.1",
+  title: "群準同型の核・剰余類ファイバー・像",
+  file: "v1-c02-s05-fig-hom-ker-im.svg",
+  caption: [準同型 φ : G → H によって単位元へ潰れる部分が核 ker(φ)。各元の逆像（ファイバー）は ker(φ) の剰余類になり、像 Im(φ) は H の部分群をなす。],
+)
+
 == 発展コラム
 
 #column-box(

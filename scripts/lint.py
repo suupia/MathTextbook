@@ -19,6 +19,7 @@ import re
 import shutil
 import subprocess
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -35,6 +36,7 @@ ALL_BLOCK_KINDS = (
     "lean-note-box",
     "column-box",
     "exercise-box",
+    "diagram-box",
 )
 
 
@@ -234,6 +236,34 @@ def main() -> int:
                     f"[example] Missing #example-box after #thm-box '{tid}' in {rel}:{tline}"
                 )
 
+    # 3c. Validate #diagram-box references and SVG XML files
+    diagrams_dir = ROOT / "book" / "assets" / "diagrams"
+    diagram_refs: list[tuple[str, str, str, int]] = []
+    for f in src_files:
+        rel = str(f.relative_to(ROOT)).replace("\\", "/")
+        content = f.read_text(encoding="utf-8")
+        vars_map = parse_file_string_vars(content)
+        for _, args, line in extract_typst_calls(content, ("diagram-box",)):
+            did = parse_named_string(args, "id", vars_map) or f"line:{line}"
+            dfile = parse_named_string(args, "file", vars_map)
+            if not dfile:
+                errors.append(f"[diagram] Missing 'file:' on #diagram-box '{did}' in {rel}:{line}")
+                continue
+            diagram_refs.append((did, dfile, rel, line))
+            svg_path = diagrams_dir / dfile
+            if not svg_path.is_file():
+                errors.append(f"[diagram] '{did}' references missing SVG '{dfile}' ({rel}:{line})")
+
+    svg_files = sorted(diagrams_dir.glob("*.svg")) if diagrams_dir.is_dir() else []
+    for sf in svg_files:
+        try:
+            tree = ET.parse(sf)
+            root_tag = tree.getroot().tag
+            if not (root_tag == "svg" or root_tag.endswith("}svg")):
+                errors.append(f"[diagram] Invalid SVG root tag '{root_tag}' in {sf.relative_to(ROOT)}")
+        except ET.ParseError as exc:
+            errors.append(f"[diagram] XML parse error in {sf.relative_to(ROOT)}: {exc}")
+
     # 4. Validate Lean markers referenced by Typst
     for pid, lean_file, lean_id, line in lean_refs:
         lp = ROOT / lean_file
@@ -295,6 +325,7 @@ def main() -> int:
     print(f"Source blocks found : {len(seen_ids)}")
     print(f"Proved theorems     : {len(proved_blocks)}")
     print(f"4-layer proofs      : {len(proof4_by_id)}")
+    print(f"Diagrams checked    : {len(diagram_refs)} (SVG files: {len(svg_files)})")
     print(f"Lean files scanned  : {len(lean_files)}")
 
     for w in warnings:

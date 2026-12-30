@@ -252,6 +252,14 @@
   はすべて*自然*である。この直観は、圏論における*自然変換*（natural transformation）として厳密に定式化される。
 ]
 
+#diagram-box(
+  id: "v1-c01-s02-fig-quotient-univ",
+  num: "1.2.1",
+  title: "商集合の普遍性と写像の標準分解",
+  file: "v1-c01-s02-fig-quotient-univ.svg",
+  caption: [同値関係を尊重する写像 $f$ は商集合 $X \/ ~$ を一意に経由する（左）。とくに核同値関係 $~_f$ で割れば、任意の写像は「全射 → 全単射 → 包含単射」へ標準分解される（右）。],
+)
+
 == 発展コラム
 
 #column-box(

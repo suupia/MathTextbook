@@ -161,6 +161,14 @@
   ],
 )
 
+#diagram-box(
+  id: "v1-c02-s01-fig-s3-cayley",
+  num: "2.1.1",
+  title: "正三角形の対称群 S₃ とケイリーグラフ",
+  file: "v1-c02-s01-fig-s3-cayley.svg",
+  caption: [回転 σ と鏡映 τ による正三角形の対称性と、その乗積構造を表す S₃ ≅ D₃ のケイリーグラフ。],
+)
+
 == 発展コラム
 
 #column-box(

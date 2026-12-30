@@ -141,6 +141,14 @@ $
   $n = 3$ のとき、$r = (1 thin 2 thin 3)$（$120 degree$ 回転）、$s = (1 thin 2)$（鏡映）と対応させると、$r^3 = s^2 = e$ かつ $s r s = (1 thin 2)(1 thin 2 thin 3)(1 thin 2) = (1 thin 3 thin 2) = r^(-1)$ を満たす。定理 4.6.2 により全射準同型 $D_3 -> S_3$ が得られ、両者とも位数 $6$ なので $D_3 tilde.equiv S_3$ である。
 ]
 
+#diagram-box(
+  id: "v1-c04-s06-fig-free-dihedral",
+  num: "4.6.1",
+  title: "自由群の普遍性と二面体群 D₄ のケイリーグラフ",
+  file: "v1-c04-s06-fig-free-dihedral.svg",
+  caption: [左：集合 S から群 G への任意の写像は自由群 F(S) からの準同型へ一意に延長される。右：二面体群 D₄ のケイリーグラフ。],
+)
+
 == 発展コラム
 
 #column-box(

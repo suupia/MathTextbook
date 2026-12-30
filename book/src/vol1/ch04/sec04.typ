@@ -132,6 +132,14 @@
   非アーベルな最小の $p$ 群は位数 $p^3$（例：$p = 2$ なら $D_4$ と $Q_8$）から初めて登場する。
 ]
 
+#diagram-box(
+  id: "v1-c04-s04-fig-pgroup-center",
+  num: "4.4.1",
+  title: "p 群の類等式と中心の非自明性",
+  file: "v1-c04-s04-fig-pgroup-center.svg",
+  caption: [非自明な p 群では非中心共役類の大きさがすべて p で割り切れるため、mod p の類等式から |Z(G)| ≥ p が従う。],
+)
+
 == 発展コラム
 
 #column-box(

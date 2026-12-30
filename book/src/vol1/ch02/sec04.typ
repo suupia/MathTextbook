@@ -133,6 +133,14 @@
   lean-id: "v1-c02-s04-prop-cyclic-abelian",
 )
 
+#diagram-box(
+  id: "v1-c02-s04-fig-cyclic-z6",
+  num: "2.4.1",
+  title: "巡回群 ℤ/6ℤ の円周配置と各元の位数",
+  file: "v1-c02-s04-fig-cyclic-z6.svg",
+  caption: [ℤ/6ℤ の各元が生成する部分群を円周上の多角形（位数 3 の三角形・位数 2 の対角線）として可視化したもの。],
+)
+
 == 発展コラム
 
 #column-box(

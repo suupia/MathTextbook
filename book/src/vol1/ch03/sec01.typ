@@ -118,6 +118,14 @@ $ x^4 + p x^2 + q x + r = 0 $
   となり、解 $x = 1$（重解）, $-1 plus.minus 2 i$ が求まる。
 ]
 
+#diagram-box(
+  id: "v1-c03-s01-fig-resolvent",
+  num: "3.1.1",
+  title: "4 次方程式の正規列と対称性の低減",
+  file: "v1-c03-s01-fig-resolvent.svg",
+  caption: [4 次方程式の解法は対称群 S₄ の正規列 S₄ ▷ A₄ ▷ V₄ ▷ {e} に沿ってべき根を順次添加していく構造を持つ。],
+)
+
 == 発展コラム
 
 #column-box(

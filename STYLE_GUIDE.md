@@ -48,12 +48,13 @@ v<巻>-c<章(2桁)>-s<節(2桁)>-<種別>-<slug>
   - `rem`: 注意
   - `lean`: Lean 4 / 型理論に関する補足
   - `col`: コラム（ガロア理論への伏線・圏論など）
+  - `fig`: 遅延読み込みのベクトル SVG 図解
   - `exer`: 演習問題
 - 例: `v1-c01-s01-thm-bij-iff-inv`
 
 ---
 
-## 3. 全 11 ブロック規格（`book/template/textbook.typ`）
+## 3. 全 12 ブロック規格（`book/template/textbook.typ`）
 
 1. `#def-box(id:, num:, title:, body)` — 定義（青）
 2. `#thm-box(id:, num:, title:, body)` — 定理（紫・最重要）
@@ -63,9 +64,10 @@ v<巻>-c<章(2桁)>-s<節(2桁)>-<種別>-<slug>
 6. `#example-box(id:, num:, title:, body)` — 例（緑）
 7. `#remark-box(id:, num:, title:, body)` — 注意（アンバー）
 8. `#proof4(id:, title:, intuition:, standard:, detailed:, lean-file:, lean-id:, lean-note:)` — **4 層証明アコーディオン**
-9. `#lean-note-box(id:, title:, body)` — ZFC / Mathlib / Lean 4 型理論の対比コラム（スレート）
+9. `#lean-note-box(id:, title:, body)` — ZFC / Mathlib / Lean 4 型理論の対比コラム（スレート・HTML では初期折りたたみ `<details>`）
 10. `#column-box(id:, kind:, title:, body)` — 発展コラム（`kind`: `"galois"` / `"category"` / `"history"` 等）
 11. `#exercise-box(id:, num:, title:, problem:, hint:, solution:)` — 演習問題（ヒント・解答折りたたみ付き）
+12. `#diagram-box(id:, num:, title:, file:, caption:)` — **タップ時遅延読み込みベクトル SVG 図解**（`book/assets/diagrams/*.svg` を展開時に初回のみ `fetch`）
 
 ---
 

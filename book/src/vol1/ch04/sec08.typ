@@ -135,6 +135,14 @@
   - 有限体 $FF_7$ の乗法群 $FF_7^(times)$（位数 $6$）において、$3^1 = 3, 3^2 = 2, 3^3 = 6, 3^6 = 1$ より最大位数は $6$、すなわち $FF_7^(times) = chevron.l 3 chevron.r tilde.equiv C_6$ である。
 ]
 
+#diagram-box(
+  id: "v1-c04-s08-fig-abelian-decomp",
+  num: "4.8.1",
+  title: "有限アーベル群の主成分分解（位数 36 の例）",
+  file: "v1-c04-s08-fig-abelian-decomp.svg",
+  caption: [位数 36 = 2² × 3² の有限アーベル群は 2-成分（2 型）と 3-成分（2 型）の直積としてちょうど 4 種類存在する。],
+)
+
 == 発展コラム
 
 #column-box(

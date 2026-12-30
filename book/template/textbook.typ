@@ -273,16 +273,37 @@
   }
 }
 
-// 9. Lean 4 / ZFC / Mathlib comparison note
-#let lean-note-box(id: none, title: none, body) = _math-box(
-  "math-box--lean",
-  "Lean 4 / 基礎論メモ",
-  id: id,
-  title: title,
-  color: rgb("#334155"),
-  bg: rgb("#f1f5f9"),
-  body,
-)
+// 9. Lean 4 / ZFC / Mathlib comparison note (collapsible on HTML)
+#let lean-note-box(id: none, title: none, body) = {
+  context if target() == "html" {
+    let attrs = if id != none {
+      (class: "math-box math-box--lean math-box--collapsible", id: id)
+    } else {
+      (class: "math-box math-box--lean math-box--collapsible")
+    }
+    html.elem("details", attrs: attrs)[
+      #html.elem("summary", attrs: (class: "math-box__summary"))[
+        #html.elem("span", attrs: (
+          class: "math-box__kind",
+        ))[Lean 4 / 基礎論メモ]
+        #if title != none {
+          html.elem("span", attrs: (class: "math-box__title"))[#title]
+        }
+      ]
+      #html.elem("div", attrs: (class: "math-box__body"))[#body]
+    ]
+  } else {
+    _math-box(
+      "math-box--lean",
+      "Lean 4 / 基礎論メモ",
+      id: id,
+      title: title,
+      color: rgb("#334155"),
+      bg: rgb("#f1f5f9"),
+      body,
+    )
+  }
+}
 
 // 10. Column (Galois foreshadowing / Category theory / History)
 #let column-box(id: none, kind: "general", title: none, body) = {
@@ -358,6 +379,59 @@
       #if solution != none [
         #parbreak()
         *解答例：* #solution
+      ]
+    ]
+  }
+}
+
+// 12. Lazy-loaded Vector Mathematical Diagram (SVG loaded on tap)
+#let diagram-box(
+  id: none,
+  num: none,
+  title: none,
+  file: none,
+  caption: none,
+) = {
+  let full-label = if num != none { "図 " + num } else { "図" }
+  context if target() == "html" {
+    let attrs = if id != none {
+      (class: "diagram-fold", id: id, "data-diagram-file": file)
+    } else {
+      (class: "diagram-fold", "data-diagram-file": file)
+    }
+    html.elem("details", attrs: attrs)[
+      #html.elem("summary", attrs: (class: "diagram-fold__summary"))[
+        #html.elem("span", attrs: (class: "diagram-fold__badge"))[#full-label]
+        #if title != none {
+          html.elem("span", attrs: (class: "diagram-fold__title"))[#title]
+        }
+        #html.elem("span", attrs: (
+          class: "diagram-fold__hint",
+        ))[タップして図を表示]
+      ]
+      #html.elem("div", attrs: (class: "diagram-fold__body"))[
+        #html.elem("div", attrs: (class: "diagram-fold__canvas"))[
+          #html.elem("span", attrs: (
+            class: "diagram-fold__status",
+          ))[図を読み込み中...]
+        ]
+        #if caption != none {
+          html.elem("p", attrs: (class: "diagram-fold__caption"))[#caption]
+        }
+      ]
+    ]
+  } else {
+    block(
+      width: 100%,
+      fill: rgb("#f8fafc"),
+      stroke: 0.5pt + rgb("#cbd5e1"),
+      inset: 10pt,
+      radius: 4pt,
+    )[
+      *#full-label*#if title != none [ — *#title*]
+      #if caption != none [
+        #parbreak()
+        #caption
       ]
     ]
   }

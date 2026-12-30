@@ -155,6 +155,14 @@
   （「分数の約分」のように $12 ZZ$ が打ち消し合う）が得られる。
 ]
 
+#diagram-box(
+  id: "v1-c02-s10-fig-iso-theorems",
+  num: "2.10.1",
+  title: "第 1・第 2 準同型定理の可換図式",
+  file: "v1-c02-s10-fig-iso-theorems.svg",
+  caption: [左：第 1 準同型定理 G/ker(φ) ≅ Im(φ)。右：第 2 準同型定理（ダイヤモンド同型定理）HN/N ≅ H/(H∩N)。],
+)
+
 == 発展コラム
 
 #column-box(

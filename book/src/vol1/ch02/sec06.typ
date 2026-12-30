@@ -152,6 +152,14 @@
   実際、すべての部分群を列挙すると：位数 1 は ${e}$、位数 2 は $chevron.l (1 2) chevron.r, chevron.l (1 3) chevron.r, chevron.l (2 3) chevron.r$、位数 3 は $A_3$、位数 6 は $S_3$ だけである。
 ]
 
+#diagram-box(
+  id: "v1-c02-s06-fig-lagrange-cosets",
+  num: "2.6.1",
+  title: "ラグランジュの定理：左剰余類による分割",
+  file: "v1-c02-s06-fig-lagrange-cosets.svg",
+  caption: [G はすべて同じ大きさ |H| の互いに素な左剰余類に分割されるため、|G| = [G : H] · |H| が成り立つ。],
+)
+
 == 発展コラム
 
 #column-box(

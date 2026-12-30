@@ -146,6 +146,14 @@
   ],
 )
 
+#diagram-box(
+  id: "v1-c02-s08-fig-normal-quotient",
+  num: "2.8.1",
+  title: "正規部分群と剰余群 G/N の積構造",
+  file: "v1-c02-s08-fig-normal-quotient.svg",
+  caption: [正規性 b⁻¹Nb ⊆ N により、代表元 n₁, n₂ の取り替えは (ab)N の内部に吸収されるため、剰余類どうしの積が well-defined に定まる。],
+)
+
 == 発展コラム
 
 #column-box(

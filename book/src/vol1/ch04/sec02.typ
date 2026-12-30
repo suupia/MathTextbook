@@ -108,6 +108,14 @@ $ op("supp")(sigma) = { x in X mid(bar) sigma(x) eq.not x } $
   合計は $1 + 6 + 3 + 8 + 6 = 24$。このうち偶置換は $1 + 3 + 8 = 12 = |A_4|$ 個で、$A_4$ の中では 3 巡回置換の 8 個がさらに $4 + 4$ に分裂する。
 ]
 
+#diagram-box(
+  id: "v1-c04-s02-fig-cycle-conj",
+  num: "4.2.1",
+  title: "巡回置換の共役公式と S₄ の共役類",
+  file: "v1-c04-s02-fig-cycle-conj.svg",
+  caption: [置換の共役は巡回表示のラベル貼り替えになるため、Sₙ の共役類は n の分割（ヤング図形）と 1 対 1 に対応する。],
+)
+
 == 発展コラム
 
 #column-box(

@@ -146,6 +146,14 @@
   ],
 )
 
+#diagram-box(
+  id: "v1-c02-s09-fig-direct-prod",
+  num: "2.9.1",
+  title: "直積群の普遍性と ℤ/2ℤ × ℤ/3ℤ ≅ ℤ/6ℤ",
+  file: "v1-c02-s09-fig-direct-prod.svg",
+  caption: [左：直積群 G×H は群の圏における積の普遍性を満たす。右：gcd(2, 3) = 1 なので ([1]₂, [1]₃) を繰り返すと 2×3 格子全体を 1 周する。],
+)
+
 == 発展コラム
 
 #column-box(

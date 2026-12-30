@@ -116,6 +116,14 @@
   - *非単純群*：$S_3$ は非自明な正規部分群 $A_3$ を持ち、実際 $op("sgn") : S_3 -> {plus.minus 1}$ は自明でも単射でもない。
 ]
 
+#diagram-box(
+  id: "v1-c03-s03-fig-inn-simple",
+  num: "3.3.1",
+  title: "Inn(G) ≅ G/Z(G) と単純群の準同型二分法",
+  file: "v1-c03-s03-fig-inn-simple.svg",
+  caption: [左：共役作用 c : G → Aut(G) に第 1 準同型定理を適用すると Inn(G) ≅ G/Z(G)。右：単純群を始域とする準同型は単射か自明写像の二択しかない。],
+)
+
 == 発展コラム
 
 #column-box(

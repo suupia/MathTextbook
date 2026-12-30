@@ -136,6 +136,14 @@ $G^((0)) := G$, $G^((k+1)) := [G^((k)), G^((k))]$ と帰納的に定まる正規
   $S_3$ は $A_3 tilde.equiv C_3$ と $S_3 \/ A_3 tilde.equiv C_2$ がともにアーベル（よって可解）なので定理 4.3.3 から可解。同様に $A_4$ も正規部分群 $V_4 tilde.equiv C_2 times C_2$ と商 $A_4 \/ V_4 tilde.equiv C_3$ が可解なので可解であり、さらに $S_4 \/ A_4 tilde.equiv C_2$ より $S_4$ も再び可解であることが即座に従う。
 ]
 
+#diagram-box(
+  id: "v1-c04-s03-fig-solvable-chain",
+  num: "4.3.1",
+  title: "導来列の比較：可解な S₄ と非可解な S₅",
+  file: "v1-c04-s03-fig-solvable-chain.svg",
+  caption: [交換子部分群を繰り返し取ると、S₄ は {e} に達する（可解）が、S₅ は非可換単純群 A₅ で停止し続ける（非可解）。],
+)
+
 == 発展コラム
 
 #column-box(

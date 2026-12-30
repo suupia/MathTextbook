@@ -174,6 +174,14 @@
   したがって類等式は $6 = 1 + 2 + 3$ とぴったり一致する。
 ]
 
+#diagram-box(
+  id: "v1-c04-s01-fig-orbit-stab",
+  num: "4.1.1",
+  title: "軌道分解と軌道–安定化群定理",
+  file: "v1-c04-s01-fig-orbit-stab.svg",
+  caption: [群作用により集合 X は互いに素な軌道に分割され、各軌道 G·x は左剰余類集合 G/Gₓ と自然に対応する。],
+)
+
 == 発展コラム
 
 #column-box(

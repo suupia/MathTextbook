@@ -120,6 +120,14 @@
   )
 ]
 
+#diagram-box(
+  id: "v1-c04-s07-fig-order12-tree",
+  num: "4.7.1",
+  title: "位数 12 の群の完全分類決定木",
+  file: "v1-c04-s07-fig-order12-tree.svg",
+  caption: [シロー 3 部分群の個数 n₃ ∈ {1, 4} と半直積の構造によって、位数 12 の群は同型を除きちょうど 5 種類に分類される。],
+)
+
 == 発展コラム
 
 #column-box(

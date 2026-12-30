@@ -227,6 +227,14 @@
   命題 1.4.6 とベルンシュタインの定理（定理 1.4.4）を組み合わせると、有理数全体の集合 $QQ$ が可算無限（$|QQ| = |NN| = aleph_0$）であることが直ちに従う（既約分数表示 $QQ arrow.hook ZZ times NN tilde.equiv NN$ と $NN arrow.hook QQ$）。一方、カントールの定理（定理 1.4.5）および 2 進展開により実数全体の集合 $RR$ は $|RR| = |cal(P)(NN)| = 2^(aleph_0) > aleph_0$ を満たし、*非可算*である。
 ]
 
+#diagram-box(
+  id: "v1-c01-s04-fig-cantor-diag",
+  num: "1.4.1",
+  title: "ℕ×ℕ の対角線列挙とカントールの対角線論法",
+  file: "v1-c01-s04-fig-cantor-diag.svg",
+  caption: [左：対角線沿いのジグザグ走査で ℕ×ℕ を 1 列に並べられる。右：べき集合のどの列挙に対しても、対角成分を反転した部分集合 D は必ずリストから漏れる。],
+)
+
 == 発展コラム
 
 #column-box(
