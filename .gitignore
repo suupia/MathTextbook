@@ -1,0 +1,15 @@
+# Copyrighted reference PDFs — NEVER commit
+雪江代数1.pdf
+*.pdf
+
+# Build outputs & caches
+dist/
+lean/.lake/
+.lake/
+
+# Python / OS artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.DS_Store
+Thumbs.db

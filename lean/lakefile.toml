@@ -1,0 +1,6 @@
+name = "math_textbook"
+version = "0.1.0"
+defaultTargets = ["MathTextbook"]
+
+[[lean_lib]]
+name = "MathTextbook"
