@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
 
 SECTIONS = [
+    # 第1章 集合論
     {
         "vol": "第1巻 群論入門",
         "chapter": "第1章 集合論",
@@ -26,7 +27,7 @@ SECTIONS = [
         "src": "book/src/vol1/ch01/sec01.typ",
         "notes": "notes/vol1/ch01/sec01.md",
         "out": "vol1/ch01/sec01.html",
-        "description": "論理・量化子・集合演算・写像・像と逆像・単射/全射/全単射と逆写像。全 8 定理・命題に 4 層証明（Lean 4 検証済み）。",
+        "description": "論理・量化子・集合演算・写像・像と逆像・単射/全射/全単射と逆写像（8 証明）。",
     },
     {
         "vol": "第1巻 群論入門",
@@ -36,7 +37,7 @@ SECTIONS = [
         "src": "book/src/vol1/ch01/sec02.typ",
         "notes": "notes/vol1/ch01/sec02.md",
         "out": "vol1/ch01/sec02.html",
-        "description": "同値関係・商集合の普遍性・写像の標準分解・カリー化と自然性。全 4 定理・命題に 4 層証明（Lean 4 検証済み）。",
+        "description": "同値関係・商集合の普遍性・写像の標準分解・カリー化と自然性（4 証明）。",
     },
     {
         "vol": "第1巻 群論入門",
@@ -46,7 +47,7 @@ SECTIONS = [
         "src": "book/src/vol1/ch01/sec03.typ",
         "notes": "notes/vol1/ch01/sec03.md",
         "out": "vol1/ch01/sec03.html",
-        "description": "選択公理と切断・半順序と鎖・ツォルンの補題（Lewin の証明）・ハウスドルフの極大原理。全 3 定理・命題に 4 層証明（Lean 4 検証済み）。",
+        "description": "選択公理と切断・半順序と鎖・ツォルンの補題・ハウスドルフの極大原理（3 証明）。",
     },
     {
         "vol": "第1巻 群論入門",
@@ -56,7 +57,108 @@ SECTIONS = [
         "src": "book/src/vol1/ch01/sec04.typ",
         "notes": "notes/vol1/ch01/sec04.md",
         "out": "vol1/ch01/sec04.html",
-        "description": "対等関係・ベルンシュタインの定理（Knaster–Tarski）・カントールの定理・ℕ×ℕ の可算性。全 4 定理・命題に 4 層証明（Lean 4 検証済み）。",
+        "description": "対等関係・ベルンシュタインの定理・カントールの定理・ℕ×ℕ の可算性（4 証明）。",
+    },
+    # 第2章 群の基本
+    {
+        "vol": "第1巻 群論入門",
+        "chapter": "第2章 群の基本",
+        "code": "2.1",
+        "title": "群の定義",
+        "src": "book/src/vol1/ch02/sec01.typ",
+        "notes": "notes/vol1/ch02/sec01.md",
+        "out": "vol1/ch02/sec01.html",
+        "description": "群の公理・単位元と逆元の一意性・簡約律・逆元規則・左公理（3 証明）。",
+    },
+    {
+        "vol": "第1巻 群論入門",
+        "chapter": "第2章 群の基本",
+        "code": "2.2",
+        "title": "環・体の定義",
+        "src": "book/src/vol1/ch02/sec02.typ",
+        "notes": "notes/vol1/ch02/sec02.md",
+        "out": "vol1/ch02/sec02.html",
+        "description": "環・可換環・整域・体・符号規則・単元群 Rˣ・体は整域（3 証明）。",
+    },
+    {
+        "vol": "第1巻 群論入門",
+        "chapter": "第2章 群の基本",
+        "code": "2.3",
+        "title": "部分群と生成元",
+        "src": "book/src/vol1/ch02/sec03.typ",
+        "notes": "notes/vol1/ch02/sec03.md",
+        "out": "vol1/ch02/sec03.html",
+        "description": "1 ステップ判定条件・部分群族の共通部分・生成部分群と最小性（3 証明）。",
+    },
+    {
+        "vol": "第1巻 群論入門",
+        "chapter": "第2章 群の基本",
+        "code": "2.4",
+        "title": "元の位数",
+        "src": "book/src/vol1/ch02/sec04.typ",
+        "notes": "notes/vol1/ch02/sec04.md",
+        "out": "vol1/ch02/sec04.html",
+        "description": "指数法則・元の位数の整除性・巡回群の可換性と逆元の位数（3 証明）。",
+    },
+    {
+        "vol": "第1巻 群論入門",
+        "chapter": "第2章 群の基本",
+        "code": "2.5",
+        "title": "準同型と同型",
+        "src": "book/src/vol1/ch02/sec05.typ",
+        "notes": "notes/vol1/ch02/sec05.md",
+        "out": "vol1/ch02/sec05.html",
+        "description": "単位元/逆元/冪の保存・核と像の部分群性・単射判定・逆同型（3 証明）。",
+    },
+    {
+        "vol": "第1巻 群論入門",
+        "chapter": "第2章 群の基本",
+        "code": "2.6",
+        "title": "同値関係と剰余類",
+        "src": "book/src/vol1/ch02/sec06.typ",
+        "notes": "notes/vol1/ch02/sec06.md",
+        "out": "vol1/ch02/sec06.html",
+        "description": "左右剰余類による類別・対等性・ラグランジュの定理（3 証明）。",
+    },
+    {
+        "vol": "第1巻 群論入門",
+        "chapter": "第2章 群の基本",
+        "code": "2.7",
+        "title": "両側剰余類",
+        "src": "book/src/vol1/ch02/sec07.typ",
+        "notes": "notes/vol1/ch02/sec07.md",
+        "out": "vol1/ch02/sec07.html",
+        "description": "両側剰余類 HxK の類別・左 K 剰余類の分解公式（2 証明）。",
+    },
+    {
+        "vol": "第1巻 群論入門",
+        "chapter": "第2章 群の基本",
+        "code": "2.8",
+        "title": "正規部分群と剰余群",
+        "src": "book/src/vol1/ch02/sec08.typ",
+        "notes": "notes/vol1/ch02/sec08.md",
+        "out": "vol1/ch02/sec08.html",
+        "description": "正規部分群の同値条件・剰余群 G/N と核・指数 2 の正規性（3 証明）。",
+    },
+    {
+        "vol": "第1巻 群論入門",
+        "chapter": "第2章 群の基本",
+        "code": "2.9",
+        "title": "群の直積",
+        "src": "book/src/vol1/ch02/sec09.typ",
+        "notes": "notes/vol1/ch02/sec09.md",
+        "out": "vol1/ch02/sec09.html",
+        "description": "外部直積の普遍性・内部直積の同型定理・互いに素な位数の積（3 証明）。",
+    },
+    {
+        "vol": "第1巻 群論入門",
+        "chapter": "第2章 群の基本",
+        "code": "2.10",
+        "title": "準同型定理",
+        "src": "book/src/vol1/ch02/sec10.typ",
+        "notes": "notes/vol1/ch02/sec10.md",
+        "out": "vol1/ch02/sec10.html",
+        "description": "剰余群の普遍性・第 1 / 第 2 / 第 3 準同型定理（3 証明）。",
     },
 ]
 
@@ -82,7 +184,6 @@ def find_tool(name: str) -> str | None:
 
 
 def inline_md(text: str) -> str:
-    """Minimal safe Markdown inline converter (escape HTML first)."""
     out = html.escape(text)
     out = re.sub(r"`([^`]+)`", r"<code>\1</code>", out)
     out = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", out)
@@ -90,7 +191,6 @@ def inline_md(text: str) -> str:
 
 
 def render_markdown(md_text: str) -> str:
-    """Lightweight stdlib Markdown-to-HTML renderer for user study notes."""
     lines = md_text.splitlines()
     html_parts: list[str] = []
     in_ul = False
@@ -114,7 +214,6 @@ def render_markdown(md_text: str) -> str:
             html_parts.append(f"<h3>{inline_md(line[3:])}</h3>")
         elif line.startswith("# "):
             close_ul()
-            # Top heading already rendered in notes header
             continue
         elif line.startswith("- [ ] "):
             if not in_ul:
@@ -141,13 +240,10 @@ def render_markdown(md_text: str) -> str:
 
 def extract_body(typst_html: str) -> str:
     m = re.search(r"<body[^>]*>(.*)</body>", typst_html, re.DOTALL | re.IGNORECASE)
-    if m:
-        return m.group(1).strip()
-    return typst_html.strip()
+    return m.group(1).strip() if m else typst_html.strip()
 
 
 def extract_toc(body_html: str) -> list[tuple[str, str]]:
-    """Find h2/h3 headings and collect their anchor ids."""
     toc: list[tuple[str, str]] = []
     for idx, m in enumerate(re.finditer(r"<h[23]([^>]*)>(.*?)</h[23]>", body_html, re.DOTALL), 1):
         attrs, inner = m.group(1), m.group(2)
@@ -172,14 +268,29 @@ def ensure_h2_ids(body_html: str) -> str:
     return re.sub(r"<(h[23])([^>]*)>(.*?)</\1>", repl, body_html, flags=re.DOTALL)
 
 
-def build_sidebar(active_out: str | None, root_prefix: str, toc: list[tuple[str, str]]) -> str:
-    items = [
-        f'<li><a class="nav-link {"active" if active_out is None else ""}" href="{root_prefix}index.html">ホーム / 目次</a></li>'
-    ]
+def group_by_chapter() -> list[tuple[str, list[dict[str, str]]]]:
+    groups: list[tuple[str, list[dict[str, str]]]] = []
     for s in SECTIONS:
-        cls = "nav-link active" if active_out == s["out"] else "nav-link"
-        items.append(
-            f'<li><a class="{cls}" href="{root_prefix}{s["out"]}">{html.escape(s["code"])} {html.escape(s["title"])}</a></li>'
+        if not groups or groups[-1][0] != s["chapter"]:
+            groups.append((s["chapter"], [s]))
+        else:
+            groups[-1][1].append(s)
+    return groups
+
+
+def build_sidebar(active_out: str | None, root_prefix: str, toc: list[tuple[str, str]]) -> str:
+    home_cls = "nav-link active" if active_out is None else "nav-link"
+    nav_sections = [
+        f'<div><ul class="nav-list"><li><a class="{home_cls}" href="{root_prefix}index.html">ホーム / 目次</a></li></ul></div>'
+    ]
+    for chap, secs in group_by_chapter():
+        items = "".join(
+            f'<li><a class="nav-link {"active" if active_out == s["out"] else ""}" '
+            f'href="{root_prefix}{s["out"]}">{html.escape(s["code"])} {html.escape(s["title"])}</a></li>'
+            for s in secs
+        )
+        nav_sections.append(
+            f'<div><div class="nav-group-title">{html.escape(chap)}</div><ul class="nav-list">{items}</ul></div>'
         )
     toc_html = ""
     if toc:
@@ -199,10 +310,7 @@ def build_sidebar(active_out: str | None, root_prefix: str, toc: list[tuple[str,
         <span class="brand-title">MathTextbook</span>
         <span class="brand-sub">代数学・ガロア理論 × Lean 4</span>
       </a>
-      <div>
-        <div class="nav-group-title">第1巻 第1章 集合論</div>
-        <ul class="nav-list">{"".join(items)}</ul>
-      </div>
+      {"".join(nav_sections)}
       {toc_html}
     </aside>
     """
@@ -267,7 +375,7 @@ def wrap_page(
     controls = ""
     if show_proof_controls:
         controls = """
-        <button class="btn" type="button" data-proof-toggle="lv0">Lv.0 発想</button>
+        <button class="btn" type="button" data-proof-toggle="lv0">Lv.0 簡易</button>
         <button class="btn" type="button" data-proof-toggle="lv1">Lv.1 標準</button>
         <button class="btn" type="button" data-proof-toggle="lv2">Lv.2 詳細</button>
         <button class="btn" type="button" data-proof-toggle="lv3">Lv.3 Lean 4</button>
@@ -326,15 +434,20 @@ def compile_typst_html(typst_bin: str, src_rel: str) -> str:
 
 
 def build_index() -> None:
-    cards = []
-    for s in SECTIONS:
-        cards.append(f"""
-        <a class="card" href="{s['out']}">
-          <div class="card__kicker">{html.escape(s['vol'])} · {html.escape(s['chapter'])}</div>
-          <div class="card__title">{html.escape(s['code'])} {html.escape(s['title'])}</div>
-          <p class="card__desc">{html.escape(s['description'])}</p>
-        </a>
-        """)
+    chapter_blocks = []
+    for chap, secs in group_by_chapter():
+        cards = "".join(
+            f"""
+            <a class="card" href="{s['out']}">
+              <div class="card__kicker">{html.escape(s['vol'])} · {html.escape(s['chapter'])}</div>
+              <div class="card__title">{html.escape(s['code'])} {html.escape(s['title'])}</div>
+              <p class="card__desc">{html.escape(s['description'])}</p>
+            </a>
+            """
+            for s in secs
+        )
+        chapter_blocks.append(f'<h2>{html.escape(chap)}</h2><div class="card-grid">{cards}</div>')
+
     main_html = f"""
     <header class="doc-hero">
       <div class="doc-kicker">Interactive Algebra &amp; Galois Theory</div>
@@ -344,32 +457,28 @@ def build_index() -> None:
       </p>
       <div class="doc-badges">
         <span class="badge">Typst v0.15+ MathML</span>
-        <span class="badge badge--lean">Lean 4 Verified (19/19 · Zero sorry)</span>
-        <span class="badge">第1章 完結（1.1〜1.4）</span>
+        <span class="badge badge--lean">Lean 4 Verified (48/48 · Zero sorry)</span>
+        <span class="badge">第1章〜第2章 完結</span>
       </div>
     </header>
 
-    <h2>目次（公開済みセクション）</h2>
-    <div class="card-grid">
-      {"".join(cards)}
-    </div>
+    {"".join(chapter_blocks)}
 
     <h2>この教科書の読み方（4 層証明）</h2>
     <p>各定理・命題の直後には、理解度や目的に応じて開閉できる 4 層の証明ブロックを配置しています。</p>
     <ul>
-      <li><strong>Lv.0 直観・発想</strong>：なぜ成り立つのか、証明のコアとなるアイデアを最短で掴みます。</li>
+      <li><strong>Lv.0 簡易証明</strong>：証明の要点・コアとなるアイデアを最短で掴みます。</li>
       <li><strong>Lv.1 標準証明</strong>：大学教科書レベルの簡潔で再現しやすい証明です。</li>
-      <li><strong>Lv.2 徹底詳細証明</strong>：暗黙の論理変形・排中律・選択公理の使用箇所まで省略ゼロで展開します。</li>
+      <li><strong>Lv.2 詳細証明</strong>：論理変形・排中律・選択公理の使用箇所まで省略ゼロで展開します。</li>
       <li><strong>Lv.3 Lean 4 形式証明</strong>：<code>lean/</code> ディレクトリで <code>lake build</code> 検証済みのソースコードを自動埋め込みしています。</li>
     </ul>
 
     <h2>ロードマップ</h2>
     <ul>
-      <li>第1巻 第1章：<strong>1.1 集合と論理の復習</strong>（公開中 · 8 定理/命題）</li>
-      <li>第1巻 第1章：<strong>1.2 well-defined と自然な対象</strong>（公開中 · 4 定理/命題）</li>
-      <li>第1巻 第1章：<strong>1.3 選択公理とツォルンの補題</strong>（公開中 · 3 定理/命題）</li>
-      <li>第1巻 第1章：<strong>1.4 集合の濃度</strong>（公開中 · 4 定理/命題）</li>
-      <li>第1巻 第2章：群の基本（予定）</li>
+      <li>第1巻 第1章：<strong>集合論（1.1〜1.4）</strong>（公開中 · 19 証明）</li>
+      <li>第1巻 第2章：<strong>群の基本（2.1〜2.10）</strong>（公開中 · 29 証明）</li>
+      <li>第1巻 第3章：群を学ぶ理由（予定）</li>
+      <li>第1巻 第4章：群の作用とシローの定理（予定）</li>
     </ul>
     """
     page = wrap_page(

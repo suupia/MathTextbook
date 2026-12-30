@@ -229,7 +229,7 @@
       #_proof-layer(
         "proof-layer--lv0",
         "Lv.0",
-        "直観・発想",
+        "簡易証明",
         intuition,
       )
       #_proof-layer(
@@ -241,7 +241,7 @@
       #_proof-layer(
         "proof-layer--lv2",
         "Lv.2",
-        "徹底詳細証明",
+        "詳細証明",
         detailed,
       )
       #_proof-layer(
@@ -261,9 +261,9 @@
   } else {
     block(width: 100%, above: 0.6em, below: 1.2em)[
       *#header-title*
-      #_proof-layer("proof-layer--lv0", "Lv.0", "直観・発想", intuition)
+      #_proof-layer("proof-layer--lv0", "Lv.0", "簡易証明", intuition)
       #_proof-layer("proof-layer--lv1", "Lv.1", "標準証明", standard)
-      #_proof-layer("proof-layer--lv2", "Lv.2", "徹底詳細証明", detailed)
+      #_proof-layer("proof-layer--lv2", "Lv.2", "詳細証明", detailed)
       #_proof-layer("proof-layer--lv3", "Lv.3", "Lean 4 形式証明")[
         Source: `#lean-file` (`#effective-lean-id`)
         #raw(snippet, lang: "lean", block: true)
