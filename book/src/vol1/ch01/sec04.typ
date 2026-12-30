@@ -63,7 +63,7 @@
   num: "1.4.3",
   title: "ヒルベルトのホテル（無限集合の特徴）",
 )[
-  $NN = {0, 1, 2, dots}$ と偶数の集合 $2 NN = {0, 2, 4, dots}$ は、$2 NN subset.neq NN$ でありながら、写像 $n |-> 2n$ が全単射を与えるため $|2 NN| = |NN|$ である。有限集合では決して起きないこの現象こそが無限集合の本質である。
+  $NN = {0, 1, 2, dots}$ と偶数の集合 $2 NN = {0, 2, 4, dots}$ は、$2 NN subset NN$ でありながら、写像 $n |-> 2n$ が全単射を与えるため $|2 NN| = |NN|$ である。有限集合では決して起きないこの現象こそが無限集合の本質である。
 ]
 
 == 1.4.2 ベルンシュタインの定理
@@ -87,9 +87,9 @@
   standard: [
     $X$ のべき集合上の作用素 $F : cal(P)(X) -> cal(P)(X)$ を
     $ F(S) := X without g(Y without f(S)) $
-    で定める。$S subset T$ なら $f(S) subset f(T)$、よって $Y without f(T) subset Y without f(S)$、したがって $g(Y without f(T)) subset g(Y without f(S))$、補集合をとって $F(S) subset F(T)$ となる（$F$ は単調）。
+    で定める。$S subset.eq T$ なら $f(S) subset.eq f(T)$、よって $Y without f(T) subset.eq Y without f(S)$、したがって $g(Y without f(T)) subset.eq g(Y without f(S))$、補集合をとって $F(S) subset.eq F(T)$ となる（$F$ は単調）。
 
-    ここで $A := union.big { S subset X mid(|) S subset F(S) }$ とおく。任意の $S subset F(S)$ に対し $S subset A$ より $S subset F(S) subset F(A)$ なので、合併をとって $A subset F(A)$。単調性をもう一度適用して $F(A) subset F(F(A))$ が得られるため、$F(A)$ 自身も合併の対象に含まれ $F(A) subset A$。ゆえに *$A = F(A)$* である。
+    ここで $A := union.big { S subset.eq X mid(|) S subset.eq F(S) }$ とおく。任意の $S subset.eq F(S)$ に対し $S subset.eq A$ より $S subset.eq F(S) subset.eq F(A)$ なので、合併をとって $A subset.eq F(A)$。単調性をもう一度適用して $F(A) subset.eq F(F(A))$ が得られるため、$F(A)$ 自身も合併の対象に含まれ $F(A) subset.eq A$。ゆえに *$A = F(A)$* である。
 
     よって $X without A = g(Y without f(A))$ であり、$g$ は単射なので $x in X without A$ に対し $g(y) = x$ なる $y in Y without f(A)$ がただ 1 つ存在する（これを $g^(-1)(x)$ と書く）。そこで $h : X -> Y$ を
     $ h(x) := cases(f(x) & (x in A), g^(-1)(x) & (x in.not A)) $
@@ -115,6 +115,14 @@
   ],
 )
 
+#example-box(
+  id: "v1-c01-s04-ex-bernstein",
+  num: "1.4.4'",
+  title: "ベルンシュタインの定理の具体例：(0, 1) ≃ [0, 1]",
+)[
+  開区間 $(0, 1)$ と閉区間 $[0, 1]$ の間に直接全単射の式を書き下すのは少し面倒だが、包含写像 $f : (0, 1) -> [0, 1], f(x) = x$ と縮小写像 $g : [0, 1] -> (0, 1), g(x) = (x + 1)\/4$ はどちらも明らかに単射である。したがってベルンシュタインの定理より、全単射を具体的に構成せずとも $|(0, 1)| = |[0, 1]|$ が直ちに従う（演習 1.4.3 参照）。
+]
+
 == 1.4.3 カントールの定理と可算性・非可算性
 
 #thm-box(
@@ -137,7 +145,11 @@
     全射 $f : X -> cal(P)(X)$ が存在すると仮定し、部分集合
     $ D := { x in X mid(|) x in.not f(x) } in cal(P)(X) $
     を定義する。全射性より $f(d) = D$ なる $d in X$ が存在する。すると
-    $ d in D <==> d in f(d) <==> d in.not f(d) <==> d in.not D $
+    $
+      d in D & <==> d in f(d) \
+             & <==> d in.not f(d) \
+             & <==> d in.not D
+    $
     となり矛盾する。よって全射は存在せず、とくに全単射も存在しない。
 
     一方、写像 $x |-> {x}$ は単射（${x_1} = {x_2} ==> x_1 = x_2$）なので $|X| <= |cal(P)(X)|$ であり、以上より $|X| < |cal(P)(X)|$ である。
@@ -155,6 +167,15 @@
     カントールの定理は排中律すら使わない、たった 6 行の完全な構成的証明である！
   ],
 )
+
+#example-box(
+  id: "v1-c01-s04-ex-cantor",
+  num: "1.4.5'",
+  title: "カントールの定理の具体例：有限集合と ℕ",
+)[
+  - *有限集合*：$X = {1, 2, 3}$ のとき $|X| = 3 < 8 = 2^3 = |cal(P)(X)|$。たとえば $f(1) = {1, 2}, f(2) = {1}, f(3) = {1, 2, 3}$ に対する対角線集合は $D = { x in X mid(|) x in.not f(x) } = {2}$ であり、確かにどの $f(i)$ にも一致しない。
+  - *自然数集合*：$X = NN$ に適用すると $|NN| < |cal(P)(NN)| = |RR|$ となり、実数全体の集合 $RR$ が非可算であることが直ちに従う。
+]
 
 #lean-note-box(
   id: "v1-c01-s04-lean-universe",
@@ -221,7 +242,7 @@
   kind: "category",
   title: "ローヴェアの不動点定理としてのカントールの定理",
 )[
-  カントールの定理の証明をよく見ると、「$d in f(d) <==> not (d in f(d))$」という否定写像 $not : {0, 1} -> {0, 1}$ が**不動点を持たない**という事実しか使っていない！圏論における*ローヴェアの不動点定理*（Lawvere's Fixed-Point Theorem）は、直積を持つ圏で点全射 $X -> Y^X$ が存在すれば任意の自己射 $t : Y -> Y$ が不動点を持つことを主張する。その対偶として、カントールの定理・ラッセルのパラドックス・ゲーデルの不完全性定理・停止問題の決定不能性がすべて**たった 1 つの統一原理**から導かれる。
+  カントールの定理の証明をよく見ると、「$d in f(d) <==> not (d in f(d))$」という否定写像 $not : {0, 1} -> {0, 1}$ が*不動点を持たない*という事実しか使っていない！圏論における*ローヴェアの不動点定理*（Lawvere's Fixed-Point Theorem）は、直積を持つ圏で点全射 $X -> Y^X$ が存在すれば任意の自己射 $t : Y -> Y$ が不動点を持つことを主張する。その対偶として、カントールの定理・ラッセルのパラドックス・ゲーデルの不完全性定理・停止問題の決定不能性がすべて*たった 1 つの統一原理*から導かれる。
 ]
 
 == 演習問題

@@ -120,10 +120,11 @@
   num: "1.1.5",
   title: "部分集合・外延性・集合演算",
 )[
-  集合 $X$ の部分集合 $A, B, C subset X$ に対して、基本的な関係と演算を次のように定める。なお本教科書では、雪江『代数学1 群論入門』に倣い、*$A subset B$ は等号 $A = B$ を許す*ものとする（真部分集合は $A subset.neq B$ と書く）。
+  集合 $X$ の部分集合 $A, B, C subset.eq X$ に対して、基本的な関係と演算を次のように定める。なお本教科書では、*$A subset.eq B$ は等号 $A = B$ を許し、$A subset B$ は等号 $A = B$ を含まない真部分集合（$A subset.eq B$ かつ $A eq.not B$）*を表すものとする。
 
-  - *包含関係*：$A subset B <==> forall x in X, (x in A ==> x in B)$
-  - *集合の相等（外延性）*：$A = B <==> (A subset B and B subset A) <==> forall x in X, (x in A <==> x in B)$
+  - *包含関係*：$A subset.eq B <==> forall x in X, (x in A ==> x in B)$
+  - *真部分集合*：$A subset B <==> (A subset.eq B and A eq.not B)$
+  - *集合の相等（外延性）*：$A = B <==> (A subset.eq B and B subset.eq A)$、すなわち $forall x in X, (x in A <==> x in B)$
   - *和集合*：$A union B = { x in X mid(|) x in A or x in B }$
   - *共通部分*：$A inter B = { x in X mid(|) x in A and x in B }$
   - *補集合*：$A^c = { x in X mid(|) x in.not A }$
@@ -140,7 +141,7 @@
   #raw("def Set (X : Type u) : Type u := X → Prop", lang: "lean", block: true)
   として定義する（これは Mathlib と同じ設計である）。この見方では：
 
-  - $x in A$ は単に命題 `A x` を意味し、$A subset B$ は `∀ x, A x → B x` となる。
+  - $x in A$ は単に命題 `A x` を意味し、$A subset.eq B$ は `∀ x, A x → B x` となる。
   - $A union B$、$A inter B$、$A^c$ はそのまま論理演算 `∨`、`∧`、`¬` に対応する。
   - 集合の相等（外延性）は関数外延性 `funext` と命題外延性 `propext` の組み合わせから直ちに定理 `Set.ext` として導かれる。
   - *注意*：Lean 4 では「異なる型 `X` と `Y` の元のあいだで $x in A$ を問う」ことは型エラーになる。本リポジトリの Lean プロジェクトでは、高速ビルドと透明性を優先し、Mathlib を使わずにこの最小限の `Set` を自前定義している。
@@ -151,7 +152,7 @@
   num: "1.1.6",
   title: "集合演算の分配律",
 )[
-  集合 $X$ の任意の部分集合 $A, B, C subset X$ に対して、次が成り立つ。
+  集合 $X$ の任意の部分集合 $A, B, C subset.eq X$ に対して、次が成り立つ。
   1. $A inter (B union C) = (A inter B) union (A inter C)$
   2. $A union (B inter C) = (A union B) inter (A union C)$
 ]
@@ -180,9 +181,9 @@
     集合の等式を示すため外延性 `Set.ext` を適用し、任意の $x in X$ を固定する。
 
     1. *(1) 左から右*：$x in A$ かつ（$x in B$ または $x in C$）を仮定する。選言について場合分けを行う。$x in B$ なら $x in A inter B$ より右辺に属する。$x in C$ なら $x in A inter C$ より右辺に属する。
-    2. *(1) 右から左*：$x in A inter B$ なら $x in A$ かつ $x in B subset B union C$。$x in A inter C$ なら $x in A$ かつ $x in C subset B union C$。いずれの場合も左辺に属する。
-    3. *(2) 左から右*：$x in A$ なら $x in A union B$ かつ $x in A union C$。$x in B inter C$ なら $x in B subset A union B$ かつ $x in C subset A union C$。
-    4. *(2) 右から左*：$(x in A or x in B)$ かつ $(x in A or x in C)$ を 4 通りの組み合わせで場合分けする。少なくとも一方で $x in A$ が成り立つ 3 ケースでは $x in A subset A union (B inter C)$ であり、残る 1 ケース $(x in B and x in C)$ でも $x in B inter C subset A union (B inter C)$ となる。
+    2. *(1) 右から左*：$x in A inter B$ なら $x in A$ かつ $x in B subset.eq B union C$。$x in A inter C$ なら $x in A$ かつ $x in C subset.eq B union C$。いずれの場合も左辺に属する。
+    3. *(2) 左から右*：$x in A$ なら $x in A union B$ かつ $x in A union C$。$x in B inter C$ なら $x in B subset.eq A union B$ かつ $x in C subset.eq A union C$。
+    4. *(2) 右から左*：$(x in A or x in B)$ かつ $(x in A or x in C)$ を 4 通りの組み合わせで場合分けする。少なくとも一方で $x in A$ が成り立つ 3 ケースでは $x in A subset.eq A union (B inter C)$ であり、残る 1 ケース $(x in B and x in C)$ でも $x in B inter C subset.eq A union (B inter C)$ となる。
   ],
   lean-file: LEAN_FILE,
   lean-id: "v1-c01-s01-prop-distributive",
@@ -196,7 +197,7 @@
   num: "1.1.7",
   title: "集合のド・モルガンの法則",
 )[
-  集合 $X$ の任意の部分集合 $A, B subset X$ に対して、次が成り立つ。
+  集合 $X$ の任意の部分集合 $A, B subset.eq X$ に対して、次が成り立つ。
   1. $(A union B)^c = A^c inter B^c$
   2. $(A inter B)^c = A^c union B^c$
 ]
@@ -208,9 +209,18 @@
     「$A$ と $B$ のどちらにも入っていない」とは「$A$ に入っておらず、かつ $B$ にも入っていない」こと。一方「両方同時には入っていない」とは「$A$ に入っていないか、$B$ に入っていないかの少なくとも一方」である。
   ],
   standard: [
-    (1) $x in (A union B)^c <==> not (x in A or x in B) <==> (x in.not A and x in.not B) <==> x in A^c inter B^c$。
-
-    (2) $x in (A inter B)^c <==> not (x in A and x in B) <==> (x in.not A or x in.not B) <==> x in A^c union B^c$。
+    (1) 任意の $x in X$ に対して、
+    $
+      x in (A union B)^c & <==> not (x in A or x in B) \
+                         & <==> (x in.not A and x in.not B) \
+                         & <==> x in A^c inter B^c.
+    $
+    (2) 同様にして、
+    $
+      x in (A inter B)^c & <==> not (x in A and x in B) \
+                         & <==> (x in.not A or x in.not B) \
+                         & <==> x in A^c union B^c.
+    $
   ],
   detailed: [
     外延性 `Set.ext` により、任意の $x in X$ を固定する。
@@ -238,8 +248,8 @@
 
   - *恒等写像*：$op("id")_X : X -> X$ を $op("id")_X (x) = x$ で定める。
   - *合成写像*：$f : X -> Y$ と $g : Y -> Z$ に対し、$g compose f : X -> Z$ を $(g compose f)(x) = g(f(x))$ で定める。
-  - *像*：$A subset X$ に対し、$f(A) = { y in Y mid(|) exists x in A, f(x) = y } subset Y$。
-  - *逆像*：$B subset Y$ に対し、$f^(-1)(B) = { x in X mid(|) f(x) in B } subset X$。（※ 逆写像が存在しなくても常に定義される。）
+  - *像*：$A subset.eq X$ に対し、$f(A) = { y in Y mid(|) exists x in A, f(x) = y } subset.eq Y$。
+  - *逆像*：$B subset.eq Y$ に対し、$f^(-1)(B) = { x in X mid(|) f(x) in B } subset.eq X$。（※ 逆写像が存在しなくても常に定義される。）
 ]
 
 #prop-box(
@@ -282,7 +292,7 @@
   num: "1.1.10",
   title: "逆像は集合演算を保つ",
 )[
-  写像 $f : X -> Y$ と任意の部分集合 $B, B_1, B_2 subset Y$ に対して、次が成り立つ。
+  写像 $f : X -> Y$ と任意の部分集合 $B, B_1, B_2 subset.eq Y$ に対して、次が成り立つ。
   1. $f^(-1)(B_1 union B_2) = f^(-1)(B_1) union f^(-1)(B_2)$
   2. $f^(-1)(B_1 inter B_2) = f^(-1)(B_1) inter f^(-1)(B_2)$
   3. $f^(-1)(B^c) = (f^(-1)(B))^c$
@@ -296,9 +306,24 @@
   ],
   standard: [
     任意の $x in X$ に対して、
-    1. $x in f^(-1)(B_1 union B_2) <==> f(x) in B_1 union B_2 <==> (f(x) in B_1 or f(x) in B_2) <==> x in f^(-1)(B_1) union f^(-1)(B_2)$。
-    2. $x in f^(-1)(B_1 inter B_2) <==> f(x) in B_1 inter B_2 <==> (f(x) in B_1 and f(x) in B_2) <==> x in f^(-1)(B_1) inter f^(-1)(B_2)$。
-    3. $x in f^(-1)(B^c) <==> f(x) in B^c <==> not (f(x) in B) <==> x in (f^(-1)(B))^c$。
+    1.
+    $
+      x in f^(-1)(B_1 union B_2) & <==> f(x) in B_1 union B_2 \
+                                 & <==> (f(x) in B_1 or f(x) in B_2) \
+                                 & <==> x in f^(-1)(B_1) union f^(-1)(B_2).
+    $
+    2.
+    $
+      x in f^(-1)(B_1 inter B_2) & <==> f(x) in B_1 inter B_2 \
+                                 & <==> (f(x) in B_1 and f(x) in B_2) \
+                                 & <==> x in f^(-1)(B_1) inter f^(-1)(B_2).
+    $
+    3.
+    $
+      x in f^(-1)(B^c) & <==> f(x) in B^c \
+                       & <==> not (f(x) in B) \
+                       & <==> x in (f^(-1)(B))^c.
+    $
   ],
   detailed: [
     `Set.preimage f B` の定義は `fun x => B (f x)` である。したがって任意の $x in X$ を固定すると：
@@ -323,7 +348,7 @@
   $
     f(A_1 inter A_2) = f(emptyset) = emptyset, quad f(A_1) inter f(A_2) = {1} inter {1} = {1}
   $
-  であり、$f(A_1 inter A_2) subset.neq f(A_1) inter f(A_2)$ となる（等号が一般に成り立つためには $f$ の単射性が必要である → 演習 1.1.1）。
+  であり、$f(A_1 inter A_2) subset f(A_1) inter f(A_2)$ となる（等号が一般に成り立つためには $f$ の単射性が必要である → 演習 1.1.1）。
 ]
 
 == 1.1.4 単射・全射・全単射と逆写像
@@ -396,6 +421,16 @@
   ],
 )
 
+#example-box(
+  id: "v1-c01-s01-ex-comp-inj-surj",
+  num: "1.1.14'",
+  title: "合成の単射性・全射性の具体例",
+)[
+  - *単射どうしの合成*：$f : RR -> RR_(>0), f(x) = e^x$ と $g : RR_(>0) -> RR_(>0), g(y) = y^2$ はともに単射なので、$(g compose f)(x) = e^(2x)$ も単射である。
+  - *定理 (4)・(5) の確認*：$f : NN -> ZZ, f(n) = n$ と $g : ZZ -> ZZ, g(m) = |m|$ とすると、$(g compose f)(n) = n$ は単射である。実際 $f$ は単射だが、$g$ は単射でない（$g(-1) = g(1) = 1$）。
+  - 同様に $f : RR -> RR, f(x) = x^2$ と $g : RR -> RR_(>= 0), g(y) = y$ は $(g compose f)(x) = x^2$ が全射なので $g$ は全射だが、$f$ は全射でない。
+]
+
 #thm-box(
   id: "v1-c01-s01-thm-bij-iff-inv",
   num: "1.1.15",
@@ -437,6 +472,15 @@
   ],
 )
 
+#example-box(
+  id: "v1-c01-s01-ex-bij-inv",
+  num: "1.1.15'",
+  title: "全単射と両側逆写像の具体例",
+)[
+  - $f : RR -> RR_(>0), f(x) = e^x$ に対し $g : RR_(>0) -> RR, g(y) = log y$ をとると、$g(f(x)) = log(e^x) = x$ かつ $f(g(y)) = e^(log y) = y$ なので、$f$ は全単射であり一意な逆写像 $f^(-1) = log$ を持つ。
+  - 一方 $h : RR -> RR_(>= 0), h(x) = x^2$ に対して $s : RR_(>= 0) -> RR, s(y) = sqrt(y)$ は右逆律 $h(s(y)) = y$ のみを満たすが、$s(h(-2)) = 2 eq.not -2$ のため左逆律は成り立たない。よって $h$ は全射だが単射ではなく、両側逆写像を持たない。
+]
+
 == 発展コラム
 
 #column-box(
@@ -477,8 +521,8 @@
   title: "像と共通部分・単射性の特徴づけ",
   problem: [
     写像 $f : X -> Y$ に対して、次を示せ。
-    1. 任意の $A_1, A_2 subset X$ について $f(A_1 inter A_2) subset f(A_1) inter f(A_2)$ が成り立つ。
-    2. 任意の $A_1, A_2 subset X$ について等号 $f(A_1 inter A_2) = f(A_1) inter f(A_2)$ が成り立つための必要十分条件は、$f$ が単射であることである。
+    1. 任意の $A_1, A_2 subset.eq X$ について $f(A_1 inter A_2) subset.eq f(A_1) inter f(A_2)$ が成り立つ。
+    2. 任意の $A_1, A_2 subset.eq X$ について等号 $f(A_1 inter A_2) = f(A_1) inter f(A_2)$ が成り立つための必要十分条件は、$f$ が単射であることである。
   ],
   hint: [
     (2) の ($<==$) では $y in f(A_1) inter f(A_2)$ に対して $f(x_1) = y = f(x_2)$ となる $x_1 in A_1, x_2 in A_2$ をとり、単射性を使う。($==>$) では $A_1 = {x_1}, A_2 = {x_2}$ を代入せよ。

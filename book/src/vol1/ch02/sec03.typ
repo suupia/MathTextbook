@@ -18,7 +18,7 @@
   num: "2.3.1",
   title: "部分群",
 )[
-  群 $G$ の部分集合 $H subset G$ が次の 3 条件を満たすとき、$H$ を $G$ の*部分群*（subgroup）といい、$H <= G$ と書く。
+  群 $G$ の部分集合 $H subset.eq G$ が次の 3 条件を満たすとき、$H$ を $G$ の*部分群*（subgroup）といい、$H <= G$ と書く。
   1. $e in H$
   2. $a, b in H ==> a b in H$（演算で閉じている）
   3. $a in H ==> a^(-1) in H$（逆元で閉じている）
@@ -29,7 +29,7 @@
   num: "2.3.2",
   title: "部分群の 1 ステップ判定条件",
 )[
-  群 $G$ の部分集合 $S subset G$ が部分群であるための必要十分条件は、
+  群 $G$ の部分集合 $S subset.eq G$ が部分群であるための必要十分条件は、
   $ S eq.not emptyset quad "かつ" quad forall a, b in S, a b^(-1) in S $
   が成り立つことである。
 ]
@@ -58,6 +58,15 @@
   lean-file: LEAN_FILE,
   lean-id: "v1-c02-s03-prop-subgroup-criterion",
 )
+
+#example-box(
+  id: "v1-c02-s03-ex-subgroups",
+  num: "2.3.2'",
+  title: "部分群の具体例と非例",
+)[
+  - *部分群の例*：$n ZZ <= (ZZ, +)$（$n in NN$）、特殊線形群 $op("SL")_n (RR) = { A in op("GL")_n (RR) mid(|) det A = 1 } <= op("GL")_n (RR)$、交代群 $A_n <= S_n$。
+  - *部分群でない例*：自然数全体 $NN subset (ZZ, +)$ は和で閉じているが逆元で閉じない。奇数全体の集合は単位元 $0$ を含まず和でも閉じない。
+]
 
 == 2.3.2 共通部分と生成部分群
 
@@ -92,10 +101,10 @@
   num: "2.3.4",
   title: "生成部分群と最小性（ガロア接続）",
 )[
-  群 $G$ の任意の部分集合 $S subset G$ に対して、$S$ を含むすべての部分群の共通部分
-  $ chevron.l S chevron.r := inter.big_(H <= G, S subset H) H $
+  群 $G$ の任意の部分集合 $S subset.eq G$ に対して、$S$ を含むすべての部分群の共通部分
+  $ chevron.l S chevron.r := inter.big_(H <= G, S subset.eq H) H $
   は $S$ を含む*最小の部分群*である。すなわち、任意の部分群 $H <= G$ に対して
-  $ chevron.l S chevron.r subset H <==> S subset H $
+  $ chevron.l S chevron.r subset.eq H <==> S subset.eq H $
   が成り立つ。
 ]
 
@@ -106,9 +115,9 @@
     「$S$ を含む部分群を全部集めて共通部分をとる」と、命題 2.3.3 から部分群になり、定義そのものから $S$ を含む任意の部分群 $H$ より必ず小さい。
   ],
   standard: [
-    $G$ 自身が $S$ を含む部分群なので、共通部分をとる族は空でない。命題 2.3.3 より $chevron.l S chevron.r$ は部分群である。また各 $x in S$ は $S subset H$ なるすべての $H$ に属するため $S subset chevron.l S chevron.r$。
+    $G$ 自身が $S$ を含む部分群なので、共通部分をとる族は空でない。命題 2.3.3 より $chevron.l S chevron.r$ は部分群である。また各 $x in S$ は $S subset.eq H$ なるすべての $H$ に属するため $S subset.eq chevron.l S chevron.r$。
 
-    最小性の同値について：($==>$) $S subset chevron.l S chevron.r subset H$。($<==$) $S subset H$ なる部分群 $H$ は共通部分の対象そのものなので $chevron.l S chevron.r subset H$。
+    最小性の同値について：($==>$) $S subset.eq chevron.l S chevron.r subset.eq H$。($<==$) $S subset.eq H$ なる部分群 $H$ は共通部分の対象そのものなので $chevron.l S chevron.r subset.eq H$。
   ],
   detailed: [
     Lean 4 では `Subgroup.closure S` の台集合を直接 `fun x => ∀ H : Subgroup G, Set.subset S H.carrier → H.carrier x` と定義する（インプレディカティブ構成）。
@@ -122,6 +131,19 @@
     `S ⊆ ⟨S⟩` と `⟨S⟩ ≤ H ↔ S ⊆ H` の組は、忘却関手 $U : bold("SubGrp")(G) -> cal(P)(G)$ と生成作用素 $chevron.l - chevron.r$ のあいだの*ガロア接続*（順序集合上の随伴）になっている。
   ],
 )
+
+#example-box(
+  id: "v1-c02-s03-ex-generated",
+  num: "2.3.4'",
+  title: "生成部分群 ⟨S⟩ の具体例",
+)[
+  - *$(ZZ, +)$ における生成*：$chevron.l 6, 10 chevron.r$ は $6 a + 10 b$ の形の整数全体であり、ユークリッドの互除法から $gcd(6, 10) = 2$ より $chevron.l 6, 10 chevron.r = 2 ZZ$。
+  - *対称群 $S_3$ の生成*：$sigma = (1 2 3)$, $tau = (1 2)$ とすると、
+    $
+      chevron.l sigma, tau chevron.r = {e, sigma, sigma^2, tau, tau sigma, tau sigma^2} = S_3
+    $
+    となる（2 元で 6 元すべてを生成）。
+]
 
 == 発展コラム
 
@@ -138,7 +160,7 @@
   kind: "category",
   title: "閉包作用素とガロア接続",
 )[
-  定理 2.3.4 の同値 $chevron.l S chevron.r subset H <==> S subset H$ は、部分集合の圏（包含による前順序）と部分群の圏の間の*随伴関手*の最も身近な例である。同じ構造は線形空間の張る部分空間 $op("span")(S)$、イデアル生成 $(S)$、位相空間の閉包 $overline(S)$ にもそのまま現れる。
+  定理 2.3.4 の同値 $chevron.l S chevron.r subset.eq H <==> S subset.eq H$ は、部分集合の圏（包含による前順序）と部分群の圏の間の*随伴関手*の最も身近な例である。同じ構造は線形空間の張る部分空間 $op("span")(S)$、イデアル生成 $(S)$、位相空間の閉包 $overline(S)$ にもそのまま現れる。
 ]
 
 == 演習問題
@@ -148,7 +170,7 @@
   num: "2.3.1",
   title: "2 つの部分群の和集合が部分群になる条件",
   problem: [
-    群 $G$ の部分群 $H, K <= G$ に対して、和集合 $H union K$ が部分群であるための必要十分条件が「$H subset K$ または $K subset H$」であることを示せ。
+    群 $G$ の部分群 $H, K <= G$ に対して、和集合 $H union K$ が部分群であるための必要十分条件が「$H subset.eq K$ または $K subset.eq H$」であることを示せ。
   ],
   hint: [
     ($==>$) で背理法を使い、$h in H without K$ と $k in K without H$ をとって $h k in H union K$ を考えよ。
@@ -156,7 +178,7 @@
   solution: [
     ($<==$) どちらかが他方に含まれるなら $H union K$ は大きい方そのものなので部分群である。
 
-    ($==>$) もし $H subset.not K$ かつ $K subset.not H$ なら、$h in H without K$ と $k in K without H$ が存在する。$H union K$ は部分群なので $h k in H union K$。もし $h k in H$ なら $k = h^(-1)(h k) in H$ となり矛盾。もし $h k in K$ なら $h = (h k) k^(-1) in K$ となり矛盾。よって $H subset K$ または $K subset H$ である。
+    ($==>$) もし $H ⊈ K$ かつ $K ⊈ H$ なら、$h in H without K$ と $k in K without H$ が存在する。$H union K$ は部分群なので $h k in H union K$。もし $h k in H$ なら $k = h^(-1)(h k) in H$ となり矛盾。もし $h k in K$ なら $h = (h k) k^(-1) in K$ となり矛盾。よって $H subset.eq K$ または $K subset.eq H$ である。
   ],
 )
 

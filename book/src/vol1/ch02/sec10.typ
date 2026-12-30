@@ -18,7 +18,7 @@
   num: "2.10.1",
   title: "剰余群の普遍性と第 1 準同型定理",
 )[
-  1. *剰余群の普遍性*：$N ⊴ G$ および群準同型 $phi : G -> H$ が $N subset ker(phi)$ を満たすとき、$psi compose pi = phi$ を満たす群準同型 $psi : G \/ N -> H$ が*ただ 1 つ*存在する。
+  1. *剰余群の普遍性*：$N ⊴ G$ および群準同型 $phi : G -> H$ が $N subset.eq ker(phi)$ を満たすとき、$psi compose pi = phi$ を満たす群準同型 $psi : G \/ N -> H$ が*ただ 1 つ*存在する。
   2. *第 1 準同型定理*：任意の群準同型 $phi : G -> H$ に対して、$ker(phi) ⊴ G$ であり、誘導される写像
     $
       overline(phi) : G \/ ker(phi) -> op("Im")(phi), quad overline(phi)(x ker(phi)) = phi(x)
@@ -33,10 +33,21 @@
     $phi$ が $N$ を $e$ に潰すなら、$N$ で割った $G \/ N$ を経由しても情報は一切失われない。とくに $ker(phi)$ ちょうどで割り、終域を $op("Im")(phi)$ に絞れば、単射かつ全射な群同型になる。
   ],
   standard: [
-    (1) $a N = b N ==> a^(-1) b in N subset ker(phi) ==> phi(a)^(-1) phi(b) = e ==> phi(a) = phi(b)$ なので、$psi(a N) := phi(a)$ は well-defined。さらに $psi((a N)(b N)) = phi(a b) = phi(a) phi(b) = psi(a N) psi(b N)$ より準同型。一意性は $psi'(a N) = phi(a) = psi(a N)$ から明らか。
+    (1) 代表元の独立性は
+    $
+      a N = b N & ==> a^(-1) b in N subset.eq ker(phi) \
+                & ==> phi(a)^(-1) phi(b) = e \
+                & ==> phi(a) = phi(b)
+    $
+    なので、$psi(a N) := phi(a)$ は well-defined。さらに $psi((a N)(b N)) = phi(a b) = phi(a) phi(b) = psi(a N) psi(b N)$ より準同型。一意性は $psi'(a N) = phi(a) = psi(a N)$ から明らか。
 
     (2) $N = ker(phi)$ をとれば (1) より well-defined な準同型 $overline(phi) : G \/ ker(phi) -> op("Im")(phi)$ が得られる。
-    - *単射*：$overline(phi)(a ker(phi)) = overline(phi)(b ker(phi)) ==> phi(a) = phi(b) ==> a^(-1) b in ker(phi) ==> a ker(phi) = b ker(phi)$。
+    - *単射*：
+      $
+        overline(phi)(a ker(phi)) = overline(phi)(b ker(phi)) & ==> phi(a) = phi(b) \
+        & ==> a^(-1) b in ker(phi) \
+        & ==> a ker(phi) = b ker(phi).
+      $
     - *全射*：任意の $y in op("Im")(phi)$ に対し $y = phi(x) = overline(phi)(x ker(phi))$。
   ],
   detailed: [
@@ -45,6 +56,16 @@
   lean-file: LEAN_FILE,
   lean-id: "v1-c02-s10-thm-first-iso",
 )
+
+#example-box(
+  id: "v1-c02-s10-ex-first-iso",
+  num: "2.10.1'",
+  title: "第 1 準同型定理の具体例：GLₙ(ℝ)/SLₙ(ℝ) ≅ ℝˣ",
+)[
+  行列式準同型 $det : op("GL")_n (RR) -> RR^(times)$ は全射で核は $op("SL")_n (RR)$ であるから、第 1 準同型定理により
+  $ op("GL")_n (RR) \/ op("SL")_n (RR) tilde.equiv RR^(times) $
+  が直ちに従う。同様に符号準同型 $op("sgn") : S_n -> {plus.minus 1}$（$n >= 2$）からは $S_n \/ A_n tilde.equiv ZZ \/ 2 ZZ$ が得られる。
+]
 
 == 2.10.2 第 2 準同型定理（ダイヤモンド同型定理）
 
@@ -79,6 +100,16 @@
   lean-id: "v1-c02-s10-thm-second-iso",
 )
 
+#example-box(
+  id: "v1-c02-s10-ex-second-iso",
+  num: "2.10.2'",
+  title: "第 2 準同型定理の具体例：4ℤ/12ℤ ≅ 2ℤ/6ℤ",
+)[
+  加法群 $G = ZZ$ で $H = 4 ZZ$, $N = 6 ZZ$ とおく。このとき $H + N = gcd(4, 6) ZZ = 2 ZZ$、$H inter N = op("lcm")(4, 6) ZZ = 12 ZZ$ である。したがって第 2 準同型定理により
+  $ 4 ZZ \/ 12 ZZ tilde.equiv 2 ZZ \/ 6 ZZ $
+  （どちらも位数 3 の巡回群 $ZZ \/ 3 ZZ$）が得られる。
+]
+
 == 2.10.3 第 3 準同型定理
 
 #thm-box(
@@ -86,7 +117,7 @@
   num: "2.10.3",
   title: "第 3 準同型定理",
 )[
-  群 $G$ の正規部分群 $N, K ⊴ G$ が $N subset K$ を満たすならば、$K \/ N ⊴ G \/ N$ であり、群同型
+  群 $G$ の正規部分群 $N, K ⊴ G$ が $N subset.eq K$ を満たすならば、$K \/ N ⊴ G \/ N$ であり、群同型
   $ (G \/ N) \/ (K \/ N) tilde.equiv G \/ K $
   が成り立つ。
 ]
@@ -98,7 +129,7 @@
     「分数の約分」と同じである！まず $N$ で割り、さらに $K \/ N$ で割る操作は、最初から一気に $K$ で割る操作と同じ結果になる。
   ],
   standard: [
-    自然な射影 $pi_K : G -> G \/ K$ の核は $K$ であり $N subset K$ なので、定理 2.10.1 (1)（剰余群の普遍性）より全射群準同型 $overline(pi)_K : G \/ N -> G \/ K, g N |-> g K$ が存在する。その核は
+    自然な射影 $pi_K : G -> G \/ K$ の核は $K$ であり $N subset.eq K$ なので、定理 2.10.1 (1)（剰余群の普遍性）より全射群準同型 $overline(pi)_K : G \/ N -> G \/ K, g N |-> g K$ が存在する。その核は
     $
       ker(overline(pi)_K) = { g N in G \/ N mid(|) g K = K } = { g N mid(|) g in K } = K \/ N
     $
@@ -113,6 +144,16 @@
     第 1・第 2・第 3 準同型定理は、いずれも「適切な全射準同型を作って第 1 準同型定理に流し込む」という統一戦略で証明できる。
   ],
 )
+
+#example-box(
+  id: "v1-c02-s10-ex-third-iso",
+  num: "2.10.3'",
+  title: "第 3 準同型定理の具体例：(ℤ/12ℤ)/(4ℤ/12ℤ) ≅ ℤ/4ℤ",
+)[
+  $G = ZZ$, $N = 12 ZZ$, $K = 4 ZZ$ とおくと $N subset.eq K$。$G \/ N = ZZ \/ 12 ZZ$, $K \/ N = 4 ZZ \/ 12 ZZ = {[0], [4], [8]}$, $G \/ K = ZZ \/ 4 ZZ$ であり、第 3 準同型定理から
+  $ (ZZ \/ 12 ZZ) \/ (4 ZZ \/ 12 ZZ) tilde.equiv ZZ \/ 4 ZZ $
+  （「分数の約分」のように $12 ZZ$ が打ち消し合う）が得られる。
+]
 
 == 発展コラム
 

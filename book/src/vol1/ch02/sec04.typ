@@ -23,6 +23,16 @@
   - ある 1 元 $g in G$ に対して $G = chevron.l g chevron.r = { g^k mid(|) k in ZZ }$ が成り立つとき、$G$ を*巡回群*（cyclic group）という。
 ]
 
+#example-box(
+  id: "v1-c02-s04-ex-orders",
+  num: "2.4.1'",
+  title: "元の位数の具体例",
+)[
+  - 乗法群 $CC^(times)$ において $i^1 = i, i^2 = -1, i^3 = -i, i^4 = 1$ なので $op("ord")(i) = 4$。一方 $2 in CC^(times)$ は無限位数。
+  - 加法群 $ZZ \/ 6 ZZ$ において $[2] + [2] + [2] = [6] = [0]$ なので $op("ord")([2]) = 3$。
+  - 対称群 $S_3$ において、互換 $(1 2)$ の位数は $2$、3 巡回置換 $(1 2 3)$ の位数は $3$。
+]
+
 #prop-box(
   id: "v1-c02-s04-prop-gpow-laws",
   num: "2.4.2",
@@ -88,6 +98,15 @@
   lean-id: "v1-c02-s04-thm-order-divides",
 )
 
+#example-box(
+  id: "v1-c02-s04-ex-order-divides",
+  num: "2.4.3'",
+  title: "位数の整除性による冪計算の具体例",
+)[
+  - $CC^(times)$ の $i$ は $op("ord")(i) = 4$。$4 divides 100$ なので直ちに $i^(100) = 1$。また $2027 = 4 times 506 + 3$ なので $i^(2027) = i^3 = -i$。
+  - $S_3$ の $(1 2 3)$ は位数 $3$。$2026 = 3 times 675 + 1$ なので $(1 2 3)^(2026) = (1 2 3)$。
+]
+
 #prop-box(
   id: "v1-c02-s04-prop-cyclic-abelian",
   num: "2.4.4",
@@ -147,7 +166,11 @@
   solution: [
     $d = gcd(n, k)$ とし、$n = d n'$, $k = d k'$（$gcd(n', k') = 1$）とおく。定理 2.4.3 より
     $
-      (a^k)^m = e <==> a^(k m) = e <==> n divides k m <==> d n' divides d k' m <==> n' divides k' m <==> n' divides m.
+      (a^k)^m = e & <==> a^(k m) = e \
+                  & <==> n divides k m \
+                  & <==> d n' divides d k' m \
+                  & <==> n' divides k' m \
+                  & <==> n' divides m.
     $
     これを満たす最小の正整数 $m$ は $n' = n \/ d = n \/ gcd(n, k)$ である。
   ],

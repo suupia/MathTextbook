@@ -38,7 +38,13 @@
     $K$ から $G times H$ への写像の条件は第 1 成分と第 2 成分に完全に分解されるため、$chi(k) = (phi(k), psi(k))$ の一択である。
   ],
   standard: [
-    *存在*：$chi(k) := (phi(k), psi(k))$ と定めると、$chi(a b) = (phi(a b), psi(a b)) = (phi(a) phi(b), psi(a) psi(b)) = chi(a) chi(b)$ より群準同型であり、定義より $p_1 compose chi = phi, p_2 compose chi = psi$。
+    *存在*：$chi(k) := (phi(k), psi(k))$ と定めると、
+    $
+      chi(a b) & = (phi(a b), psi(a b)) \
+               & = (phi(a) phi(b), psi(a) psi(b)) \
+               & = chi(a) chi(b)
+    $
+    より群準同型であり、定義より $p_1 compose chi = phi, p_2 compose chi = psi$。
     *一意性*：$chi'$ も同じ 2 式を満たすなら、任意の $k in K$ について第 1 成分が $phi(k)$、第 2 成分が $psi(k)$ に一致するため $chi'(k) = chi(k)$。
   ],
   detailed: [
@@ -47,6 +53,16 @@
   lean-file: LEAN_FILE,
   lean-id: "v1-c02-s09-thm-direct-prod-universal",
 )
+
+#example-box(
+  id: "v1-c02-s09-ex-direct-prod-univ",
+  num: "2.9.2'",
+  title: "直積群の普遍性の具体例",
+)[
+  2 つの剰余準同型 $phi : ZZ -> ZZ \/ 2 ZZ, n |-> [n]_2$ と $psi : ZZ -> ZZ \/ 3 ZZ, n |-> [n]_3$ を与えると、普遍性により一意な準同型
+  $ chi : ZZ -> ZZ \/ 2 ZZ times ZZ \/ 3 ZZ, quad n |-> ([n]_2, [n]_3) $
+  が定まる。その核は $2 ZZ inter 3 ZZ = 6 ZZ$ であり、第 1 準同型定理（2.10 節）から $ZZ \/ 6 ZZ tilde.equiv ZZ \/ 2 ZZ times ZZ \/ 3 ZZ$（中国剰余定理）が直ちに従う。
+]
 
 == 2.9.2 内部直積の判定定理
 
@@ -73,7 +89,12 @@
   standard: [
     *可換性*：任意の $h in H, k in K$ に対し $c = h k h^(-1) k^(-1)$ を考える。$H ⊴ G$ より $k h^(-1) k^(-1) in H$ なので $c = h (k h^(-1) k^(-1)) in H$。同様に $K ⊴ G$ より $h k h^(-1) in K$ なので $c = (h k h^(-1)) k^(-1) in K$。よって $c in H inter K = {e}$ すなわち $h k = k h$。
 
-    *準同型*：$phi((h_1, k_1)(h_2, k_2)) = h_1 h_2 k_1 k_2 = h_1 k_1 h_2 k_2 = phi(h_1, k_1) phi(h_2, k_2)$（$h_2$ と $k_1$ の可換性より）。
+    *準同型*：$h_2$ と $k_1$ の可換性より、
+    $
+      phi((h_1, k_1)(h_2, k_2)) & = h_1 h_2 k_1 k_2 \
+                                & = h_1 k_1 h_2 k_2 \
+                                & = phi(h_1, k_1) phi(h_2, k_2).
+    $
 
     *単射・全射*：$h k = e$ なら $h = k^(-1) in H inter K = {e}$ より $h = e, k = e$ となり $ker(phi) = {(e, e)}$。全射性は条件 (3) そのものである。
   ],
@@ -83,6 +104,16 @@
   lean-file: LEAN_FILE,
   lean-id: "v1-c02-s09-thm-internal-direct-prod",
 )
+
+#example-box(
+  id: "v1-c02-s09-ex-internal-direct-prod",
+  num: "2.9.3'",
+  title: "内部直積の具体例：ℤ/6ℤ と ℝ^×",
+)[
+  - *$(ZZ \/ 6 ZZ, +)$*：$H = {[0], [3]} tilde.equiv ZZ \/ 2 ZZ$, $K = {[0], [2], [4]} tilde.equiv ZZ \/ 3 ZZ$ はどちらも正規で $H inter K = {[0]}$、$H + K = ZZ \/ 6 ZZ$。よって $ZZ \/ 6 ZZ tilde.equiv H times K tilde.equiv ZZ \/ 2 ZZ times ZZ \/ 3 ZZ$。
+  - *$(RR^(times), dot)$*：$H = {1, -1}$, $K = RR_(>0)$ とおくと $H inter K = {1}$, $H K = RR^(times)$ であり、$RR^(times) tilde.equiv {plus.minus 1} times RR_(>0)$。
+  - *非例（$S_3$）*：$H = A_3$ は正規だが $K = {e, (1 2)}$ は正規でないため、$S_3$ は $H times K$ に同型ではない（実際 $S_3$ は非可換）。
+]
 
 == 2.9.3 直積の元の位数
 
@@ -122,7 +153,11 @@
   kind: "galois",
   title: "合成体のガロア群と直積",
 )[
-  体 $K$ 上の 2 つのガロア拡大 $L_1, L_2$ が $L_1 inter L_2 = K$ を満たすとき、その合成体 $L_1 L_2$ のガロア群は直積に分解する：$op("Gal")(L_1 L_2 \/ K) tilde.equiv op("Gal")(L_1 \/ K) times op("Gal")(L_2 \/ K)$。たとえば $QQ(sqrt(2), sqrt(3)) \/ QQ$ のガロア群は $ZZ \/ 2 ZZ times ZZ \/ 2 ZZ$（クラインの四元群）である！
+  体 $K$ 上の 2 つのガロア拡大 $L_1, L_2$ が $L_1 inter L_2 = K$ を満たすとき、その合成体 $L_1 L_2$ のガロア群は直積に分解する：
+  $
+    op("Gal")(L_1 L_2 \/ K) tilde.equiv op("Gal")(L_1 \/ K) times op("Gal")(L_2 \/ K).
+  $
+  たとえば $QQ(sqrt(2), sqrt(3)) \/ QQ$ のガロア群は $ZZ \/ 2 ZZ times ZZ \/ 2 ZZ$（クラインの四元群）である！
 ]
 
 #column-box(

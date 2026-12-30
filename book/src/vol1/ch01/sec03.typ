@@ -80,7 +80,7 @@
   2. *反対称律*：$forall x, y in P, (x <= y and y <= x ==> x = y)$
   3. *推移律*：$forall x, y, z in P, (x <= y and y <= z ==> x <= z)$
 
-  また $P$ の部分集合 $C subset P$ と元 $u, m in P$ について次のように定義する。
+  また $P$ の部分集合 $C subset.eq P$ と元 $u, m in P$ について次のように定義する。
   - *鎖（chain / 全順序部分集合）*：$forall x, y in C, (x <= y or y <= x)$。
   - *上界（upper bound）*：$u$ が $C$ の上界とは、$forall x in C, x <= u$ が成り立つこと。
   - *極大元（maximal element）*：$m$ が $P$ の極大元とは、$forall x in P, (m <= x ==> x = m)$ が成り立つこと。
@@ -92,7 +92,7 @@
   num: "1.3.4",
   title: "半順序集合と極大元の例",
 )[
-  - 集合 $X$ のべき集合 $cal(P)(X)$ は包含関係 $subset$ について半順序集合になり、任意の鎖 $cal(C)$ は和集合 $union.big_(A in cal(C)) A$ を上界に持つ（極大元は $X$）。
+  - 集合 $X$ のべき集合 $cal(P)(X)$ は包含関係 $subset.eq$ について半順序集合になり、任意の鎖 $cal(C)$ は和集合 $union.big_(A in cal(C)) A$ を上界に持つ（極大元は $X$）。
   - $P = {2, 3, 4, 5, 6}$ を整除関係 $a divides b$ で順序づけると、極大元は $4, 5, 6$ の 3 つ存在する（最大元は存在しない）。
 ]
 
@@ -121,23 +121,23 @@
     もし極大元が 1 つもなければ、どんな鎖に対しても「そのすべての元より*真に大きい*元」を選び出す関数 `succ` が作れる（選択公理）。すると `succ` によって下から整列に積み上げた「良い集合」を全部集めて合併すると、それ自体が最大の「良い集合」$M$ になる。ところが $M$ の上にさらにもう 1 個 $u = op("succ")(M)$ を乗せても「良い集合」のままなので $u in M$ となり、$u < u$ という矛盾が起きる。
   ],
   standard: [
-    背理法により、$P$ に極大元が存在しないと仮定する。すると各鎖 $C subset P$ に対し上界 $u$ が存在し、極大元でないことから $u < v$ なる $v$ が存在する。よって選択公理により、すべての鎖 $C$ に狭義の上界 $op("succ")(C)$（$forall x in C, x < op("succ")(C)$）を割り当てる関数が定まる。
+    背理法により、$P$ に極大元が存在しないと仮定する。すると各鎖 $C subset.eq P$ に対し上界 $u$ が存在し、極大元でないことから $u < v$ なる $v$ が存在する。よって選択公理により、すべての鎖 $C$ に狭義の上界 $op("succ")(C)$（$forall x in C, x < op("succ")(C)$）を割り当てる関数が定まる。
 
-    部分集合 $A subset P$ が *good（適合的）* であるとは、(a) $A$ が整列集合（任意の空でない部分集合が最小元を持つ全順序集合）であり、(b) すべての $x in A$ に対し $x = op("succ")({ y in A mid(|) y < x })$ が成り立つことをいう。
+    部分集合 $A subset.eq P$ が *good（適合的）* であるとは、(a) $A$ が整列集合（任意の空でない部分集合が最小元を持つ全順序集合）であり、(b) すべての $x in A$ に対し $x = op("succ")({ y in A mid(|) y < x })$ が成り立つことをいう。
 
     1. *比較可能性*：2 つの good 集合 $A, B$ があれば、一方は他方の始切片（下方に閉じた部分集合）になる。実際、共通の始切片 $D = { x in A inter B mid(|) A_(< x) = B_(< x) }$ をとる。もし $A without D$ と $B without D$ がともに空でなければ、それぞれの最小元 $a, b$ は $A_(< a) = D = B_(< b)$ を満たすため $a = op("succ")(D) = b$ となり $a in D$ に矛盾する。
     2. *合併 $M$ も good*：すべての good 集合の合併 $M = union.big_(A "good") A$ をとると、(1) より各 good 集合 $A$ は $M$ の始切片になる。これより $M$ が鎖かつ整列で、各 $x in M$ について $M_(< x) = A_(< x)$（$x in A$）が成り立つため、$M$ 自身も good である。
-    3. *矛盾*：$u = op("succ")(M)$ とおくと、$forall x in M, x < u$（とくに $u in.not M$）。ここで $M' = M union {u}$ を考えると $M'$ もまた good になる。したがって $u in M' subset M$ となり、$u in.not M$ に矛盾する。
+    3. *矛盾*：$u = op("succ")(M)$ とおくと、$forall x in M, x < u$（とくに $u in.not M$）。ここで $M' = M union {u}$ を考えると $M'$ もまた good になる。したがって $u in M' subset.eq M$ となり、$u in.not M$ に矛盾する。
   ],
   detailed: [
     本証明は Jonathan Lewin（1991）による、超限帰納法や順序数を表に出さない極めて簡明な証明である。
 
     1. *狭義上界関数 `succ` の構成*：鎖 $C$ に対し `hchain C hC` で上界 `u` を得、`¬ ∃ m, IsMaximal le m` から `v > u` を取り、推移律より `∀ x ∈ C, x < v` を得る。`Classical.choose` によって `succ : Set P → P` を定義する（鎖でない集合には空鎖の上界 `x0` を返す）。
-    2. *始切片と比較可能性*：`InitSeg A B` を「$A subset B$ かつ $a in A, b in B, b < a ==> b in A$」と定義する。2 つの good 集合 $A, B$ に対し $D = { x in A inter B mid(|) {z in A mid(|) z < x} = {z in B mid(|) z < x} }$ とおく。
+    2. *始切片と比較可能性*：`InitSeg A B` を「$A subset.eq B$ かつ $a in A, b in B, b < a ==> b in A$」と定義する。2 つの good 集合 $A, B$ に対し $D = { x in A inter B mid(|) {z in A mid(|) z < x} = {z in B mid(|) z < x} }$ とおく。
       - $D$ は $A$ と $B$ 双方の始切片である（$z < b < a$ の推移律による）。
-      - $A without D = emptyset$ なら $A subset D subset B$ で `InitSeg A B` が従う。$B without D = emptyset$ も同様。
+      - $A without D = emptyset$ なら $A subset.eq D subset.eq B$ で `InitSeg A B` が従う。$B without D = emptyset$ も同様。
       - 両方非空なら整列性より最小元 $a in A without D$ と $b in B without D$ が存在する。$z in A$ で $z < a$ なら最小性より $z in D$、逆に $z in D$ なら始切片性より $a < z$ はあり得ず（また $a eq.not z$ なので）$z < a$。よって $A_(< a) = D$、同様に $B_(< b) = D$。したがって $a = op("succ")(D) = b$ となり $a in D$ が導かれ矛盾する。
-    3. *最大 good 集合 $M$*：$M = union.big_(A "good") A$ とおく。比較可能性より各 good 集合 $A$ について `InitSeg A M` が従い、$M$ の整列性（非空 $S subset M$ の元 $s$ を含む good $A$ をとり、$S inter A$ の最小元が $S$ 全体の最小元になる）と適合性 $x = op("succ")(M_(< x))$ がすべて直接検証できる。
+    3. *最大 good 集合 $M$*：$M = union.big_(A "good") A$ とおく。比較可能性より各 good 集合 $A$ について `InitSeg A M` が従い、$M$ の整列性（非空 $S subset.eq M$ の元 $s$ を含む good $A$ をとり、$S inter A$ の最小元が $S$ 全体の最小元になる）と適合性 $x = op("succ")(M_(< x))$ がすべて直接検証できる。
     4. *拡張 $M' = M union {u}$*：$u = op("succ")(M)$ は $M$ のすべての元より真に大きい。よって $M'$ の任意の非空部分集合は $S inter M eq.not emptyset$ ならその最小元を、そうでなければ $u$ を最小元に持つ。さらに $x in M$ の下切片は変わらず、$u$ の下切片はまさに $M$ なので $M'$ も good。よって $u in M$ が得られ $u < u$ に矛盾する。
   ],
   lean-file: LEAN_FILE,
@@ -147,12 +147,21 @@
   ],
 )
 
+#example-box(
+  id: "v1-c01-s03-ex-zorn-apps",
+  num: "1.3.6'",
+  title: "ツォルンの補題の適用例：極大イデアルと基底",
+)[
+  - *ベクトル空間の基底の存在*：$V$ の 1 次独立な部分集合全体の族 $cal(L)$ を包含関係で順序づける。$emptyset in cal(L)$ であり、鎖 $cal(K) subset.eq cal(L)$ の合併 $U = union.big_(S in cal(K)) S$ も（1 次関係は有限個の元しか使わないので）1 次独立。ツォルンの補題より極大元 $B in cal(L)$ が存在し、これが $V$ の基底になる。
+  - *有限半順序での確認*：$P = {emptyset, {1}, {2}, {1, 2}}$ を $subset.eq$ で順序づけると、ハウスドルフの極大原理（系 1.3.7）が保証する極大鎖は $emptyset subset {1} subset {1, 2}$ および $emptyset subset {2} subset {1, 2}$ の 2 つである。
+]
+
 #cor-box(
   id: "v1-c01-s03-cor-max-chain",
   num: "1.3.7",
   title: "ハウスドルフの極大原理（極大鎖の存在）",
 )[
-  任意の半順序集合 $(P, <=)$ には、包含関係に関して極大な鎖 $C subset P$ が存在する（すなわち、$C subset C'$ なる任意の鎖 $C'$ について $C' = C$）。
+  任意の半順序集合 $(P, <=)$ には、包含関係に関して極大な鎖 $C subset.eq P$ が存在する（すなわち、$C subset.eq C'$ なる任意の鎖 $C'$ について $C' = C$）。
 ]
 
 #proof4(
@@ -162,7 +171,7 @@
     「鎖全体の集合」を包含関係で並べると、鎖の鎖（入れ子の鎖たち）の合併は再び鎖になるため、ツォルンの補題をそのまま適用できる。
   ],
   standard: [
-    $cal(C)$ を $P$ のすべての鎖からなる集合族とし、包含関係 $subset$ によって半順序集合とみなす。空集合は鎖なので $emptyset in cal(C)$ であり、また $cal(C)$ 内の任意の鎖 $cal(K)$ に対して合併 $U = union.big_(C in cal(K)) C$ をとると、$x, y in U$ に対し $x in C_1, y in C_2$（$C_1, C_2 in cal(K)$）が存在する。$cal(K)$ が鎖なので $C_1 subset C_2$ または $C_2 subset C_1$ であり、いずれにせよ $x, y$ は同じ鎖に属し比較可能。よって $U$ も鎖で $cal(K)$ の上界となる。ツォルンの補題より $cal(C)$ に極大元 $M$ が存在する。
+    $cal(C)$ を $P$ のすべての鎖からなる集合族とし、包含関係 $subset.eq$ によって半順序集合とみなす。空集合は鎖なので $emptyset in cal(C)$ であり、また $cal(C)$ 内の任意の鎖 $cal(K)$ に対して合併 $U = union.big_(C in cal(K)) C$ をとると、$x, y in U$ に対し $x in C_1, y in C_2$（$C_1, C_2 in cal(K)$）が存在する。$cal(K)$ が鎖なので $C_1 subset.eq C_2$ または $C_2 subset.eq C_1$ であり、いずれにせよ $x, y$ は同じ鎖に属し比較可能。よって $U$ も鎖で $cal(K)$ の上界となる。ツォルンの補題より $cal(C)$ に極大元 $M$ が存在する。
   ],
   detailed: [
     1. 型 `Ch := { C : Set P // IsChain le C }` と関係 `subRel C₁ C₂ := Set.subset C₁.val C₂.val` を定義する。反射・反対称（`Subtype.ext` と `Set.ext`）・推移の各公理は直ちに従う。
@@ -231,7 +240,7 @@
   ],
   solution: [
     1. もし $1 in U$ ならば、ある $I in cal(C)$ で $1 in I$ となり $I$ が真のイデアルであることに矛盾する。よって $1 in.not U$。
-    2. $x, y in U$ とすると $x in I_1, y in I_2$ なる $I_1, I_2 in cal(C)$ がある。$cal(C)$ は鎖なので $I_1 subset I_2$ または $I_2 subset I_1$。たとえば $I_1 subset I_2$ なら $x, y in I_2$ となり $x + y in I_2 subset U$。また任意の $r in R$ と $x in I_1$ について $r x in I_1 subset U$。よって $U$ も真のイデアルであり $cal(S)$ に属する。
+    2. $x, y in U$ とすると $x in I_1, y in I_2$ なる $I_1, I_2 in cal(C)$ がある。$cal(C)$ は鎖なので $I_1 subset.eq I_2$ または $I_2 subset.eq I_1$。たとえば $I_1 subset.eq I_2$ なら $x, y in I_2$ となり $x + y in I_2 subset.eq U$。また任意の $r in R$ と $x in I_1$ について $r x in I_1 subset.eq U$。よって $U$ も真のイデアルであり $cal(S)$ に属する。
     以上からツォルンの補題により極大元（極大イデアル）が存在する。
   ],
 )

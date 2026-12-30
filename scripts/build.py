@@ -160,6 +160,138 @@ SECTIONS = [
         "out": "vol1/ch02/sec10.html",
         "description": "剰余群の普遍性・第 1 / 第 2 / 第 3 準同型定理（3 証明）。",
     },
+    # 第3章 群を学ぶ理由
+    {
+        "vol": "第1巻 群論入門",
+        "chapter": "第3章 群を学ぶ理由",
+        "code": "3.1",
+        "title": "3 次方程式と 4 次方程式の解法",
+        "src": "book/src/vol1/ch03/sec01.typ",
+        "notes": "notes/vol1/ch03/sec01.md",
+        "out": "vol1/ch03/sec01.html",
+        "description": "カルダノの恒等式とフェラーリの 4 次分解恒等式（2 証明）。",
+    },
+    {
+        "vol": "第1巻 群論入門",
+        "chapter": "第3章 群を学ぶ理由",
+        "code": "3.2",
+        "title": "なぜ群を学ぶのか",
+        "src": "book/src/vol1/ch03/sec02.typ",
+        "notes": "notes/vol1/ch03/sec02.md",
+        "out": "vol1/ch03/sec02.html",
+        "description": "対称群 Perm(X) の群構造とケイリーの定理（2 証明）。",
+    },
+    {
+        "vol": "第1巻 群論入門",
+        "chapter": "第3章 群を学ぶ理由",
+        "code": "3.3",
+        "title": "群の性質と構造",
+        "src": "book/src/vol1/ch03/sec03.typ",
+        "notes": "notes/vol1/ch03/sec03.md",
+        "out": "vol1/ch03/sec03.html",
+        "description": "内部自己同型群 Inn(G) ≅ G/Z(G) と単純群の準同型二分法（2 証明）。",
+    },
+    # 第4章 群論の基本定理
+    {
+        "vol": "第1巻 群論入門",
+        "chapter": "第4章 群論の基本定理",
+        "code": "4.1",
+        "title": "群の作用と軌道・安定化群定理",
+        "src": "book/src/vol1/ch04/sec01.typ",
+        "notes": "notes/vol1/ch04/sec01.md",
+        "out": "vol1/ch04/sec01.html",
+        "description": "群作用と置換表現の対応・軌道安定化群定理・共役作用と類等式（3 証明）。",
+    },
+    {
+        "vol": "第1巻 群論入門",
+        "chapter": "第4章 群論の基本定理",
+        "code": "4.2",
+        "title": "対称群の共役類と巡回置換",
+        "src": "book/src/vol1/ch04/sec02.typ",
+        "notes": "notes/vol1/ch04/sec02.md",
+        "out": "vol1/ch04/sec02.html",
+        "description": "互いに素な置換の可換性と互換・3 巡回置換の共役公式（2 証明）。",
+    },
+    {
+        "vol": "第1巻 群論入門",
+        "chapter": "第4章 群論の基本定理",
+        "code": "4.3",
+        "title": "交換子群と可解群",
+        "src": "book/src/vol1/ch04/sec03.typ",
+        "notes": "notes/vol1/ch04/sec03.md",
+        "out": "vol1/ch04/sec03.html",
+        "description": "交換子群の正規性・アーベル化の普遍性・可解群の基本定理（3 証明）。",
+    },
+    {
+        "vol": "第1巻 群論入門",
+        "chapter": "第4章 群論の基本定理",
+        "code": "4.4",
+        "title": "p 群とその構造",
+        "src": "book/src/vol1/ch04/sec04.typ",
+        "notes": "notes/vol1/ch04/sec04.md",
+        "out": "vol1/ch04/sec04.html",
+        "description": "p 群の不動点合同式・中心の非自明性・位数 p² の可換性（3 証明）。",
+    },
+    {
+        "vol": "第1巻 群論入門",
+        "chapter": "第4章 群論の基本定理",
+        "code": "4.5",
+        "title": "シローの定理",
+        "src": "book/src/vol1/ch04/sec05.typ",
+        "notes": "notes/vol1/ch04/sec05.md",
+        "out": "vol1/ch04/sec05.html",
+        "description": "シローの第 1・第 2・第 3 定理の完全証明と位数 15, 30, 56 への応用（3 証明）。",
+    },
+    {
+        "vol": "第1巻 群論入門",
+        "chapter": "第4章 群論の基本定理",
+        "code": "4.6",
+        "title": "生成元と関係式",
+        "src": "book/src/vol1/ch04/sec06.typ",
+        "notes": "notes/vol1/ch04/sec06.md",
+        "out": "vol1/ch04/sec06.html",
+        "description": "自由群の普遍性・群の表示の普遍性・二面体群 Dₙ（3 証明）。",
+    },
+    {
+        "vol": "第1巻 群論入門",
+        "chapter": "第4章 群論の基本定理",
+        "code": "4.7",
+        "title": "位数 12 の群の分類",
+        "src": "book/src/vol1/ch04/sec07.typ",
+        "notes": "notes/vol1/ch04/sec07.md",
+        "out": "vol1/ch04/sec07.html",
+        "description": "半直積の構成・シロー正規性二分法・位数 12 の全 5 群分類（2 証明）。",
+    },
+    {
+        "vol": "第1巻 群論入門",
+        "chapter": "第4章 群論の基本定理",
+        "code": "4.8",
+        "title": "有限アーベル群の基本定理",
+        "src": "book/src/vol1/ch04/sec08.typ",
+        "notes": "notes/vol1/ch04/sec08.md",
+        "out": "vol1/ch04/sec08.html",
+        "description": "主成分分解・互いに素な位数の積・最大位数元の整除性（3 証明）。",
+    },
+    {
+        "vol": "第1巻 群論入門",
+        "chapter": "第4章 群論の基本定理",
+        "code": "4.9",
+        "title": "交代群 Aₙ の単純性",
+        "src": "book/src/vol1/ch04/sec09.typ",
+        "notes": "notes/vol1/ch04/sec09.md",
+        "out": "vol1/ch04/sec09.html",
+        "description": "3 巡回置換による生成と共役類サイズ判定による A₅ の単純性（2 証明）。",
+    },
+    {
+        "vol": "第1巻 群論入門",
+        "chapter": "第4章 群論の基本定理",
+        "code": "4.10",
+        "title": "正多面体群と SO(3) の有限部分群",
+        "src": "book/src/vol1/ch04/sec10.typ",
+        "notes": "notes/vol1/ch04/sec10.md",
+        "out": "vol1/ch04/sec10.html",
+        "description": "極方程式の 5 型完全分類と 5 つのプラトン立体の回転群（2 証明）。",
+    },
 ]
 
 
@@ -457,8 +589,8 @@ def build_index() -> None:
       </p>
       <div class="doc-badges">
         <span class="badge">Typst v0.15+ MathML</span>
-        <span class="badge badge--lean">Lean 4 Verified (48/48 · Zero sorry)</span>
-        <span class="badge">第1章〜第2章 完結</span>
+        <span class="badge badge--lean">Lean 4 Verified (80/80 · Zero sorry)</span>
+        <span class="badge">第1巻 全4章 完結 (27 節)</span>
       </div>
     </header>
 
@@ -477,8 +609,9 @@ def build_index() -> None:
     <ul>
       <li>第1巻 第1章：<strong>集合論（1.1〜1.4）</strong>（公開中 · 19 証明）</li>
       <li>第1巻 第2章：<strong>群の基本（2.1〜2.10）</strong>（公開中 · 29 証明）</li>
-      <li>第1巻 第3章：群を学ぶ理由（予定）</li>
-      <li>第1巻 第4章：群の作用とシローの定理（予定）</li>
+      <li>第1巻 第3章：<strong>群を学ぶ理由（3.1〜3.3）</strong>（公開中 · 6 証明）</li>
+      <li>第1巻 第4章：<strong>群論の基本定理（4.1〜4.10）</strong>（公開中 · 26 証明）</li>
+      <li>第2巻：環と体・ガロア理論（予定）</li>
     </ul>
     """
     page = wrap_page(

@@ -24,7 +24,7 @@
   3. *推移律*：$forall x, y, z in X, (x ~ y and y ~ z ==> x ~ z)$
 
   各 $x in X$ に対し、$x$ と同値な元全体の集合
-  $ [x] = { y in X mid(|) x ~ y } subset X $
+  $ [x] = { y in X mid(|) x ~ y } subset.eq X $
   を $x$ の*同値類*（equivalence class）といい、同値類全体の集合を*商集合*（quotient set）といい $X \/ ~$ と記す。また、$pi : X -> X \/ ~$ を $pi(x) = [x]$ で定め、*自然な射影*（canonical projection）と呼ぶ。
 ]
 
@@ -141,6 +141,16 @@
   ],
 )
 
+#example-box(
+  id: "v1-c01-s02-ex-quotient-universal",
+  num: "1.2.5'",
+  title: "商集合の普遍性と標準分解の具体例",
+)[
+  $X = ZZ$、同値関係 $m ~ n <==> 6 divides (m - n)$ とし、$f : ZZ -> ZZ \/ 3 ZZ$ を $f(m) = [m]_3$ とする。$6 divides (m - n) ==> 3 divides (m - n)$ なので $f$ は $~$ に関して well-defined であり、定理 1.2.5 より $overline(f) : ZZ \/ 6 ZZ -> ZZ \/ 3 ZZ, [m]_6 |-> [m]_3$ がただ 1 つ誘導される。
+
+  このとき $f(0) = f(3) = [0]_3$ だが $[0]_6 eq.not [3]_6$ なので $overline(f)$ は単射でない。そこで $f(m_1) = f(m_2)$ なる元をすべて同一視すると $ZZ \/ 3 ZZ$ の標準分解 $ZZ \/ ~_f tilde.equiv op("Im")(f) = ZZ \/ 3 ZZ$ が得られる。
+]
+
 #prop-box(
   id: "v1-c01-s02-prop-canonical-decomp",
   num: "1.2.6",
@@ -220,6 +230,16 @@
     Lean 4 では `f : X → Y → Z`（カリー化済み）を関数の標準形とするため、`curry` と `uncurry` は日常的に登場する最も基本的な全単射である。
   ],
 )
+
+#example-box(
+  id: "v1-c01-s02-ex-currying",
+  num: "1.2.8'",
+  title: "カリー化の具体例（平行移動・定数倍・行列作用）",
+)[
+  2 変数写像 $f : RR times RR -> RR, f(a, x) = a x$ をカリー化すると、写像
+  $ Phi(f) : RR -> op("Map")(RR, RR), quad a |-> (x |-> a x) $
+  が得られる。すなわち実数 $a$ に「$a$ 倍写像」を返す対応である。同様に、2 次正方行列のベクトルへの作用 $op("GL")_2 (RR) times RR^2 -> RR^2$ をカリー化すると、「行列に線形変換を返す写像」$op("GL")_2 (RR) -> op("Map")(RR^2, RR^2)$ になる。
+]
 
 #remark-box(
   id: "v1-c01-s02-rem-natural",

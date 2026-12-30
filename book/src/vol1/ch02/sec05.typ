@@ -21,9 +21,19 @@
   群 $G, H$ のあいだの写像 $phi : G -> H$ が
   $ forall a, b in G, quad phi(a b) = phi(a) phi(b) $
   を満たすとき、$phi$ を*群準同型*（group homomorphism）という。
-  - *核（kernel）*：$ker(phi) := { x in G mid(|) phi(x) = e_H } subset G$。
-  - *像（image）*：$op("Im")(phi) := { phi(x) mid(|) x in G } subset H$。
+  - *核（kernel）*：$ker(phi) := { x in G mid(|) phi(x) = e_H } subset.eq G$。
+  - *像（image）*：$op("Im")(phi) := { phi(x) mid(|) x in G } subset.eq H$。
   - *群同型（isomorphism）*：全単射である群準同型。同型が存在するとき $G tilde.equiv H$ と書く。
+]
+
+#example-box(
+  id: "v1-c02-s05-ex-homs",
+  num: "2.5.1'",
+  title: "群準同型の具体例（核と像）",
+)[
+  - *指数写像*：$exp : (RR, +) -> (RR^(times), dot)$ は $exp(x + y) = exp(x) exp(y)$ より準同型。$ker(exp) = {0}$ より単射、像は $RR_(>0)$ なので $(RR, +) tilde.equiv (RR_(>0), dot)$（同型）。
+  - *剰余写像*：$pi_m : (ZZ, +) -> (ZZ \/ m ZZ, +), n |-> [n]_m$ は全射準同型で、$ker(pi_m) = m ZZ$。
+  - *絶対値*：$|\cdot| : (CC^(times), dot) -> (RR_(>0), dot)$ は全射準同型で、$ker(|\cdot|) = S^1$（単位円周）。
 ]
 
 #prop-box(
@@ -119,6 +129,19 @@
   lean-id: "v1-c02-s05-prop-iso-inv-comp",
 )
 
+#example-box(
+  id: "v1-c02-s05-ex-iso-vs-noniso",
+  num: "2.5.4'",
+  title: "同型な群の例と同型でない群の例",
+)[
+  - *同型*：写像
+    $
+      f : (ZZ \/ 4 ZZ, +) -> chevron.l i chevron.r = {1, i, -1, -i} subset CC^(times), quad [k] |-> i^k
+    $
+    は全単射な群準同型なので $ZZ \/ 4 ZZ tilde.equiv chevron.l i chevron.r$。
+  - *非同型*：$(QQ, +)$ と $(QQ^(times), dot)$ は同型でない（$(QQ^(times), dot)$ には位数 2 の元 $-1$ があるが、$(QQ, +)$ には $x + x = 0$ を満たす非零元が存在しない）。
+]
+
 == 発展コラム
 
 #column-box(
@@ -165,6 +188,10 @@
     $(a b)^(-1) = b^(-1) a^(-1)$ と $a^(-1) b^(-1)$ を比べる。
   ],
   solution: [
-    $phi$ が準同型 $<==> forall a, b, (a b)^(-1) = a^(-1) b^(-1) <==> forall a, b, b^(-1) a^(-1) = a^(-1) b^(-1)$。両辺の逆元をとれば $a b = b a$ と同値である。
+    $
+      phi text("が準同型") & <==> forall a, b, (a b)^(-1) = a^(-1) b^(-1) \
+                           & <==> forall a, b, b^(-1) a^(-1) = a^(-1) b^(-1).
+    $
+    両辺の逆元をとれば $a b = b a$ と同値である。
   ],
 )

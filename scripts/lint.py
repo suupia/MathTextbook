@@ -212,6 +212,28 @@ def main() -> int:
         if bid not in proof4_by_id:
             errors.append(f"[proof4] Missing #proof4 for '{bid}' ({rel}:{line})")
 
+    # 3b. Check theorem -> example coverage in each section file
+    for f in src_files:
+        rel = str(f.relative_to(ROOT)).replace("\\", "/")
+        content = f.read_text(encoding="utf-8")
+        thm_calls = extract_typst_calls(content, ("thm-box",))
+        ex_calls = extract_typst_calls(content, ("example-box",))
+        min_ex = max(2, len(thm_calls))
+        if len(ex_calls) < min_ex:
+            errors.append(
+                f"[example] {rel} has {len(ex_calls)} #example-box(es), expected at least {min_ex} (theorems={len(thm_calls)})"
+            )
+        thm_lines = [ln for _, _, ln in thm_calls]
+        ex_lines = [ln for _, _, ln in ex_calls]
+        for idx, tline in enumerate(thm_lines):
+            next_tline = thm_lines[idx + 1] if idx + 1 < len(thm_lines) else 10**9
+            has_ex_after = any(tline < el < next_tline for el in ex_lines)
+            if not has_ex_after:
+                tid = parse_named_string(thm_calls[idx][1], "id") or f"line:{tline}"
+                errors.append(
+                    f"[example] Missing #example-box after #thm-box '{tid}' in {rel}:{tline}"
+                )
+
     # 4. Validate Lean markers referenced by Typst
     for pid, lean_file, lean_id, line in lean_refs:
         lp = ROOT / lean_file

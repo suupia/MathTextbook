@@ -12,3 +12,16 @@ import MathTextbook.Vol1.Ch02_Sec07_DoubleCosets
 import MathTextbook.Vol1.Ch02_Sec08_NormalQuotient
 import MathTextbook.Vol1.Ch02_Sec09_DirectProduct
 import MathTextbook.Vol1.Ch02_Sec10_IsoTheorems
+import MathTextbook.Vol1.Ch03_Sec01_CubicQuartic
+import MathTextbook.Vol1.Ch03_Sec02_WhyGroups
+import MathTextbook.Vol1.Ch03_Sec03_GroupProperties
+import MathTextbook.Vol1.Ch04_Sec01_GroupAction
+import MathTextbook.Vol1.Ch04_Sec02_SymmetricConj
+import MathTextbook.Vol1.Ch04_Sec03_CommutatorSolvable
+import MathTextbook.Vol1.Ch04_Sec04_PGroups
+import MathTextbook.Vol1.Ch04_Sec05_Sylow
+import MathTextbook.Vol1.Ch04_Sec06_GenRel
+import MathTextbook.Vol1.Ch04_Sec07_Order12
+import MathTextbook.Vol1.Ch04_Sec08_FiniteAbelian
+import MathTextbook.Vol1.Ch04_Sec09_AlternatingGroup
+import MathTextbook.Vol1.Ch04_Sec10_PolyhedralGroups
