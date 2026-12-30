@@ -709,7 +709,7 @@ def render_markdown(md_text: str) -> str:
                 tail = stripped[:-2].strip()
                 if tail:
                     math_buf.append(tail)
-                html_parts.append(tex_to_mathml(" ".join(math_buf), display=True))
+                html_parts.append(f'<div class="math-block">{tex_to_mathml(" ".join(math_buf), display=True)}</div>')
                 in_math_block = False
                 math_buf = []
             else:
@@ -718,7 +718,7 @@ def render_markdown(md_text: str) -> str:
         if stripped.startswith("$$"):
             close_ul()
             if stripped.endswith("$$") and len(stripped) > 4:
-                html_parts.append(tex_to_mathml(stripped[2:-2], display=True))
+                html_parts.append(f'<div class="math-block">{tex_to_mathml(stripped[2:-2], display=True)}</div>')
             else:
                 in_math_block = True
                 head = stripped[2:].strip()
@@ -756,9 +756,16 @@ def render_markdown(md_text: str) -> str:
             html_parts.append(f"<p>{inline_md(line)}</p>")
 
     if in_math_block and math_buf:
-        html_parts.append(tex_to_mathml(" ".join(math_buf), display=True))
+        html_parts.append(f'<div class="math-block">{tex_to_mathml(" ".join(math_buf), display=True)}</div>')
     close_ul()
     return "\n".join(html_parts)
+
+
+_DISPLAY_MATH_RE = re.compile(r'<math\b[^>]*\bdisplay="block"[^>]*>.*?</math>', re.DOTALL)
+
+
+def wrap_display_math(html_str: str) -> str:
+    return _DISPLAY_MATH_RE.sub(lambda m: f'<div class="math-block">{m.group(0)}</div>', html_str)
 
 
 def extract_body(typst_html: str) -> str:
@@ -1622,6 +1629,7 @@ def main() -> int:
         depth = len(Path(s["out"]).parts) - 1
         root_prefix = "../" * depth
         body_html = autolink_references(body_html, s["out"], root_prefix, block_reg, section_reg)
+        body_html = wrap_display_math(body_html)
 
         notes_path = ROOT / s["notes"]
         if notes_path.is_file():
