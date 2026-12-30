@@ -293,6 +293,253 @@ SECTIONS = [
         "out": "vol1/ch04/sec10.html",
         "description": "極方程式の 5 型完全分類と 5 つのプラトン立体の回転群（2 証明）。",
     },
+    # =========================================================================
+    # 第2巻 環と体とガロア理論
+    # =========================================================================
+    # 第1章 環論の基本
+    {
+        "vol": "第2巻 環と体とガロア理論",
+        "chapter": "第1章 環論の基本",
+        "code": "1.1",
+        "title": "環の定義・準同型・部分環とイデアル",
+        "src": "book/src/vol2/ch01/sec01.typ",
+        "notes": "notes/vol2/ch01/sec01.md",
+        "out": "vol2/ch01/sec01.html",
+        "description": "環準同型・部分環・両側イデアル・核と像・単項イデアル（3 証明）。",
+    },
+    {
+        "vol": "第2巻 環と体とガロア理論",
+        "chapter": "第1章 環論の基本",
+        "code": "1.2",
+        "title": "剰余環・準同型定理・中国剰余定理",
+        "src": "book/src/vol2/ch01/sec02.typ",
+        "notes": "notes/vol2/ch01/sec02.md",
+        "out": "vol2/ch01/sec02.html",
+        "description": "剰余環の普遍性・第 1 準同型定理・環の直積・中国剰余定理（3 証明）。",
+    },
+    {
+        "vol": "第2巻 環と体とガロア理論",
+        "chapter": "第1章 環論の基本",
+        "code": "1.3",
+        "title": "多項式環・整域と双対数の環・形式的微分",
+        "src": "book/src/vol2/ch01/sec03.typ",
+        "notes": "notes/vol2/ch01/sec03.md",
+        "out": "vol2/ch01/sec03.html",
+        "description": "多項式環と整域・双対数環 R[ε]/(ε²) と形式的微分・ライプニッツ則（3 証明）。",
+    },
+    {
+        "vol": "第2巻 環と体とガロア理論",
+        "chapter": "第1章 環論の基本",
+        "code": "1.4",
+        "title": "素イデアル・極大イデアル",
+        "src": "book/src/vol2/ch01/sec04.typ",
+        "notes": "notes/vol2/ch01/sec04.md",
+        "out": "vol2/ch01/sec04.html",
+        "description": "素イデアルと整域・極大イデアルと体・素イデアルの引き戻し（3 証明）。",
+    },
+    {
+        "vol": "第2巻 環と体とガロア理論",
+        "chapter": "第1章 環論の基本",
+        "code": "1.5",
+        "title": "局所化と商体",
+        "src": "book/src/vol2/ch01/sec05.typ",
+        "notes": "notes/vol2/ch01/sec05.md",
+        "out": "vol2/ch01/sec05.html",
+        "description": "積閉集合による局所化 S⁻¹R・普遍性・商体 Frac(R)（3 証明）。",
+    },
+    {
+        "vol": "第2巻 環と体とガロア理論",
+        "chapter": "第1章 環論の基本",
+        "code": "1.6",
+        "title": "ユークリッド整域・PID・UFD と既約性判定",
+        "src": "book/src/vol2/ch01/sec06.typ",
+        "notes": "notes/vol2/ch01/sec06.md",
+        "out": "vol2/ch01/sec06.html",
+        "description": "ED ⇒ PID ⇒ UFD の階層・アイゼンシュタイン既約判定法（3 証明）。",
+    },
+    {
+        "vol": "第2巻 環と体とガロア理論",
+        "chapter": "第1章 環論の基本",
+        "code": "1.7",
+        "title": "ネーター環・アルティン環",
+        "src": "book/src/vol2/ch01/sec07.typ",
+        "notes": "notes/vol2/ch01/sec07.md",
+        "out": "vol2/ch01/sec07.html",
+        "description": "昇鎖条件と有限生成性・降鎖条件・アルティン整域は体（2 証明）。",
+    },
+    # 第2章 環上の加群
+    {
+        "vol": "第2巻 環と体とガロア理論",
+        "chapter": "第2章 環上の加群",
+        "code": "2.1",
+        "title": "環上の加群・部分加群と準同型",
+        "src": "book/src/vol2/ch02/sec01.typ",
+        "notes": "notes/vol2/ch02/sec01.md",
+        "out": "vol2/ch02/sec01.html",
+        "description": "加群の公理・部分加群・剰余加群と第 1 準同型定理（2 証明）。",
+    },
+    {
+        "vol": "第2巻 環と体とガロア理論",
+        "chapter": "第2章 環上の加群",
+        "code": "2.2",
+        "title": "自由加群・表現行列と行列式",
+        "src": "book/src/vol2/ch02/sec02.typ",
+        "notes": "notes/vol2/ch02/sec02.md",
+        "out": "vol2/ch02/sec02.html",
+        "description": "自由加群の普遍性・表現行列・行列式の乗法性と可逆性（2 証明）。",
+    },
+    {
+        "vol": "第2巻 環と体とガロア理論",
+        "chapter": "第2章 環上の加群",
+        "code": "2.3",
+        "title": "完全系列・組成列とネーター加群",
+        "src": "book/src/vol2/ch02/sec03.typ",
+        "notes": "notes/vol2/ch02/sec03.md",
+        "out": "vol2/ch02/sec03.html",
+        "description": "短完全系列と分裂補題・組成列・ネーター加群の閉性（2 証明）。",
+    },
+    {
+        "vol": "第2巻 環と体とガロア理論",
+        "chapter": "第2章 環上の加群",
+        "code": "2.4",
+        "title": "テンソル積と双対加群",
+        "src": "book/src/vol2/ch02/sec04.typ",
+        "notes": "notes/vol2/ch02/sec04.md",
+        "out": "vol2/ch02/sec04.html",
+        "description": "双線形写像とテンソル積の普遍性・Tensor–Hom 随伴・二重双対評価（2 証明）。",
+    },
+    {
+        "vol": "第2巻 環と体とガロア理論",
+        "chapter": "第2章 環上の加群",
+        "code": "2.5",
+        "title": "PID 上の有限生成加群の構造定理",
+        "src": "book/src/vol2/ch02/sec05.typ",
+        "notes": "notes/vol2/ch02/sec05.md",
+        "out": "vol2/ch02/sec05.html",
+        "description": "捩れ部分加群・主成分分解・PID 上の有限生成加群の構造定理（2 証明）。",
+    },
+    # 第3章 体論の基本
+    {
+        "vol": "第2巻 環と体とガロア理論",
+        "chapter": "第3章 体論の基本",
+        "code": "3.1",
+        "title": "体の拡大と拡大次数・塔の公式",
+        "src": "book/src/vol2/ch03/sec01.typ",
+        "notes": "notes/vol2/ch03/sec01.md",
+        "out": "vol2/ch03/sec01.html",
+        "description": "拡大次数 [L:K]・塔の公式・代数的元と最小多項式（3 証明）。",
+    },
+    {
+        "vol": "第2巻 環と体とガロア理論",
+        "chapter": "第3章 体論の基本",
+        "code": "3.2",
+        "title": "分解体と代数閉包の存在",
+        "src": "book/src/vol2/ch03/sec02.typ",
+        "notes": "notes/vol2/ch03/sec02.md",
+        "out": "vol2/ch03/sec02.html",
+        "description": "クロネッカーの定理・分解体・代数閉体の同値特徴づけ（2 証明）。",
+    },
+    {
+        "vol": "第2巻 環と体とガロア理論",
+        "chapter": "第3章 体論の基本",
+        "code": "3.3",
+        "title": "分離拡大と原始元定理",
+        "src": "book/src/vol2/ch03/sec03.typ",
+        "notes": "notes/vol2/ch03/sec03.md",
+        "out": "vol2/ch03/sec03.html",
+        "description": "形式的微分による重根判定・分離拡大・原始元定理（2 証明）。",
+    },
+    {
+        "vol": "第2巻 環と体とガロア理論",
+        "chapter": "第3章 体論の基本",
+        "code": "3.4",
+        "title": "正規拡大",
+        "src": "book/src/vol2/ch03/sec04.typ",
+        "notes": "notes/vol2/ch03/sec04.md",
+        "out": "vol2/ch03/sec04.html",
+        "description": "正規拡大の同値条件・分解体との対応・自己同型不変性（2 証明）。",
+    },
+    {
+        "vol": "第2巻 環と体とガロア理論",
+        "chapter": "第3章 体論の基本",
+        "code": "3.5",
+        "title": "有限体 𝔽_{p^n}",
+        "src": "book/src/vol2/ch03/sec05.typ",
+        "notes": "notes/vol2/ch03/sec05.md",
+        "out": "vol2/ch03/sec05.html",
+        "description": "フロベニウス準同型・有限体の位数 pⁿ・乗法群の巡回性（2 証明）。",
+    },
+    # 第4章 ガロア理論
+    {
+        "vol": "第2巻 環と体とガロア理論",
+        "chapter": "第4章 ガロア理論",
+        "code": "4.1",
+        "title": "ガロア拡大とガロア理論の基本定理",
+        "src": "book/src/vol2/ch04/sec01.typ",
+        "notes": "notes/vol2/ch04/sec01.md",
+        "out": "vol2/ch04/sec01.html",
+        "description": "ガロア群・ガロア接続・基本定理（中間体 ⟷ 部分群・正規性と商群）（3 証明）。",
+    },
+    {
+        "vol": "第2巻 環と体とガロア理論",
+        "chapter": "第4章 ガロア理論",
+        "code": "4.2",
+        "title": "対称式・判別式と 3 次・4 次多項式のガロア群",
+        "src": "book/src/vol2/ch04/sec02.typ",
+        "notes": "notes/vol2/ch04/sec02.md",
+        "out": "vol2/ch04/sec02.html",
+        "description": "差積の符号作用・判別式判定・既約 3 次/4 次多項式のガロア群（2 証明）。",
+    },
+    {
+        "vol": "第2巻 環と体とガロア理論",
+        "chapter": "第4章 ガロア理論",
+        "code": "4.3",
+        "title": "ガロア拡大の推進定理と円分体",
+        "src": "book/src/vol2/ch04/sec03.typ",
+        "notes": "notes/vol2/ch04/sec03.md",
+        "out": "vol2/ch04/sec03.html",
+        "description": "推進定理・円分体のガロア群 (ℤ/nℤ)ˣ・アーベル拡大（2 証明）。",
+    },
+    {
+        "vol": "第2巻 環と体とガロア理論",
+        "chapter": "第4章 ガロア理論",
+        "code": "4.4",
+        "title": "定規とコンパスによる作図問題",
+        "src": "book/src/vol2/ch04/sec04.typ",
+        "notes": "notes/vol2/ch04/sec04.md",
+        "out": "vol2/ch04/sec04.html",
+        "description": "作図可能な数の拡大次数 2ᵐ・立方体倍積と角の三等分の不可能性（2 証明）。",
+    },
+    {
+        "vol": "第2巻 環と体とガロア理論",
+        "chapter": "第4章 ガロア理論",
+        "code": "4.5",
+        "title": "トレース・ノルム・正規底とヒルベルトの定理 90",
+        "src": "book/src/vol2/ch04/sec05.typ",
+        "notes": "notes/vol2/ch04/sec05.md",
+        "out": "vol2/ch04/sec05.html",
+        "description": "トレースの線形性・ノルムの乗法性・ヒルベルトの定理 90（2 証明）。",
+    },
+    {
+        "vol": "第2巻 環と体とガロア理論",
+        "chapter": "第4章 ガロア理論",
+        "code": "4.6",
+        "title": "クンマー理論とアルティン–シュライアー理論",
+        "src": "book/src/vol2/ch04/sec06.typ",
+        "notes": "notes/vol2/ch04/sec06.md",
+        "out": "vol2/ch04/sec06.html",
+        "description": "クンマー拡大とアルティン–シュライアー拡大による巡回拡大の完全分類（2 証明）。",
+    },
+    {
+        "vol": "第2巻 環と体とガロア理論",
+        "chapter": "第4章 ガロア理論",
+        "code": "4.7",
+        "title": "方程式の可解性と代数学の基本定理",
+        "src": "book/src/vol2/ch04/sec07.typ",
+        "notes": "notes/vol2/ch04/sec07.md",
+        "out": "vol2/ch04/sec07.html",
+        "description": "ガロアの可解性定理・アーベル–ルフィニの定理・代数学の基本定理（3 証明）。",
+    },
 ]
 
 
@@ -316,13 +563,20 @@ def find_tool(name: str) -> str | None:
     return None
 
 
+def chapter_dir_key(sec_out: str) -> str:
+    return str(Path(sec_out).parent).replace("\\", "/")
+
+
+def vol_id_from_out(sec_out: str) -> str:
+    return Path(sec_out).parts[0]
+
+
 def chapter_out_path(sec_out: str) -> str:
-    parent = str(Path(sec_out).parent).replace("\\", "/")
-    return f"{parent}/index.html"
+    return f"{chapter_dir_key(sec_out)}/index.html"
 
 
 CHAPTER_META: dict[str, dict[str, object]] = {
-    "第1章 集合論": {
+    "vol1/ch01": {
         "summary": "論理・写像・同値関係と商集合・選択公理・濃度を厳密に整理し、代数学・ガロア理論・圏論で共通して使う言語と Lean 4 の基礎論を固めます。",
         "proofs": 19,
         "goals": [
@@ -332,7 +586,7 @@ CHAPTER_META: dict[str, dict[str, object]] = {
             "対等関係・ベルンシュタインの定理・カントールの定理により無限集合の濃度を議論できるようになる。",
         ],
     },
-    "第2章 群の基本": {
+    "vol1/ch02": {
         "summary": "群・環・体の公理から始め、部分群・位数・準同型・剰余類とラグランジュの定理・正規部分群・直積・3 つの準同型定理までを系統的に築き上げます。",
         "proofs": 29,
         "goals": [
@@ -342,7 +596,7 @@ CHAPTER_META: dict[str, dict[str, object]] = {
             "正規部分群・剰余群・直積の普遍性と、第 1〜第 3 準同型定理を具体的な群に適用できる。",
         ],
     },
-    "第3章 群を学ぶ理由": {
+    "vol1/ch03": {
         "summary": "3 次・4 次方程式の代数的解法を振り返り、「なぜ群や対称性を導入するのか」という歴史的・構造的動機をケイリーの定理と単純群の視点から解き明かします。",
         "proofs": 6,
         "goals": [
@@ -351,7 +605,7 @@ CHAPTER_META: dict[str, dict[str, object]] = {
             "内部自己同型群 Inn(G) ≅ G/Z(G) と単純群の準同型二分法を通して群の構造解析へ接続する。",
         ],
     },
-    "第4章 群論の基本定理": {
+    "vol1/ch04": {
         "summary": "群作用・軌道安定化群定理から共役類・可解群・p 群・シローの定理・生成元と関係式を経て、位数 12 の群の分類・有限アーベル群・A₅ の単純性・正多面体群まで完走します。",
         "proofs": 26,
         "goals": [
@@ -359,6 +613,46 @@ CHAPTER_META: dict[str, dict[str, object]] = {
             "交換子群と可解群、p 群の中心の非自明性、シローの第 1〜第 3 定理を完全証明まで追える。",
             "自由群と表示・半直積を用いて位数 12 の群を全 5 種類に完全分類し、有限アーベル群の構造を理解する。",
             "交代群 A₅ の単純性と正多面体群の分類を通して、第 2 巻のガロア理論（5 次方程式の不可解性）への橋を架ける。",
+        ],
+    },
+    "vol2/ch01": {
+        "summary": "環準同型・イデアル・剰余環と中国剰余定理、多項式環と双対数・形式的微分、素／極大イデアル、局所化、ED/PID/UFD、ネーター／アルティン環まで環論の基盤を築きます。",
+        "proofs": 20,
+        "goals": [
+            "環の準同型定理・中国剰余定理・単項イデアルの性質を自由に運用できる。",
+            "双対数環 R[ε]/(ε²) と微分の対応、素イデアル・極大イデアルと商環の整域性／体性の同値性を理解する。",
+            "局所化 S⁻¹R と商体、ED ⇒ PID ⇒ UFD の階層、アイゼンシュタイン判定法を使いこなせる。",
+            "ネーター環の同値条件とアルティン整域が体であることを証明し、代数幾何・非可換環へ接続する。",
+        ],
+    },
+    "vol2/ch02": {
+        "summary": "環上の加群・剰余加群・自由加群と行列式、短完全系列の分裂補題とネーター加群、テンソル積・双対加群を経て、PID 上の有限生成加群の構造定理までを整理します。",
+        "proofs": 10,
+        "goals": [
+            "加群の基本則・第 1 準同型定理・自由加群 Rⁿ の普遍性と 2×2 行列式の乗法性を理解する。",
+            "完全系列・分裂補題・組成列とネーター加群の閉性を証明できる。",
+            "テンソル積と Hom の随伴、双対加群・二重双対評価写像の構造を掴む。",
+            "捩れ部分加群と互いに素な元の主成分分解により PID 上の有限生成加群の構造を理解する。",
+        ],
+    },
+    "vol2/ch03": {
+        "summary": "体の拡大と塔の公式、クロネッカーの定理と代数閉包、重根判定と分離拡大・原始元定理、正規拡大、そして有限体 F_{p^n} とフロベニウス準同型までを完全構築します。",
+        "proofs": 11,
+        "goals": [
+            "拡大次数の塔の公式 [M:K] = [M:L][L:K] と既約多項式による単拡大の構成を自在に扱える。",
+            "クロネッカーの定理・分解体・代数閉体の同値特徴づけを証明できる。",
+            "形式的微分による重根判定、分離拡大・原始元定理、正規拡大の自己同型不変性を理解する。",
+            "フロベニウス準同型 x ↦ xᵖ と有限体の位数 pⁿ・乗法群の巡回性を証明できる。",
+        ],
+    },
+    "vol2/ch04": {
+        "summary": "ガロア理論の基本定理から対称式・判別式・3次/4次方程式、推進定理と円分体、作図問題、トレース・ノルムとヒルベルトの定理 90、クンマー／アルティン–シュライアー理論、そしてアーベル–ルフィニの定理と代数学の基本定理まで完走します。",
+        "proofs": 16,
+        "goals": [
+            "ガロア接続・基本定理（中間体と部分群の双射・正規性と商群）を完全に理解・証明できる。",
+            "判別式による 3 次/4 次多項式のガロア群決定、推進定理、円分体と作図不能性を議論できる。",
+            "トレース・ノルム・正規底・ヒルベルトの定理 90 からクンマー理論・アルティン–シュライアー理論へ接続できる。",
+            "ガロアの可解性定理・アーベル–ルフィニの定理・代数学の基本定理の骨格を形式証明と合わせて理解する。",
         ],
     },
 }
@@ -798,14 +1092,28 @@ def ensure_h2_ids(body_html: str) -> str:
     return re.sub(r"<(h[23])([^>]*)>(.*?)</\1>", repl, body_html, flags=re.DOTALL)
 
 
-def group_by_chapter() -> list[tuple[str, list[dict[str, str]]]]:
-    groups: list[tuple[str, list[dict[str, str]]]] = []
+def group_by_chapter() -> list[tuple[str, str, str, str, list[dict[str, str]]]]:
+    """Return list of (vol_id, vol_name, chapter_name, ch_dir_key, sections)."""
+    groups: list[tuple[str, str, str, str, list[dict[str, str]]]] = []
     for s in SECTIONS:
-        if not groups or groups[-1][0] != s["chapter"]:
-            groups.append((s["chapter"], [s]))
+        vid = vol_id_from_out(s["out"])
+        ckey = chapter_dir_key(s["out"])
+        if not groups or groups[-1][3] != ckey:
+            groups.append((vid, s["vol"], s["chapter"], ckey, [s]))
         else:
-            groups[-1][1].append(s)
+            groups[-1][4].append(s)
     return groups
+
+
+def group_by_volume() -> list[tuple[str, str, list[tuple[str, str, str, str, list[dict[str, str]]]]]]:
+    vols: list[tuple[str, str, list[tuple[str, str, str, str, list[dict[str, str]]]]]] = []
+    for grp in group_by_chapter():
+        vid, vname = grp[0], grp[1]
+        if not vols or vols[-1][0] != vid:
+            vols.append((vid, vname, [grp]))
+        else:
+            vols[-1][2].append(grp)
+    return vols
 
 
 # ---------------------------------------------------------------------------
@@ -825,8 +1133,9 @@ BLOCK_KIND_LABELS = {
 }
 
 _XREF_RE = re.compile(
-    r"(?:(?P<kind>定義|定理|命題|補題|系|例|注意|演習|図)\s*(?P<num>[0-9]+\.[0-9]+\.[0-9]+'?))"
-    r"|(?:(?:第\s*)?(?P<sec>[0-9]+\.[0-9]+)\s*節)"
+    r"(?:第\s*(?P<vol>[12])\s*巻\s*)?"
+    r"(?:(?:(?P<kind>定義|定理|命題|補題|系|例|注意|演習|図)\s*(?P<num>[0-9]+\.[0-9]+\.[0-9]+'?))"
+    r"|(?:(?:第\s*)?(?P<sec>[0-9]+\.[0-9]+)\s*節))"
 )
 
 
@@ -864,12 +1173,13 @@ def _get_named_str(args: str, key: str) -> str | None:
     return m.group(1) if m else None
 
 
-def build_reference_registries() -> tuple[dict[tuple[str, str], dict[str, str]], dict[str, dict[str, str]]]:
-    block_reg: dict[tuple[str, str], dict[str, str]] = {}
-    section_reg: dict[str, dict[str, str]] = {}
+def build_reference_registries() -> tuple[dict[tuple[str, str, str], dict[str, str]], dict[tuple[str, str], dict[str, str]]]:
+    block_reg: dict[tuple[str, str, str], dict[str, str]] = {}
+    section_reg: dict[tuple[str, str], dict[str, str]] = {}
     macros = tuple(BLOCK_KIND_LABELS.keys())
     for s in SECTIONS:
-        section_reg[s["code"]] = {"out": s["out"], "title": s["title"]}
+        vid = vol_id_from_out(s["out"])
+        section_reg[(vid, s["code"])] = {"out": s["out"], "title": s["title"]}
         src_path = ROOT / s["src"]
         if not src_path.is_file():
             continue
@@ -880,7 +1190,7 @@ def build_reference_registries() -> tuple[dict[tuple[str, str], dict[str, str]],
             bid = _get_named_str(args, "id")
             title = _get_named_str(args, "title") or ""
             if num and bid:
-                block_reg[(lbl, num)] = {"id": bid, "out": s["out"], "title": title}
+                block_reg[(vid, lbl, num)] = {"id": bid, "out": s["out"], "title": title}
     return block_reg, section_reg
 
 
@@ -896,11 +1206,12 @@ class _XrefLinker(HTMLParser):
         self,
         current_out: str,
         root_prefix: str,
-        block_reg: dict[tuple[str, str], dict[str, str]],
-        section_reg: dict[str, dict[str, str]],
+        block_reg: dict[tuple[str, str, str], dict[str, str]],
+        section_reg: dict[tuple[str, str], dict[str, str]],
     ) -> None:
         super().__init__(convert_charrefs=False)
         self.current_out = current_out
+        self.current_vol = vol_id_from_out(current_out)
         self.root_prefix = root_prefix
         self.block_reg = block_reg
         self.section_reg = section_reg
@@ -962,18 +1273,21 @@ class _XrefLinker(HTMLParser):
         for m in _XREF_RE.finditer(data):
             parts.append(data[pos : m.start()])
             matched = m.group(0)
+            vol_num = m.group("vol")
+            target_vol = f"vol{vol_num}" if vol_num else self.current_vol
             kind = m.group("kind")
             num = m.group("num")
             sec = m.group("sec")
             if kind and num:
-                info = self.block_reg.get((kind, num))
+                info = self.block_reg.get((target_vol, kind, num))
                 if info and info["id"] != cur_box_id:
                     target_id = info["id"]
                     if info["out"] == self.current_out:
                         href = f"#{target_id}"
                     else:
                         href = f"{self.root_prefix}{info['out']}#{target_id}"
-                    label = f"{kind} {num}"
+                    vol_prefix = f"第{vol_num}巻 " if vol_num else ""
+                    label = f"{vol_prefix}{kind} {num}"
                     tip = f"{label}：{info['title']}" if info["title"] else label
                     parts.append(
                         f'<a class="xref" href="{html.escape(href, quote=True)}" '
@@ -984,11 +1298,12 @@ class _XrefLinker(HTMLParser):
                 else:
                     parts.append(matched)
             elif sec:
-                sinfo = self.section_reg.get(sec)
+                sinfo = self.section_reg.get((target_vol, sec))
                 if sinfo and sinfo["out"] != self.current_out:
                     href = f"{self.root_prefix}{sinfo['out']}"
-                    label = f"{sec} 節"
-                    tip = f"{sec} {sinfo['title']}"
+                    vol_prefix = f"第{vol_num}巻 " if vol_num else ""
+                    label = f"{vol_prefix}{sec} 節"
+                    tip = f"{vol_prefix}{sec} {sinfo['title']}"
                     parts.append(
                         f'<a class="xref" href="{html.escape(href, quote=True)}" '
                         f'data-xref-label="{html.escape(label, quote=True)}" '
@@ -1013,8 +1328,8 @@ def autolink_references(
     body_html: str,
     current_out: str,
     root_prefix: str,
-    block_reg: dict[tuple[str, str], dict[str, str]],
-    section_reg: dict[str, dict[str, str]],
+    block_reg: dict[tuple[str, str, str], dict[str, str]],
+    section_reg: dict[tuple[str, str], dict[str, str]],
 ) -> str:
     linker = _XrefLinker(current_out, root_prefix, block_reg, section_reg)
     linker.feed(body_html)
@@ -1024,21 +1339,31 @@ def autolink_references(
 
 def build_sidebar(active_out: str | None, root_prefix: str, toc: list[tuple[str, str]]) -> str:
     home_cls = "nav-link active" if active_out is None else "nav-link"
+    active_vol = vol_id_from_out(active_out) if active_out else None
     nav_sections = [
         f'<div><ul class="nav-list"><li><a class="{home_cls}" href="{root_prefix}index.html">ホーム / 目次</a></li></ul></div>'
     ]
-    for chap, secs in group_by_chapter():
-        ch_out = chapter_out_path(secs[0]["out"])
-        ch_cls = "nav-group-link active" if active_out == ch_out else "nav-group-link"
-        items = "".join(
-            f'<li><a class="nav-link {"active" if active_out == s["out"] else ""}" '
-            f'href="{root_prefix}{s["out"]}">{html.escape(s["code"])} {html.escape(s["title"])}</a></li>'
-            for s in secs
-        )
+    for vid, vname, chap_groups in group_by_volume():
+        is_open = " open" if (active_vol is None or active_vol == vid) else ""
+        ch_html_parts: list[str] = []
+        for _, _, chap, _, secs in chap_groups:
+            ch_out = chapter_out_path(secs[0]["out"])
+            ch_cls = "nav-group-link active" if active_out == ch_out else "nav-group-link"
+            items = "".join(
+                f'<li><a class="nav-link {"active" if active_out == s["out"] else ""}" '
+                f'href="{root_prefix}{s["out"]}">{html.escape(s["code"])} {html.escape(s["title"])}</a></li>'
+                for s in secs
+            )
+            ch_html_parts.append(
+                f'<div><div class="nav-group-title">'
+                f'<a class="{ch_cls}" href="{root_prefix}{ch_out}">{html.escape(chap)}</a>'
+                f'</div><ul class="nav-list">{items}</ul></div>'
+            )
         nav_sections.append(
-            f'<div><div class="nav-group-title">'
-            f'<a class="{ch_cls}" href="{root_prefix}{ch_out}">{html.escape(chap)}</a>'
-            f'</div><ul class="nav-list">{items}</ul></div>'
+            f'<details class="nav-vol"{is_open}>'
+            f'<summary class="nav-vol__title">{html.escape(vname)}</summary>'
+            f'<div class="nav-vol__chapters">{"".join(ch_html_parts)}</div>'
+            f'</details>'
         )
     toc_html = ""
     if toc:
@@ -1445,12 +1770,12 @@ def compile_typst_html(typst_bin: str, src_rel: str) -> str:
 
 def build_chapter_pages() -> None:
     groups = group_by_chapter()
-    for gi, (chap, secs) in enumerate(groups):
+    for gi, (vid, vname, chap, ckey, secs) in enumerate(groups):
         ch_out = chapter_out_path(secs[0]["out"])
         out_path = DIST / ch_out
         depth = len(Path(ch_out).parts) - 1
         root_prefix = "../" * depth
-        meta = CHAPTER_META.get(chap, {})
+        meta = CHAPTER_META.get(ckey, {})
         summary = str(meta.get("summary", ""))
         proofs = meta.get("proofs", 0)
         goals = list(meta.get("goals", []))
@@ -1472,20 +1797,20 @@ def build_chapter_pages() -> None:
 
         nav_links: list[str] = []
         if gi > 0:
-            prev_chap, prev_secs = groups[gi - 1]
+            _, prev_vname, prev_chap, _, prev_secs = groups[gi - 1]
             prev_out = chapter_out_path(prev_secs[0]["out"])
             nav_links.append(
                 f'<a class="section-nav__prev" href="{root_prefix}{prev_out}">'
-                f'<span class="section-nav__label">← 前の章</span>'
+                f'<span class="section-nav__label">← 前の章（{html.escape(prev_vname)}）</span>'
                 f'<span class="section-nav__title">{html.escape(prev_chap)}</span>'
                 f"</a>"
             )
         if gi + 1 < len(groups):
-            next_chap, next_secs = groups[gi + 1]
+            _, next_vname, next_chap, _, next_secs = groups[gi + 1]
             next_out = chapter_out_path(next_secs[0]["out"])
             nav_links.append(
                 f'<a class="section-nav__next" href="{root_prefix}{next_out}">'
-                f'<span class="section-nav__label">次の章 →</span>'
+                f'<span class="section-nav__label">次の章（{html.escape(next_vname)}）→</span>'
                 f'<span class="section-nav__title">{html.escape(next_chap)}</span>'
                 f"</a>"
             )
@@ -1497,7 +1822,7 @@ def build_chapter_pages() -> None:
 
         main_html = f"""
         <header class="doc-hero">
-          <div class="doc-kicker">{html.escape(secs[0]['vol'])}</div>
+          <div class="doc-kicker">{html.escape(vname)}</div>
           <h1 class="doc-title">{html.escape(chap)}</h1>
           <p class="doc-summary">{html.escape(summary)}</p>
           <div class="doc-badges">
@@ -1514,15 +1839,16 @@ def build_chapter_pages() -> None:
 
         {nav_html}
         <p style="margin-top:1.5rem;text-align:center;">
-          <a href="{root_prefix}index.html">← ホーム / 全章の目次に戻る</a>
+          <a href="{root_prefix}index.html#{vid}">← ホーム / {html.escape(vname)}の目次に戻る</a>
         </p>
         """
         breadcrumbs = (
             f'<a href="{root_prefix}index.html">ホーム</a> / '
+            f'<a href="{root_prefix}index.html#{vid}">{html.escape(vname)}</a> / '
             f'<strong>{html.escape(chap)}</strong>'
         )
         page = wrap_page(
-            title=chap,
+            title=f"{vname} {chap}",
             breadcrumbs_html=breadcrumbs,
             main_html=main_html,
             active_out=ch_out,
@@ -1535,29 +1861,39 @@ def build_chapter_pages() -> None:
 
 
 def build_index() -> None:
-    chapter_blocks = []
-    roadmap_items = []
-    for chap, secs in group_by_chapter():
-        ch_out = chapter_out_path(secs[0]["out"])
-        proofs = CHAPTER_META.get(chap, {}).get("proofs", 0)
-        cards = "".join(
-            f"""
-            <a class="card" href="{s['out']}">
-              <div class="card__kicker">{html.escape(s['vol'])} · {html.escape(s['chapter'])}</div>
-              <div class="card__title">{html.escape(s['code'])} {html.escape(s['title'])}</div>
-              <p class="card__desc">{html.escape(s['description'])}</p>
-            </a>
-            """
-            for s in secs
-        )
-        chapter_blocks.append(
-            f'<h2><a class="chapter-heading-link" href="{ch_out}">{html.escape(chap)}</a></h2>'
-            f'<div class="card-grid">{cards}</div>'
-        )
-        code_range = f"{secs[0]['code']}〜{secs[-1]['code']}"
-        roadmap_items.append(
-            f'<li>第1巻 <a href="{ch_out}"><strong>{html.escape(chap)}（{code_range}）</strong></a>'
-            f'（公開中 · {proofs} 証明）</li>'
+    vols = group_by_volume()
+    total_secs = len(SECTIONS)
+    total_proofs = sum(int(CHAPTER_META.get(ckey, {}).get("proofs", 0)) for _, _, _, ckey, _ in group_by_chapter())
+    jump_links = "".join(f'<a href="#{vid}">{html.escape(vname)}</a>' for vid, vname, _ in vols)
+
+    vol_blocks: list[str] = []
+    roadmap_items: list[str] = []
+    for vid, vname, chap_groups in vols:
+        chap_htmls: list[str] = []
+        for _, _, chap, ckey, secs in chap_groups:
+            ch_out = chapter_out_path(secs[0]["out"])
+            proofs = CHAPTER_META.get(ckey, {}).get("proofs", 0)
+            cards = "".join(
+                f"""
+                <a class="card" href="{s['out']}">
+                  <div class="card__kicker">{html.escape(s['chapter'])}</div>
+                  <div class="card__title">{html.escape(s['code'])} {html.escape(s['title'])}</div>
+                  <p class="card__desc">{html.escape(s['description'])}</p>
+                </a>
+                """
+                for s in secs
+            )
+            chap_htmls.append(
+                f'<h3><a class="chapter-heading-link" href="{ch_out}">{html.escape(chap)}</a></h3>'
+                f'<div class="card-grid">{cards}</div>'
+            )
+            code_range = f"{secs[0]['code']}〜{secs[-1]['code']}"
+            roadmap_items.append(
+                f'<li>{html.escape(vname)} <a href="{ch_out}"><strong>{html.escape(chap)}（{code_range}）</strong></a>'
+                f'（公開中 · {proofs} 証明）</li>'
+            )
+        vol_blocks.append(
+            f'<h2 class="vol-heading" id="{vid}">{html.escape(vname)}</h2>{"".join(chap_htmls)}'
         )
 
     main_html = f"""
@@ -1565,17 +1901,18 @@ def build_index() -> None:
       <div class="doc-kicker">Interactive Algebra &amp; Galois Theory</div>
       <h1 class="doc-title">MathTextbook</h1>
       <p class="doc-summary">
-        Typst v0.15+ ネイティブ HTML/MathML と Lean 4 形式証明を組み合わせた、4 層証明付きの代数学・ガロア理論 Web 教科書です。
+        Typst v0.15+ ネイティブ HTML/MathML と Lean 4 形式証明を組み合わせた、4 層証明付きの代数学・ガロア理論 Web 教科書です。群論の基礎から環・加群・体論を経てガロア理論の完成までを一貫して収録しています。
       </p>
       <div class="doc-badges">
         <span class="badge">Typst v0.15+ MathML</span>
-        <span class="badge badge--lean">Lean 4 Verified (80/80 · Zero sorry)</span>
-        <span class="badge">第1巻 全4章 完結 (27 節)</span>
-        <span class="badge">SVG 図解 27 点</span>
+        <span class="badge badge--lean">Lean 4 Verified ({total_proofs}/{total_proofs} · Zero sorry)</span>
+        <span class="badge">全 {len(vols)} 巻・{total_secs} 節 完結</span>
+        <span class="badge">SVG 図解 {total_secs} 点</span>
       </div>
+      <nav class="vol-jump" aria-label="巻ジャンプ">{jump_links}</nav>
     </header>
 
-    {"".join(chapter_blocks)}
+    {"".join(vol_blocks)}
 
     <h2>この教科書の読み方（4 層証明）</h2>
     <p>各定理・命題の直後には、理解度や目的に応じて開閉できる 4 層の証明ブロックを配置しています。</p>
@@ -1589,7 +1926,7 @@ def build_index() -> None:
     <h2>ロードマップ</h2>
     <ul>
       {"".join(roadmap_items)}
-      <li>第2巻：環と体・ガロア理論（予定）</li>
+      <li>第3巻：代数学のひろがり — 無限次ガロア理論・可換環論・付値と完備化・表現論・ホモロジー代数（予定）</li>
     </ul>
     """
     page = wrap_page(

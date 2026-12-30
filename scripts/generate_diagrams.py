@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate 27 theme-aware vector SVG mathematical diagrams for MathTextbook Vol. 1.
+"""Generate 51 theme-aware vector SVG mathematical diagrams for MathTextbook Vol. 1 & Vol. 2.
 
 Zero third-party dependencies. All colors reference CSS custom properties from
 `book/assets/style.css` with light-mode fallbacks so every diagram adapts cleanly
@@ -1120,6 +1120,596 @@ def fig_4_10_platonic() -> None:
     write_svg("v1-c04-s10-fig-platonic.svg", s)
 
 
+# ---------------------------------------------------------------------------
+# Volume 2 Chapter 1: 環論の基本 (7 diagrams)
+# ---------------------------------------------------------------------------
+
+def fig_v2_1_1_ring_ideal() -> None:
+    s = Svg("v2c01s01", 700, 260, "環準同型と核イデアルの構造")
+    s.text(350, 24, "環準同型 φ: R → S と核イデアル ker(φ) ⊴ R の吸収性", size=14, weight="700")
+    s.rect(40, 56, 260, 166, fill=C_DEF_BG, stroke=C_DEF, sw=1.7, rx=14)
+    s.text(170, 78, "環 R", size=14, weight="700", fill=C_DEF)
+    s.ellipse(140, 148, 72, 48, fill=C_THM_BG, stroke=C_THM, sw=1.7)
+    s.text(140, 136, "I = ker(φ)", size=12, weight="700", fill=C_THM)
+    s.text(140, 158, "r ∈ R, a ∈ I ⇒ ra, ar ∈ I", size=10, fill=C_TEXT)
+    s.circle(248, 128, 10, fill=C_SURFACE, stroke=C_DEF, sw=1.4)
+    s.text(248, 128, "r", size=11, style="italic", family=FONT_MATH)
+    s.arrow(238, 134, 198, 144, color=C_THM, sw=1.4, dash="3,2")
+    s.text(246, 156, "吸収!", size=10, weight="700", fill=C_THM)
+    s.rect(400, 56, 260, 166, fill=C_EX_BG, stroke=C_EX, sw=1.7, rx=14)
+    s.text(530, 78, "環 S", size=14, weight="700", fill=C_EX)
+    s.ellipse(530, 148, 86, 48, fill=C_SURFACE, stroke=C_EX, sw=1.4, dash="5,3")
+    s.text(530, 128, "im(φ) ⊆ S（部分環）", size=11, weight="700", fill=C_EX)
+    s.circle(530, 160, 13, fill=C_THM_BG, stroke=C_THM, sw=1.5)
+    s.text(530, 160, "0ₛ", size=11, weight="700", fill=C_THM)
+    s.arrow(304, 118, 396, 118, color=C_ACCENT, sw=2.0)
+    s.text(350, 103, "φ(a+b), φ(ab), φ(1)=1", size=10, fill=C_ACCENT)
+    s.arrow(212, 156, 514, 160, color=C_THM, sw=1.6, dash="4,3")
+    s.text(350, 240, "核 ker(φ) は両側イデアル、像 im(φ) は部分環（φ が単射 ⟺ ker(φ) = {0}）", size=11, fill=C_MUTED)
+    write_svg("v2-c01-s01-fig-ring-ideal.svg", s)
+
+
+def fig_v2_1_2_ring_crt() -> None:
+    s = Svg("v2c01s02", 700, 260, "環の第 1 準同型定理と中国剰余定理")
+    s.text(350, 24, "第 1 準同型定理と中国剰余定理（I + J = R）", size=14, weight="700")
+    # Left triangle: first iso thm
+    s.rect(24, 52, 310, 184, fill=C_SUBTLE, stroke=C_BORDER, sw=1.3, rx=12)
+    s.text(179, 72, "第 1 準同型定理", size=12, weight="700", fill=C_DEF)
+    s.rect(54, 96, 70, 36, fill=C_DEF_BG, stroke=C_DEF, sw=1.6, rx=8)
+    s.text(89, 114, "R", size=15, weight="700", fill=C_DEF, family=FONT_MATH)
+    s.rect(224, 96, 86, 36, fill=C_EX_BG, stroke=C_EX, sw=1.6, rx=8)
+    s.text(267, 114, "im(φ)", size=13, weight="700", fill=C_EX, family=FONT_MATH)
+    s.rect(54, 178, 112, 36, fill=C_THM_BG, stroke=C_THM, sw=1.6, rx=8)
+    s.text(110, 196, "R / ker(φ)", size=13, weight="700", fill=C_THM, family=FONT_MATH)
+    s.arrow(128, 114, 220, 114, color=C_ACCENT, sw=1.7)
+    s.text(174, 100, "φ", size=12, style="italic", fill=C_ACCENT)
+    s.arrow(89, 136, 89, 174, color=C_MUTED, sw=1.6)
+    s.text(72, 155, "π", size=12, style="italic", fill=C_MUTED)
+    s.arrow(168, 186, 250, 136, color=C_THM, sw=1.8)
+    s.text(226, 172, "φ̄ (≅)", size=12, weight="700", fill=C_THM)
+    # Right panel: CRT
+    s.rect(360, 52, 316, 184, fill=C_SUBTLE, stroke=C_BORDER, sw=1.3, rx=12)
+    s.text(518, 72, "中国剰余定理（例：ℤ/6ℤ ≅ ℤ/2ℤ × ℤ/3ℤ）", size=11, weight="700", fill=C_GAL)
+    s.rect(388, 96, 260, 34, fill=C_GAL_BG, stroke=C_GAL, sw=1.6, rx=8)
+    s.text(518, 113, "R / (I ∩ J)   ≅   (R/I) × (R/J)", size=13, weight="700", fill=C_GAL)
+    pairs = [("0", "(0,0)"), ("1", "(1,1)"), ("2", "(0,2)"), ("3", "(1,0)"), ("4", "(0,1)"), ("5", "(1,2)")]
+    for i, (a, b) in enumerate(pairs):
+        cx = 400 + i * 47
+        s.rect(cx - 20, 152, 40, 26, fill=C_SURFACE, stroke=C_BORDER, sw=1.2, rx=5)
+        s.text(cx, 165, a, size=11, weight="700")
+        s.arrow(cx, 180, cx, 196, color=C_GAL, sw=1.2, mname="c")
+        s.rect(cx - 20, 198, 40, 26, fill=C_DEF_BG, stroke=C_DEF, sw=1.2, rx=5)
+        s.text(cx, 211, b, size=10, fill=C_DEF)
+    write_svg("v2-c01-s02-fig-ring-crt.svg", s)
+
+
+def fig_v2_1_3_dual_deriv() -> None:
+    s = Svg("v2c01s03", 700, 250, "双対数環 R[ε]/(ε²) と形式的微分")
+    s.text(350, 24, "双対数環 R[ε]/(ε²)（ε² = 0）は微分の情報を代数化する", size=14, weight="700")
+    s.rect(40, 62, 190, 146, fill=C_DEF_BG, stroke=C_DEF, sw=1.7, rx=12)
+    s.text(135, 90, "多項式 f(x)", size=13, weight="700", fill=C_DEF)
+    s.text(135, 126, "x ↦ a + ε を代入", size=12, fill=C_TEXT)
+    s.rect(62, 148, 146, 38, fill=C_SURFACE, stroke=C_DEF, sw=1.2, rx=8)
+    s.text(135, 167, "ε² = 0 で 2 次以上が消滅", size=10, fill=C_DEF)
+    s.arrow(234, 134, 286, 134, color=C_ACCENT, sw=2.2)
+    s.rect(290, 62, 370, 146, fill=C_THM_BG, stroke=C_THM, sw=1.7, rx=12)
+    s.text(475, 92, "f(a + ε)  =  f(a)  +  f'(a) · ε", size=18, weight="700", fill=C_THM, family=FONT_MATH)
+    s.rect(318, 126, 146, 56, fill=C_EX_BG, stroke=C_EX, sw=1.5, rx=8)
+    s.text(391, 145, "定数項：f(a)", size=12, weight="700", fill=C_EX)
+    s.text(391, 166, "値（環準同型 φ）", size=10, fill=C_MUTED)
+    s.rect(486, 126, 146, 56, fill=C_REM_BG, stroke=C_REM, sw=1.5, rx=8)
+    s.text(559, 145, "ε の係数：f'(a)", size=12, weight="700", fill=C_REM)
+    s.text(559, 166, "ライプニッツ則を満たす", size=10, fill=C_MUTED)
+    s.text(350, 228, "幾何学的には「点 a の無限小 1 次近傍（接ベクトル）」を表す（第3巻・スキーム論へ）", size=11, fill=C_MUTED)
+    write_svg("v2-c01-s03-fig-dual-deriv.svg", s)
+
+
+def fig_v2_1_4_prime_max() -> None:
+    s = Svg("v2c01s04", 700, 260, "イデアルの性質と商環の対応")
+    s.text(350, 24, "可換環 R のイデアルと商環 R/I の完全対応", size=14, weight="700")
+    rows = [
+        (56, "極大イデアル  𝔪", "R / 𝔪  は体 (Field)", "例：ℤ の (p),  ℂ[x] の (x - a)", C_GAL, C_GAL_BG),
+        (124, "素イデアル  𝔭", "R / 𝔭  は整域 (Domain)", "例：ℤ の (0), (p),  ℤ[x] の (x)", C_THM, C_THM_BG),
+        (192, "真のイデアル  I ⊂ R", "R / I  は非零可換環", "例：ℤ の (6)（零因子あり）", C_DEF, C_DEF_BG),
+    ]
+    for y, left, right, ex, col, bg in rows:
+        s.rect(36, y, 188, 48, fill=bg, stroke=col, sw=1.7, rx=10)
+        s.text(130, y + 24, left, size=12, weight="700", fill=col)
+        s.arrow(228, y + 24, 274, y + 24, color=col, sw=1.8, mname="bi")
+        s.arrow(274, y + 24, 228, y + 24, color=col, sw=1.8, mname="bi2")
+        s.rect(278, y, 198, 48, fill=C_SURFACE, stroke=col, sw=1.6, rx=10)
+        s.text(377, y + 24, right, size=12, weight="700", fill=C_TEXT)
+        s.rect(490, y, 176, 48, fill=C_SUBTLE, stroke=C_BORDER, sw=1.2, rx=10)
+        s.text(578, y + 24, ex, size=10, fill=C_MUTED)
+    s.text(130, 114, "⇓（常に）", size=11, weight="700", fill=C_MUTED)
+    s.text(130, 182, "⇓（常に）", size=11, weight="700", fill=C_MUTED)
+    s.text(377, 114, "⇓（体は整域）", size=10, fill=C_MUTED)
+    s.text(377, 182, "⇓（整域は非零）", size=10, fill=C_MUTED)
+    write_svg("v2-c01-s04-fig-prime-max.svg", s)
+
+
+def fig_v2_1_5_localization() -> None:
+    s = Svg("v2c01s05", 700, 250, "局所化 S⁻¹R の普遍性の可換図式")
+    s.text(350, 24, "局所化 S⁻¹R の普遍性：S の元を可逆化する最も自由な環", size=14, weight="700")
+    s.rect(90, 68, 130, 50, fill=C_DEF_BG, stroke=C_DEF, sw=1.8, rx=10)
+    s.text(155, 93, "R", size=18, weight="700", fill=C_DEF, family=FONT_MATH)
+    s.rect(310, 68, 150, 50, fill=C_THM_BG, stroke=C_THM, sw=1.8, rx=10)
+    s.text(385, 93, "S⁻¹R", size=16, weight="700", fill=C_THM, family=FONT_MATH)
+    s.rect(90, 168, 130, 50, fill=C_EX_BG, stroke=C_EX, sw=1.8, rx=10)
+    s.text(155, 193, "T", size=18, weight="700", fill=C_EX, family=FONT_MATH)
+    s.arrow(224, 93, 306, 93, color=C_DEF, sw=1.9)
+    s.text(265, 78, "ι : r ↦ r/1", size=11, fill=C_DEF)
+    s.arrow(155, 122, 155, 164, color=C_EX, sw=1.9)
+    s.text(114, 143, "φ (φ(S)⊆Tˣ)", size=10, fill=C_EX)
+    s.arrow(342, 122, 224, 184, color=C_GAL, sw=2.0, dash="5,3")
+    s.text(310, 166, "∃! φ̃ (r/s ↦ φ(r)φ(s)⁻¹)", size=11, weight="700", fill=C_GAL)
+    s.rect(490, 68, 182, 150, fill=C_SUBTLE, stroke=C_BORDER, sw=1.3, rx=12)
+    s.text(581, 90, "重要例", size=12, weight="700", fill=C_TEXT)
+    s.text(581, 120, "S = R\\{0} ⇒ Frac(R)", size=11, fill=C_DEF)
+    s.text(581, 144, "例：ℤ → ℚ", size=10, fill=C_MUTED)
+    s.text(581, 174, "S = R\\𝔭 ⇒ R_𝔭（局所環）", size=11, fill=C_THM)
+    s.text(581, 198, "例：ℤ_(p)（極大 (p) のみ）", size=10, fill=C_MUTED)
+    write_svg("v2-c01-s05-fig-localization.svg", s)
+
+
+def fig_v2_1_6_ed_pid_ufd() -> None:
+    s = Svg("v2c01s06", 700, 260, "整域の階層：体 ⊂ ED ⊂ PID ⊂ UFD ⊂ 整域")
+    s.text(350, 24, "可換整域の 5 段階包含階層（すべて真包含）", size=14, weight="700")
+    boxes = [
+        (26, 48, 648, 196, "整域 (Integral Domain)", "例：ℤ[√−5]  （6 = 2·3 = (1+√−5)(1−√−5)）", C_MUTED, C_SUBTLE),
+        (46, 80, 520, 150, "UFD（一意分解整域）", "例：ℤ[x],  K[x, y]", C_DEF, C_DEF_BG),
+        (66, 112, 400, 104, "PID（単項イデアル整域）", "例：ℤ[(1+√−19)/2]", C_THM, C_THM_BG),
+        (86, 144, 280, 58, "ED（ユークリッド整域）", "例：ℤ,  K[x],  ℤ[i]", C_EX, C_EX_BG),
+        (106, 172, 110, 22, "体 (Field)", "", C_GAL, C_GAL_BG),
+    ]
+    for x, y, w, h, lbl, ex, col, bg in boxes:
+        s.rect(x, y, w, h, fill=bg, stroke=col, sw=1.7, rx=10)
+        if ex:
+            s.text(x + 12, y + 16, lbl, size=11, weight="700", fill=col, anchor="start")
+            s.text(x + w - 12, y + 16, ex, size=10, fill=C_MUTED, anchor="end")
+        else:
+            s.text(x + w / 2, y + h / 2, lbl, size=11, weight="700", fill=col)
+    s.text(566, 192, "ℚ, ℝ, ℂ, 𝔽_p", size=10, fill=C_GAL)
+    write_svg("v2-c01-s06-fig-ed-pid-ufd.svg", s)
+
+
+def fig_v2_1_7_noether_artin() -> None:
+    s = Svg("v2c01s07", 700, 250, "昇鎖条件（ネーター）と降鎖条件（アルティン）")
+    s.text(350, 24, "ネーター環（ACC）とアルティン環（DCC）の対比", size=14, weight="700")
+    s.rect(36, 56, 300, 162, fill=C_DEF_BG, stroke=C_DEF, sw=1.7, rx=12)
+    s.text(186, 80, "ネーター環（昇鎖条件 ACC）", size=13, weight="700", fill=C_DEF)
+    s.text(186, 112, "I₁ ⊆ I₂ ⊆ I₃ ⊆ ⋯", size=14, weight="700", family=FONT_MATH)
+    s.arrow(186, 128, 186, 152, color=C_DEF, sw=1.8)
+    s.text(186, 166, "∃n,  Iₙ = Iₙ₊₁ = ⋯ （必ず停止）", size=12, weight="700", fill=C_DEF)
+    s.text(186, 194, "⟺ 全イデアルが有限生成", size=11, fill=C_MUTED)
+    s.rect(364, 56, 300, 162, fill=C_THM_BG, stroke=C_THM, sw=1.7, rx=12)
+    s.text(514, 80, "アルティン環（降鎖条件 DCC）", size=13, weight="700", fill=C_THM)
+    s.text(514, 112, "I₁ ⊇ I₂ ⊇ I₃ ⊇ ⋯", size=14, weight="700", family=FONT_MATH)
+    s.arrow(514, 128, 514, 152, color=C_THM, sw=1.8)
+    s.text(514, 166, "∃n,  Iₙ = Iₙ₊₁ = ⋯ （必ず停止）", size=12, weight="700", fill=C_THM)
+    s.text(514, 194, "アルティン整域 ⟺ 体（ℤ は違う！）", size=11, fill=C_MUTED)
+    s.text(350, 234, "ホプキンス–レヴィツキ：アルティン環 ⇒ ネーター環（さらに次元 0）", size=11, fill=C_GAL, weight="700")
+    write_svg("v2-c01-s07-fig-noether-artin.svg", s)
+
+
+# ---------------------------------------------------------------------------
+# Volume 2 Chapter 2: 環上の加群 (5 diagrams)
+# ---------------------------------------------------------------------------
+
+def fig_v2_2_1_module_iso() -> None:
+    s = Svg("v2c02s01", 700, 250, "加群の第 1 準同型定理と統一的視点")
+    s.text(350, 24, "環 R 上の加群：ベクトル空間・アーベル群・イデアルの統一", size=14, weight="700")
+    cards = [
+        (30, "R = 体 K", "K-ベクトル空間", "線形代数", C_DEF, C_DEF_BG),
+        (252, "R = ℤ", "アーベル群", "第1巻 4.8 節", C_EX, C_EX_BG),
+        (474, "R = K[x]", "K-線形空間 + 自己準同型", "ジョルダン標準形", C_THM, C_THM_BG),
+    ]
+    for x, r, m, app, col, bg in cards:
+        s.rect(x, 54, 196, 82, fill=bg, stroke=col, sw=1.6, rx=10)
+        s.text(x + 98, 76, r, size=12, weight="700", fill=col)
+        s.text(x + 98, 100, m, size=11, weight="700", fill=C_TEXT)
+        s.text(x + 98, 120, f"→ {app}", size=10, fill=C_MUTED)
+    s.rect(120, 158, 460, 72, fill=C_SUBTLE, stroke=C_ACCENT, sw=1.6, rx=12)
+    s.text(350, 180, "加群の第 1 準同型定理（φ : M → N）", size=12, weight="700", fill=C_ACCENT)
+    s.text(350, 206, "M / ker(φ)   ≅   im(φ)   ⊆   N   （すべての R-加群で成立）", size=13, weight="700", family=FONT_MATH)
+    write_svg("v2-c02-s01-fig-module-iso.svg", s)
+
+
+def fig_v2_2_2_free_det() -> None:
+    s = Svg("v2c02s02", 700, 250, "自由加群の普遍性と表現行列")
+    s.text(350, 24, "自由加群 Rⁿ の普遍性と線形写像の行列表示", size=14, weight="700")
+    s.rect(40, 62, 260, 150, fill=C_DEF_BG, stroke=C_DEF, sw=1.7, rx=12)
+    s.text(170, 86, "自由加群 Rⁿ の基底", size=13, weight="700", fill=C_DEF)
+    s.text(170, 120, "e₁, e₂, …, eₙ", size=16, weight="700", family=FONT_MATH)
+    s.text(170, 156, "任意の m₁, …, mₙ ∈ M に対し", size=11, fill=C_TEXT)
+    s.text(170, 180, "∃! f : Rⁿ → M,  f(eᵢ) = mᵢ", size=12, weight="700", fill=C_DEF)
+    s.arrow(304, 137, 356, 137, color=C_ACCENT, sw=2.0)
+    s.rect(360, 62, 300, 150, fill=C_THM_BG, stroke=C_THM, sw=1.7, rx=12)
+    s.text(510, 86, "表現行列 A = (aᵢⱼ) ∈ Mₘ×ₙ(R)", size=12, weight="700", fill=C_THM)
+    s.text(510, 122, "f(eⱼ) = ∑ᵢ aᵢⱼ e'ᵢ", size=15, weight="700", family=FONT_MATH)
+    s.rect(388, 148, 244, 46, fill=C_SURFACE, stroke=C_THM, sw=1.3, rx=8)
+    s.text(510, 165, "det(AB) = det(A) det(B)", size=12, weight="700", fill=C_THM)
+    s.text(510, 183, "A 可逆 ⟺ det(A) ∈ Rˣ", size=10, fill=C_MUTED)
+    s.text(350, 232, "可換環では Rᵐ ≅ Rⁿ ⇒ m = n（不変基底数、IBN）が成立", size=11, fill=C_MUTED)
+    write_svg("v2-c02-s02-fig-free-det.svg", s)
+
+
+def fig_v2_2_3_ses_split() -> None:
+    s = Svg("v2c02s03", 700, 250, "短完全系列と分裂補題")
+    s.text(350, 24, "短完全系列 0 → A → B → C → 0 と分裂補題", size=14, weight="700")
+    nodes = [(68, "0"), (188, "A"), (350, "B"), (512, "C"), (632, "0")]
+    for cx, lbl in nodes:
+        col = C_DEF if lbl == "A" else C_THM if lbl == "B" else C_EX if lbl == "C" else C_MUTED
+        bg = C_DEF_BG if lbl == "A" else C_THM_BG if lbl == "B" else C_EX_BG if lbl == "C" else C_SUBTLE
+        s.circle(cx, 108, 26, fill=bg, stroke=col, sw=1.8)
+        s.text(cx, 108, lbl, size=15, weight="700", fill=col, family=FONT_MATH)
+    s.arrow(96, 108, 160, 108, color=C_MUTED, sw=1.7)
+    s.arrow(216, 108, 322, 108, color=C_DEF, sw=1.9)
+    s.text(269, 92, "f（単射）", size=11, fill=C_DEF)
+    s.arrow(378, 108, 484, 108, color=C_EX, sw=1.9)
+    s.text(431, 92, "g（全射）", size=11, fill=C_EX)
+    s.arrow(540, 108, 604, 108, color=C_MUTED, sw=1.7)
+    # section & retraction arcs
+    s.path("M 498 84 Q 431 44 364 84", stroke=C_GAL, sw=1.6, dash="4,3", arrow_end=s.marker("sec", C_GAL))
+    s.text(431, 56, "s : g∘s = id_C", size=10, weight="700", fill=C_GAL)
+    s.path("M 336 132 Q 269 170 202 132", stroke=C_REM, sw=1.6, dash="4,3", arrow_end=s.marker("ret", C_REM))
+    s.text(269, 162, "r : r∘f = id_A", size=10, weight="700", fill=C_REM)
+    s.rect(90, 186, 520, 46, fill=C_THM_BG, stroke=C_THM, sw=1.5, rx=10)
+    s.text(350, 209, "im(f) = ker(g)   ／   右切断 s または左引き込み r が存在 ⟺  B ≅ A ⊕ C", size=12, weight="700", fill=C_THM)
+    write_svg("v2-c02-s03-fig-ses-split.svg", s)
+
+
+def fig_v2_2_4_tensor_adj() -> None:
+    s = Svg("v2c02s04", 700, 250, "テンソル積の普遍性と Tensor–Hom 随伴")
+    s.text(350, 24, "テンソル積 M ⊗_R N の普遍性と Tensor–Hom 随伴", size=14, weight="700")
+    s.rect(50, 66, 150, 48, fill=C_DEF_BG, stroke=C_DEF, sw=1.7, rx=10)
+    s.text(125, 90, "M × N", size=15, weight="700", fill=C_DEF, family=FONT_MATH)
+    s.rect(284, 66, 160, 48, fill=C_THM_BG, stroke=C_THM, sw=1.7, rx=10)
+    s.text(364, 90, "M ⊗_R N", size=15, weight="700", fill=C_THM, family=FONT_MATH)
+    s.rect(50, 168, 150, 48, fill=C_EX_BG, stroke=C_EX, sw=1.7, rx=10)
+    s.text(125, 192, "P", size=16, weight="700", fill=C_EX, family=FONT_MATH)
+    s.arrow(204, 90, 280, 90, color=C_DEF, sw=1.8)
+    s.text(242, 75, "双線形", size=10, fill=C_DEF)
+    s.arrow(125, 118, 125, 164, color=C_EX, sw=1.8)
+    s.text(84, 141, "任意の双線形 B", size=10, fill=C_EX)
+    s.arrow(320, 118, 204, 184, color=C_GAL, sw=1.9, dash="5,3")
+    s.text(294, 166, "∃! f̃（R-線形）", size=11, weight="700", fill=C_GAL)
+    s.rect(476, 66, 194, 150, fill=C_CAT_BG, stroke=C_CAT, sw=1.6, rx=12)
+    s.text(573, 92, "Tensor–Hom 随伴", size=12, weight="700", fill=C_CAT)
+    s.text(573, 126, "Hom(M ⊗ N, P)", size=12, weight="700", family=FONT_MATH)
+    s.text(573, 148, "≅", size=16, weight="700", fill=C_CAT)
+    s.text(573, 170, "Hom(M, Hom(N, P))", size=12, weight="700", family=FONT_MATH)
+    s.text(573, 196, "（第3巻・ホモロジー代数）", size=9, fill=C_MUTED)
+    write_svg("v2-c02-s04-fig-tensor-adj.svg", s)
+
+
+def fig_v2_2_5_pid_mod() -> None:
+    s = Svg("v2c02s05", 700, 250, "PID 上の有限生成加群の構造分解")
+    s.text(350, 24, "PID R 上の有限生成加群の構造定理", size=14, weight="700")
+    s.rect(240, 52, 220, 44, fill=C_DEF_BG, stroke=C_DEF, sw=1.8, rx=10)
+    s.text(350, 74, "M  ≅  Rʳ  ⊕  T(M)", size=15, weight="700", fill=C_DEF, family=FONT_MATH)
+    s.arrow(290, 98, 170, 128, color=C_EX, sw=1.7)
+    s.arrow(410, 98, 530, 128, color=C_THM, sw=1.7)
+    s.rect(40, 130, 260, 74, fill=C_EX_BG, stroke=C_EX, sw=1.6, rx=10)
+    s.text(170, 152, "自由部分  Rʳ", size=13, weight="700", fill=C_EX)
+    s.text(170, 178, "階数（rank）r は一意", size=11, fill=C_MUTED)
+    s.rect(356, 130, 304, 74, fill=C_THM_BG, stroke=C_THM, sw=1.6, rx=10)
+    s.text(508, 152, "捩れ部分  T(M) ≅ ⨁ R/(pᵢ^{eᵢ})", size=12, weight="700", fill=C_THM)
+    s.text(508, 178, "R = ℤ → 有限アーベル群 ／ R = K[x] → ジョルダン", size=10, fill=C_MUTED)
+    s.text(350, 228, "単因子形：M ≅ Rʳ ⊕ R/(d₁) ⊕ ⋯ ⊕ R/(dₛ)   （d₁ ∣ d₂ ∣ ⋯ ∣ dₛ）", size=11, fill=C_TEXT, weight="700")
+    write_svg("v2-c02-s05-fig-pid-mod.svg", s)
+
+
+# ---------------------------------------------------------------------------
+# Volume 2 Chapter 3: 体論の基本 (5 diagrams)
+# ---------------------------------------------------------------------------
+
+def fig_v2_3_1_tower_law() -> None:
+    s = Svg("v2c03s01", 700, 260, "体の拡大の塔と拡大次数の乗法性")
+    s.text(350, 24, "塔の公式：[M : K] = [M : L] · [L : K]", size=14, weight="700")
+    # Left tower
+    nodes = [(200, 72, "M = ℚ(√2, √3)", C_GAL, C_GAL_BG), (200, 146, "L = ℚ(√2)", C_THM, C_THM_BG), (200, 218, "K = ℚ", C_DEF, C_DEF_BG)]
+    for cx, cy, lbl, col, bg in nodes:
+        s.rect(cx - 110, cy - 22, 220, 44, fill=bg, stroke=col, sw=1.8, rx=10)
+        s.text(cx, cy, lbl, size=13, weight="700", fill=col, family=FONT_MATH)
+    s.line(200, 94, 200, 124, stroke=C_MUTED, sw=2.0)
+    s.line(200, 168, 200, 196, stroke=C_MUTED, sw=2.0)
+    s.text(142, 109, "[M : L] = 2", size=11, weight="700", fill=C_GAL, anchor="end")
+    s.text(142, 182, "[L : K] = 2", size=11, weight="700", fill=C_THM, anchor="end")
+    s.path("M 322 72 L 348 72 L 348 218 L 322 218", stroke=C_ACCENT, sw=1.8)
+    s.text(364, 146, "[M : K] = 2 × 2 = 4", size=12, weight="700", fill=C_ACCENT, anchor="start")
+    s.rect(400, 76, 268, 140, fill=C_SUBTLE, stroke=C_BORDER, sw=1.3, rx=12)
+    s.text(534, 104, "K-基底の積が M の基底", size=12, weight="700", fill=C_TEXT)
+    s.text(534, 136, "{1, √2}  ×  {1, √3}", size=14, weight="700", fill=C_THM, family=FONT_MATH)
+    s.text(534, 166, "=  {1, √2, √3, √6}", size=14, weight="700", fill=C_GAL, family=FONT_MATH)
+    s.text(534, 194, "作図不能性（4.4 節）の最強の武器", size=10, fill=C_MUTED)
+    write_svg("v2-c03-s01-fig-tower-law.svg", s)
+
+
+def fig_v2_3_2_splitting() -> None:
+    s = Svg("v2c03s02", 700, 250, "クロネッカーの定理から分解体・代数閉包へ")
+    s.text(350, 24, "クロネッカーの定理 → 分解体 → 代数閉包の構成", size=14, weight="700")
+    steps = [
+        (30, "1. クロネッカー", "K[x]/(f(x))", "1 つの根 α を添加", C_DEF, C_DEF_BG),
+        (252, "2. 分解体", "K(α₁, …, αₙ)", "f が 1 次式の積に分解", C_THM, C_THM_BG),
+        (474, "3. 代数閉包 K̄", "ツォルンの補題", "すべての多項式が分解", C_GAL, C_GAL_BG),
+    ]
+    for i, (x, title, body, sub, col, bg) in enumerate(steps):
+        s.rect(x, 64, 196, 128, fill=bg, stroke=col, sw=1.8, rx=12)
+        s.text(x + 98, 90, title, size=12, weight="700", fill=col)
+        s.text(x + 98, 128, body, size=15, weight="700", family=FONT_MATH)
+        s.text(x + 98, 164, sub, size=10, fill=C_MUTED)
+        if i < 2:
+            s.arrow(x + 200, 128, x + 220, 128, color=C_ACCENT, sw=2.2)
+    s.text(350, 224, "例：x³ − 2 ∈ ℚ[x] の最小分解体は ℚ(∛2, ω)（拡大次数 6、ℚ(∛2) では根が 1 つだけ）", size=11, fill=C_MUTED)
+    write_svg("v2-c03-s02-fig-splitting.svg", s)
+
+
+def fig_v2_3_3_primitive() -> None:
+    s = Svg("v2c03s03", 700, 250, "原始元定理：禁止直線（有限個）を回避する")
+    s.text(350, 24, "原始元定理：K(α, β) = K(α + cβ)（無限体では禁止の c は有限個）", size=14, weight="700")
+    s.rect(40, 56, 360, 158, fill=C_SUBTLE, stroke=C_BORDER, sw=1.3, rx=12)
+    # Show a line of c values with a few forbidden red points
+    s.line(70, 136, 370, 136, stroke=C_DEF, sw=3.0)
+    s.text(220, 102, "基礎体 K の元 c（無限個）", size=12, weight="700", fill=C_DEF)
+    for px in [120, 196, 286]:
+        s.circle(px, 136, 7, fill=C_GAL_BG, stroke=C_GAL, sw=2.0)
+        s.text(px, 162, "禁止", size=9, weight="700", fill=C_GAL)
+    s.circle(244, 136, 8, fill=C_EX_BG, stroke=C_EX, sw=2.2)
+    s.text(244, 184, "良い c を選択！", size=10, weight="700", fill=C_EX)
+    s.rect(424, 56, 240, 158, fill=C_EX_BG, stroke=C_EX, sw=1.6, rx=12)
+    s.text(544, 86, "例：ℚ(√2, √3)", size=13, weight="700", fill=C_EX)
+    s.text(544, 120, "c = 1 → γ = √2 + √3", size=12, weight="700", family=FONT_MATH)
+    s.text(544, 152, "γ³ − 5γ = 2√2 ∈ ℚ(γ)", size=11, fill=C_TEXT)
+    s.text(544, 180, "∴ ℚ(√2, √3) = ℚ(√2 + √3)", size=11, weight="700", fill=C_EX)
+    s.text(350, 232, "禁止条件：c = (αᵢ − α)/(β − βⱼ)  （有限個）  ／  有限体は乗法群が巡回群なので単拡大", size=11, fill=C_MUTED)
+    write_svg("v2-c03-s03-fig-primitive.svg", s)
+
+
+def fig_v2_3_4_normal_ext() -> None:
+    s = Svg("v2c03s04", 700, 250, "正規拡大と非正規拡大の幾何学的イメージ")
+    s.text(350, 24, "正規拡大 vs 非正規拡大：共役な根をすべて含むか？", size=14, weight="700")
+    # Non-normal
+    s.rect(36, 54, 300, 168, fill=C_GAL_BG, stroke=C_GAL, sw=1.7, rx=12)
+    s.text(186, 78, "非正規：ℚ(∛2) / ℚ", size=13, weight="700", fill=C_GAL)
+    s.circle(186, 138, 46, fill=C_SURFACE, stroke=C_GAL, sw=1.6, dash="4,3")
+    s.circle(232, 138, 6, fill=C_EX)
+    s.text(254, 138, "∛2 ∈", size=11, weight="700", fill=C_EX, anchor="start")
+    s.circle(163, 98, 6, fill=C_GAL)
+    s.text(112, 98, "ω∛2 ∉", size=11, weight="700", fill=C_GAL)
+    s.circle(163, 178, 6, fill=C_GAL)
+    s.text(112, 178, "ω²∛2 ∉", size=11, weight="700", fill=C_GAL)
+    s.text(186, 206, "1 根だけ入り、2 根が外にある", size=10, fill=C_MUTED)
+    # Normal
+    s.rect(364, 54, 300, 168, fill=C_EX_BG, stroke=C_EX, sw=1.7, rx=12)
+    s.text(514, 78, "正規：ℚ(∛2, ω) / ℚ", size=13, weight="700", fill=C_EX)
+    s.circle(514, 138, 52, fill=C_SURFACE, stroke=C_EX, sw=1.8)
+    for ang, lbl in [(0, "∛2"), (120, "ω∛2"), (240, "ω²∛2")]:
+        px = 514 + 34 * math.cos(math.radians(ang))
+        py = 138 + 34 * math.sin(math.radians(ang))
+        s.circle(px, py, 6, fill=C_EX)
+        s.text(px + (22 if ang == 0 else -20), py + (0 if ang == 0 else -12 if ang == 240 else 12), lbl, size=10, weight="700", fill=C_EX)
+    s.text(514, 206, "すべての共役根が体の中にそろう（分解体）", size=10, fill=C_MUTED)
+    write_svg("v2-c03-s04-fig-normal-ext.svg", s)
+
+
+def fig_v2_3_5_finite_field() -> None:
+    s = Svg("v2c03s05", 700, 260, "有限体 𝔽_(p^6) の部分体束とガロア群 C₆")
+    s.text(350, 24, "有限体 𝔽_{p⁶} の部分体束：包含 𝔽_{pᵈ} ⊆ 𝔽_{pⁿ} ⟺ d ∣ n", size=14, weight="700")
+    pos = {
+        "6": (210, 72, "𝔽_{p⁶}", C_GAL, C_GAL_BG),
+        "2": (110, 144, "𝔽_{p²}", C_THM, C_THM_BG),
+        "3": (310, 144, "𝔽_{p³}", C_THM, C_THM_BG),
+        "1": (210, 214, "𝔽_p", C_DEF, C_DEF_BG),
+    }
+    edges = [("6", "2", "3"), ("6", "3", "2"), ("2", "1", "2"), ("3", "1", "3")]
+    for a, b, deg in edges:
+        x1, y1 = pos[a][0], pos[a][1]
+        x2, y2 = pos[b][0], pos[b][1]
+        s.line(x1, y1 + 18, x2, y2 - 18, stroke=C_MUTED, sw=1.8)
+        s.text((x1 + x2) / 2 + (14 if x2 > x1 else -14), (y1 + y2) / 2, deg, size=11, weight="700", fill=C_MUTED)
+    for k, (cx, cy, lbl, col, bg) in pos.items():
+        s.rect(cx - 46, cy - 20, 92, 40, fill=bg, stroke=col, sw=1.8, rx=10)
+        s.text(cx, cy, lbl, size=13, weight="700", fill=col, family=FONT_MATH)
+    s.rect(420, 62, 246, 162, fill=C_SUBTLE, stroke=C_BORDER, sw=1.3, rx=12)
+    s.text(543, 88, "ガロア群 Gal(𝔽_{pⁿ}/𝔽_p) ≅ Cₙ", size=12, weight="700", fill=C_ACCENT)
+    s.text(543, 124, "生成元：フロベニウス写像", size=11, fill=C_TEXT)
+    s.text(543, 152, "F(x) = xᵖ", size=18, weight="700", fill=C_ACCENT, family=FONT_MATH)
+    s.text(543, 186, "乗法群 𝔽_qˣ は必ず巡回群", size=11, weight="700", fill=C_EX)
+    s.text(543, 206, "約数束 6 = 2 × 3 と完全一致", size=10, fill=C_MUTED)
+    write_svg("v2-c03-s05-fig-finite-field.svg", s)
+
+
+# ---------------------------------------------------------------------------
+# Volume 2 Chapter 4: ガロア理論 (7 diagrams)
+# ---------------------------------------------------------------------------
+
+def fig_v2_4_1_galois_ft() -> None:
+    s = Svg("v2c04s01", 700, 290, "ℚ(∛2, ω)/ℚ の中間体束と S₃ の部分群束の反転対応")
+    s.text(350, 24, "ガロア理論の基本定理：ℚ(∛2, ω)/ℚ の中間体 ⟷ S₃ の部分群（包含反転）", size=13, weight="700")
+    # Left: intermediate fields
+    s.text(175, 50, "中間体束（包含 ↑）", size=11, weight="700", fill=C_DEF)
+    fpos = {
+        "L": (175, 84, "ℚ(∛2, ω)", C_GAL, C_GAL_BG),
+        "M0": (70, 166, "ℚ(ω) ★", C_EX, C_EX_BG),
+        "M1": (150, 166, "ℚ(∛2)", C_DEF, C_DEF_BG),
+        "M2": (230, 166, "ℚ(ω∛2)", C_DEF, C_DEF_BG),
+        "M3": (310, 166, "ℚ(ω²∛2)", C_DEF, C_DEF_BG),
+        "K": (175, 246, "ℚ ★", C_THM, C_THM_BG),
+    }
+    for m in ["M0", "M1", "M2", "M3"]:
+        s.line(fpos["L"][0], fpos["L"][1] + 16, fpos[m][0], fpos[m][1] - 16, stroke=C_MUTED, sw=1.4)
+        s.line(fpos[m][0], fpos[m][1] + 16, fpos["K"][0], fpos["K"][1] - 16, stroke=C_MUTED, sw=1.4)
+    for k, (cx, cy, lbl, col, bg) in fpos.items():
+        w = 88 if k == "L" else 68
+        s.rect(cx - w / 2, cy - 16, w, 32, fill=bg, stroke=col, sw=1.5, rx=7)
+        s.text(cx, cy, lbl, size=10, weight="700", fill=col)
+    # Right: subgroups (inverted!)
+    s.text(525, 50, "S₃ の部分群束（包含 ↓）", size=11, weight="700", fill=C_THM)
+    gpos = {
+        "e": (525, 84, "{e}", C_GAL, C_GAL_BG),
+        "A3": (420, 166, "A₃ ⊴ ★", C_EX, C_EX_BG),
+        "H1": (500, 166, "⟨τ⟩", C_THM, C_THM_BG),
+        "H2": (580, 166, "⟨στ⟩", C_THM, C_THM_BG),
+        "H3": (654, 166, "⟨σ²τ⟩", C_THM, C_THM_BG),
+        "S3": (525, 246, "S₃ ⊴ ★", C_THM, C_THM_BG),
+    }
+    for h in ["A3", "H1", "H2", "H3"]:
+        s.line(gpos["e"][0], gpos["e"][1] + 16, gpos[h][0], gpos[h][1] - 16, stroke=C_MUTED, sw=1.4)
+        s.line(gpos[h][0], gpos[h][1] + 16, gpos["S3"][0], gpos["S3"][1] - 16, stroke=C_MUTED, sw=1.4)
+    for k, (cx, cy, lbl, col, bg) in gpos.items():
+        w = 64
+        s.rect(cx - w / 2, cy - 16, w, 32, fill=bg, stroke=col, sw=1.5, rx=7)
+        s.text(cx, cy, lbl, size=10, weight="700", fill=col)
+    # middle correspondence arrows
+    s.arrow(300, 84, 410, 84, color=C_ACCENT, sw=1.4, dash="3,3")
+    s.arrow(300, 246, 410, 246, color=C_ACCENT, sw=1.4, dash="3,3")
+    s.text(350, 274, "★印：ℚ 上正規拡大 ⟺ S₃ の正規部分群（Gal(ℚ(ω)/ℚ) ≅ S₃/A₃ ≅ C₂）", size=10, weight="700", fill=C_EX)
+    write_svg("v2-c04-s01-fig-galois-ft.svg", s)
+
+
+def fig_v2_4_2_cubic_quartic() -> None:
+    s = Svg("v2c04s02", 700, 250, "既約 3 次・4 次多項式のガロア群判定フロー")
+    s.text(350, 24, "判別式 D = Δ² による既約 3 次多項式 f(x) のガロア群判定", size=14, weight="700")
+    s.rect(210, 52, 280, 44, fill=C_DEF_BG, stroke=C_DEF, sw=1.7, rx=10)
+    s.text(350, 74, "既約 3 次多項式  f(x)  （char ≠ 2）", size=12, weight="700", fill=C_DEF)
+    s.arrow(350, 98, 350, 122, color=C_MUTED, sw=1.8)
+    s.rect(200, 124, 300, 38, fill=C_THM_BG, stroke=C_THM, sw=1.6, rx=18)
+    s.text(350, 143, "判別式 D = −4p³ − 27q² は平方数か？", size=12, weight="700", fill=C_THM)
+    s.arrow(260, 164, 175, 190, color=C_EX, sw=1.8)
+    s.text(196, 172, "YES", size=10, weight="700", fill=C_EX)
+    s.arrow(440, 164, 525, 190, color=C_GAL, sw=1.8)
+    s.text(504, 172, "NO", size=10, weight="700", fill=C_GAL)
+    s.rect(50, 192, 250, 46, fill=C_EX_BG, stroke=C_EX, sw=1.7, rx=10)
+    s.text(175, 209, "G  ≅  A₃  ≅  C₃", size=13, weight="700", fill=C_EX)
+    s.text(175, 227, "例：x³ − 3x + 1（D = 81 = 9²）", size=9, fill=C_MUTED)
+    s.rect(400, 192, 250, 46, fill=C_GAL_BG, stroke=C_GAL, sw=1.7, rx=10)
+    s.text(525, 209, "G  ≅  S₃ （位数 6）", size=13, weight="700", fill=C_GAL)
+    s.text(525, 227, "例：x³ − 2（D = −108 ∉ (ℚˣ)²）", size=9, fill=C_MUTED)
+    write_svg("v2-c04-s02-fig-cubic-quartic.svg", s)
+
+
+def fig_v2_4_3_natural_irrat() -> None:
+    s = Svg("v2c04s03", 700, 260, "推進定理の平行四辺形と円分体 ℚ(ζ₅)")
+    s.text(350, 24, "推進定理の平行四辺形と円分拡大 Gal(K(ζₙ)/K) ↪ (ℤ/nℤ)ˣ", size=13, weight="700")
+    # Diamond
+    dpos = {
+        "LM": (180, 74, "LM", C_GAL, C_GAL_BG),
+        "L": (90, 146, "L（K上ガロア）", C_DEF, C_DEF_BG),
+        "M": (270, 146, "M", C_EX, C_EX_BG),
+        "Cap": (180, 218, "L ∩ M", C_THM, C_THM_BG),
+    }
+    s.line(180, 92, 90, 128, stroke=C_MUTED, sw=1.8)
+    s.line(180, 92, 270, 128, stroke=C_GAL, sw=2.2)
+    s.line(90, 164, 180, 200, stroke=C_THM, sw=2.2)
+    s.line(270, 164, 180, 200, stroke=C_MUTED, sw=1.8)
+    for k, (cx, cy, lbl, col, bg) in dpos.items():
+        w = 112 if k == "L" else 84
+        s.rect(cx - w / 2, cy - 18, w, 36, fill=bg, stroke=col, sw=1.7, rx=9)
+        s.text(cx, cy, lbl, size=11, weight="700", fill=col)
+    s.text(248, 108, "≅", size=14, weight="700", fill=C_GAL)
+    s.text(112, 188, "≅", size=14, weight="700", fill=C_THM)
+    s.rect(368, 60, 296, 166, fill=C_SUBTLE, stroke=C_BORDER, sw=1.3, rx=12)
+    s.text(516, 86, "円分体 ℚ(ζ₅)（正五角形）", size=12, weight="700", fill=C_ACCENT)
+    s.text(516, 118, "Gal(ℚ(ζ₅)/ℚ)  ≅  (ℤ/5ℤ)ˣ  ≅  C₄", size=12, weight="700", fill=C_THM)
+    s.text(516, 150, "ℚ ⊂ ℚ(ζ₅ + ζ₅⁻¹) = ℚ(√5) ⊂ ℚ(ζ₅)", size=11, fill=C_TEXT)
+    s.text(516, 182, "η = 2cos(2π/5) = (√5 − 1)/2", size=12, weight="700", fill=C_EX)
+    s.text(516, 206, "すべての円分拡大はアーベル拡大", size=10, fill=C_MUTED)
+    write_svg("v2-c04-s03-fig-natural-irrat.svg", s)
+
+
+def fig_v2_4_4_constructible() -> None:
+    s = Svg("v2c04s04", 700, 250, "作図可能な数の 2 次拡大塔と次数 3 の不可能性")
+    s.text(350, 24, "定規とコンパスによる作図：拡大次数は必ず 2 の冪 2ᵐ", size=14, weight="700")
+    tower = [(60, "ℚ"), (170, "K₁"), (280, "K₂"), (390, "Kₘ")]
+    for i, (x, lbl) in enumerate(tower):
+        s.rect(x, 76, 70, 44, fill=C_DEF_BG, stroke=C_DEF, sw=1.7, rx=9)
+        s.text(x + 35, 98, lbl, size=14, weight="700", fill=C_DEF, family=FONT_MATH)
+        if i < 3:
+            s.arrow(x + 74, 98, x + 106, 98, color=C_DEF, sw=1.6)
+            s.text(x + 90, 82, "2" if i < 2 else "⋯", size=11, weight="700", fill=C_DEF)
+    s.rect(500, 68, 166, 60, fill=C_EX_BG, stroke=C_EX, sw=1.7, rx=10)
+    s.text(583, 89, "α 作図可能", size=12, weight="700", fill=C_EX)
+    s.text(583, 111, "⇒ [ℚ(α) : ℚ] = 2ᵐ", size=11, weight="700", fill=C_TEXT)
+    s.rect(40, 152, 290, 74, fill=C_GAL_BG, stroke=C_GAL, sw=1.7, rx=10)
+    s.text(185, 174, "作図不能（次数 3 ≠ 2ᵐ）", size=12, weight="700", fill=C_GAL)
+    s.text(185, 196, "立方体倍積：∛2（x³ − 2 = 0）", size=11, fill=C_TEXT)
+    s.text(185, 214, "角の三等分：cos 20°（8x³ − 6x − 1 = 0）", size=10, fill=C_MUTED)
+    s.rect(370, 152, 296, 74, fill=C_EX_BG, stroke=C_EX, sw=1.7, rx=10)
+    s.text(518, 174, "正 n 角形の作図（ガウス–ヴァンツェル）", size=11, weight="700", fill=C_EX)
+    s.text(518, 196, "○：3, 4, 5, 6, 8, 10, 12, 17, 257", size=11, fill=C_TEXT)
+    s.text(518, 214, "×：7, 9, 11, 13, 14, 18, …", size=10, fill=C_MUTED)
+    write_svg("v2-c04-s04-fig-constructible.svg", s)
+
+
+def fig_v2_4_5_h90() -> None:
+    s = Svg("v2c04s05", 700, 250, "ヒルベルトの定理 90 の項ズレ（テレスコーピング）")
+    s.text(350, 24, "ヒルベルトの定理 90：N_{L/K}(α) = 1 ⟺ ∃β ∈ Lˣ, α = β / σ(β)", size=13, weight="700")
+    s.rect(40, 58, 620, 74, fill=C_THM_BG, stroke=C_THM, sw=1.6, rx=12)
+    s.text(350, 80, "ラグランジュ・レゾルベント：  b = c₀ a + c₁ σ(a) + c₂ σ²(a) + ⋯ + c_{n−1} σ^{n−1}(a)", size=12, weight="700", fill=C_THM)
+    s.text(350, 108, "c₀ = 1,   cᵢ = α · σ(α) ⋯ σ^{i−1}(α)   （N(α) = 1 より cₙ = 1 = c₀！）", size=11, fill=C_MUTED)
+    s.arrow(350, 134, 350, 158, color=C_ACCENT, sw=2.0)
+    s.rect(80, 160, 540, 56, fill=C_EX_BG, stroke=C_EX, sw=1.7, rx=10)
+    s.text(350, 180, "σ(b) = α⁻¹ · b     ⟹     α  =  b / σ(b)", size=15, weight="700", fill=C_EX, family=FONT_MATH)
+    s.text(350, 202, "例：ℚ(i)/ℚ で N(α) = 1 を解くとピタゴラス数 ((m²−n²)/(m²+n²), 2mn/(m²+n²)) が出現", size=10, fill=C_MUTED)
+    s.text(350, 234, "群コホモロジーの言葉：H¹(Gal(L/K), Lˣ) = 1 （第3巻 6.8 節へ）", size=11, weight="700", fill=C_GAL)
+    write_svg("v2-c04-s05-fig-h90.svg", s)
+
+
+def fig_v2_4_6_kummer_as() -> None:
+    s = Svg("v2c04s06", 700, 250, "クンマー理論（乗法版）とアルティン–シュライアー理論（加法版）の双対")
+    s.text(350, 24, "巡回拡大の 2 大理論：クンマー（乗法） vs アルティン–シュライアー（加法）", size=13, weight="700")
+    s.rect(32, 54, 306, 174, fill=C_DEF_BG, stroke=C_DEF, sw=1.8, rx=12)
+    s.text(185, 80, "クンマー理論（乗法版）", size=13, weight="700", fill=C_DEF)
+    s.text(185, 108, "前提：ζₙ ∈ K,  char(K) ∤ n", size=11, fill=C_MUTED)
+    s.text(185, 138, "xⁿ = a   （L = K(ⁿ√a)）", size=14, weight="700", family=FONT_MATH)
+    s.text(185, 170, "N(ζₙ⁻¹) = 1  →  H90 を適用", size=11, fill=C_DEF)
+    s.text(185, 198, "H¹(G, Lˣ) = 1", size=12, weight="700", fill=C_TEXT)
+    s.arrow(342, 141, 358, 141, color=C_ACCENT, sw=2.0, mname="dl")
+    s.arrow(358, 141, 342, 141, color=C_ACCENT, sw=2.0, mname="dl2")
+    s.rect(362, 54, 306, 174, fill=C_THM_BG, stroke=C_THM, sw=1.8, rx=12)
+    s.text(515, 80, "アルティン–シュライアー（加法版）", size=12, weight="700", fill=C_THM)
+    s.text(515, 108, "前提：char(K) = p > 0", size=11, fill=C_MUTED)
+    s.text(515, 138, "xᵖ − x = a   （wp(x) = a）", size=14, weight="700", family=FONT_MATH)
+    s.text(515, 170, "Tr(−1) = 0  →  加法版 H90", size=11, fill=C_THM)
+    s.text(515, 198, "H¹(G, L) = 0", size=12, weight="700", fill=C_TEXT)
+    s.text(350, 240, "第3巻 7.4 節：ヴィット環により標数 p の pᵐ 次巡回拡大も完全に分類", size=10, fill=C_MUTED)
+    write_svg("v2-c04-s06-fig-kummer-as.svg", s)
+
+
+def fig_v2_4_7_solvability_fta() -> None:
+    s = Svg("v2c04s07", 700, 265, "第1巻〜第2巻の集大成：ガロア理論の全体マップ")
+    s.text(350, 24, "第 1 巻〜第 2 巻の集大成：群・環・体からガロア理論の 3 大頂点へ", size=13, weight="700")
+    # Row 1: foundations
+    founds = [
+        (30, "第1巻：群論", "ラグランジュ・シロー\n可解群・A₅ の単純性", C_DEF, C_DEF_BG),
+        (252, "第2巻 1–2 章：環・加群", "PID/UFD・既約性判定\n線形空間・拡大次数", C_EX, C_EX_BG),
+        (474, "第2巻 3 章：体論", "分解体・分離・正規\n有限体・原始元定理", C_THM, C_THM_BG),
+    ]
+    for x, title, sub, col, bg in founds:
+        s.rect(x, 52, 196, 62, fill=bg, stroke=col, sw=1.6, rx=10)
+        s.text(x + 98, 70, title, size=11, weight="700", fill=col)
+        lines = sub.split("\n")
+        s.text(x + 98, 89, lines[0], size=9, fill=C_TEXT)
+        s.text(x + 98, 103, lines[1], size=9, fill=C_MUTED)
+        s.arrow(x + 98, 116, 350, 144, color=col, sw=1.5)
+    # Center: Galois FT
+    s.rect(200, 146, 300, 38, fill=C_ACCENT_BG, stroke=C_ACCENT, sw=2.0, rx=10)
+    s.text(350, 165, "ガロア理論の基本定理（中間体 ⟷ 部分群）", size=12, weight="700", fill=C_ACCENT)
+    # Row 3: 3 summits
+    summits = [
+        (30, "アーベル–ルフィニ", "x⁵ − 4x + 2 の Gal ≅ S₅\n非可解 ⇒ 解の公式なし", C_GAL, C_GAL_BG),
+        (252, "作図不能性", "∛2, cos 20° は次数 3\n2ᵐ にならず作図不能", C_REM, C_REM_BG),
+        (474, "代数学の基本定理", "シロー 2-部分群により\nℂ は代数閉体", C_CAT, C_CAT_BG),
+    ]
+    for x, title, sub, col, bg in summits:
+        s.arrow(350, 186, x + 98, 206, color=col, sw=1.5)
+        s.rect(x, 208, 196, 48, fill=bg, stroke=col, sw=1.7, rx=9)
+        s.text(x + 98, 224, title, size=11, weight="700", fill=col)
+        s.text(x + 98, 242, sub.replace("\n", " ／ "), size=8, fill=C_TEXT)
+    write_svg("v2-c04-s07-fig-solvability-fta.svg", s)
+
+
 def main() -> int:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     builders = [
@@ -1150,6 +1740,31 @@ def main() -> int:
         fig_4_8_abelian,
         fig_4_9_a5_simple,
         fig_4_10_platonic,
+        # Volume 2 (24 diagrams)
+        fig_v2_1_1_ring_ideal,
+        fig_v2_1_2_ring_crt,
+        fig_v2_1_3_dual_deriv,
+        fig_v2_1_4_prime_max,
+        fig_v2_1_5_localization,
+        fig_v2_1_6_ed_pid_ufd,
+        fig_v2_1_7_noether_artin,
+        fig_v2_2_1_module_iso,
+        fig_v2_2_2_free_det,
+        fig_v2_2_3_ses_split,
+        fig_v2_2_4_tensor_adj,
+        fig_v2_2_5_pid_mod,
+        fig_v2_3_1_tower_law,
+        fig_v2_3_2_splitting,
+        fig_v2_3_3_primitive,
+        fig_v2_3_4_normal_ext,
+        fig_v2_3_5_finite_field,
+        fig_v2_4_1_galois_ft,
+        fig_v2_4_2_cubic_quartic,
+        fig_v2_4_3_natural_irrat,
+        fig_v2_4_4_constructible,
+        fig_v2_4_5_h90,
+        fig_v2_4_6_kummer_as,
+        fig_v2_4_7_solvability_fta,
     ]
     for fn in builders:
         fn()

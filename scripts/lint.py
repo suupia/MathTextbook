@@ -49,7 +49,9 @@ KIND_LABELS = {
     "exercise-box": "演習",
     "diagram-box": "図",
 }
-XREF_RE = re.compile(r"(定義|定理|命題|補題|系|例|注意|演習|図)\s*([0-9]+\.[0-9]+\.[0-9]+'?)")
+XREF_RE = re.compile(
+    r"(?:第\s*(?P<vol>[12])\s*巻\s*)?(?P<kind>定義|定理|命題|補題|系|例|注意|演習|図)\s*(?P<num>[0-9]+\.[0-9]+\.[0-9]+'?)"
+)
 
 
 def find_tool(name: str) -> str | None:
@@ -276,30 +278,36 @@ def main() -> int:
         except ET.ParseError as exc:
             errors.append(f"[diagram] XML parse error in {sf.relative_to(ROOT)}: {exc}")
 
-    # 3d. Validate all cross-references (e.g., 定理 2.6.4) resolve to a real numbered block
-    num_registry: set[tuple[str, str]] = set()
+    # 3d. Validate all cross-references (volume-scoped & cross-volume) resolve to a real numbered block
+    num_registry: set[tuple[str, str, str]] = set()
     for f in src_files:
+        rel_parts = f.relative_to(ROOT / "book" / "src").parts
+        vid = rel_parts[0] if rel_parts else "vol1"
         content = f.read_text(encoding="utf-8")
         vars_map = parse_file_string_vars(content)
         for macro, args, _ in extract_typst_calls(content, tuple(KIND_LABELS.keys())):
             num = parse_named_string(args, "num", vars_map)
             bid = parse_named_string(args, "id", vars_map)
             if num and bid:
-                num_registry.add((KIND_LABELS[macro], num))
+                num_registry.add((vid, KIND_LABELS[macro], num))
 
     xref_count = 0
     for f in src_files:
         rel = str(f.relative_to(ROOT)).replace("\\", "/")
+        rel_parts = f.relative_to(ROOT / "book" / "src").parts
+        cur_vid = rel_parts[0] if rel_parts else "vol1"
         lines = f.read_text(encoding="utf-8").splitlines()
         for lineno, ln in enumerate(lines, 1):
             stripped = ln.strip()
             if stripped.startswith("//") or stripped.startswith("title:"):
                 continue
             for m in XREF_RE.finditer(ln):
-                lbl, num = m.group(1), m.group(2)
+                vol_num = m.group("vol")
+                tvid = f"vol{vol_num}" if vol_num else cur_vid
+                lbl, num = m.group("kind"), m.group("num")
                 xref_count += 1
-                if (lbl, num) not in num_registry:
-                    errors.append(f"[xref] Unresolved reference '{lbl} {num}' in {rel}:{lineno}")
+                if (tvid, lbl, num) not in num_registry:
+                    errors.append(f"[xref] Unresolved reference '{m.group(0)}' ({tvid}) in {rel}:{lineno}")
 
     # 4. Validate Lean markers referenced by Typst
     for pid, lean_file, lean_id, line in lean_refs:
