@@ -55,7 +55,7 @@
   num: "4.1.2'",
   title: "正方形の対称群 D₄ の頂点への作用",
 )[
-  二面体群 $D_4 = chevron.l r, s mid(bar) r^4 = s^2 = e, s r s = r^(-1) chevron.r$（位数 $8$）は正方形の 4 頂点 $X = {1, 2, 3, 4}$ に自然に作用する。命題 4.1.2 による準同型 $phi : D_4 -> S_4$ は $r mapsto (1 thin 2 thin 3 thin 4)$, $s mapsto (1 thin 4)(2 thin 3)$ で定まり、単射であるため $D_4$ は $S_4$ の位数 $8$ の部分群として実現される。
+  二面体群 $D_4 = chevron.l r, s mid(bar) r^4 = s^2 = e, s r s = r^(-1) chevron.r$（位数 $8$）は正方形の 4 頂点 $X = {1, 2, 3, 4}$ に自然に作用する。定理 4.1.2 による準同型 $phi : D_4 -> S_4$ は $r mapsto (1 thin 2 thin 3 thin 4)$, $s mapsto (1 thin 4)(2 thin 3)$ で定まり、単射であるため $D_4$ は $S_4$ の位数 $8$ の部分群として実現される。
 ]
 
 == 4.1.2 軌道・安定化群定理

@@ -38,6 +38,18 @@ ALL_BLOCK_KINDS = (
     "exercise-box",
     "diagram-box",
 )
+KIND_LABELS = {
+    "def-box": "定義",
+    "thm-box": "定理",
+    "prop-box": "命題",
+    "lemma-box": "補題",
+    "cor-box": "系",
+    "example-box": "例",
+    "remark-box": "注意",
+    "exercise-box": "演習",
+    "diagram-box": "図",
+}
+XREF_RE = re.compile(r"(定義|定理|命題|補題|系|例|注意|演習|図)\s*([0-9]+\.[0-9]+\.[0-9]+'?)")
 
 
 def find_tool(name: str) -> str | None:
@@ -264,6 +276,31 @@ def main() -> int:
         except ET.ParseError as exc:
             errors.append(f"[diagram] XML parse error in {sf.relative_to(ROOT)}: {exc}")
 
+    # 3d. Validate all cross-references (e.g., 定理 2.6.4) resolve to a real numbered block
+    num_registry: set[tuple[str, str]] = set()
+    for f in src_files:
+        content = f.read_text(encoding="utf-8")
+        vars_map = parse_file_string_vars(content)
+        for macro, args, _ in extract_typst_calls(content, tuple(KIND_LABELS.keys())):
+            num = parse_named_string(args, "num", vars_map)
+            bid = parse_named_string(args, "id", vars_map)
+            if num and bid:
+                num_registry.add((KIND_LABELS[macro], num))
+
+    xref_count = 0
+    for f in src_files:
+        rel = str(f.relative_to(ROOT)).replace("\\", "/")
+        lines = f.read_text(encoding="utf-8").splitlines()
+        for lineno, ln in enumerate(lines, 1):
+            stripped = ln.strip()
+            if stripped.startswith("//") or stripped.startswith("title:"):
+                continue
+            for m in XREF_RE.finditer(ln):
+                lbl, num = m.group(1), m.group(2)
+                xref_count += 1
+                if (lbl, num) not in num_registry:
+                    errors.append(f"[xref] Unresolved reference '{lbl} {num}' in {rel}:{lineno}")
+
     # 4. Validate Lean markers referenced by Typst
     for pid, lean_file, lean_id, line in lean_refs:
         lp = ROOT / lean_file
@@ -326,6 +363,7 @@ def main() -> int:
     print(f"Proved theorems     : {len(proved_blocks)}")
     print(f"4-layer proofs      : {len(proof4_by_id)}")
     print(f"Diagrams checked    : {len(diagram_refs)} (SVG files: {len(svg_files)})")
+    print(f"Cross-refs verified : {xref_count}")
     print(f"Lean files scanned  : {len(lean_files)}")
 
     for w in warnings:

@@ -7,6 +7,7 @@ Zero third-party Python dependencies.
 from __future__ import annotations
 
 import html
+from html.parser import HTMLParser
 import os
 import re
 import shutil
@@ -800,6 +801,220 @@ def group_by_chapter() -> list[tuple[str, list[dict[str, str]]]]:
     return groups
 
 
+# ---------------------------------------------------------------------------
+# Automatic Cross-Reference Registry & Lossless HTML Text-Node Autolinker
+# ---------------------------------------------------------------------------
+
+BLOCK_KIND_LABELS = {
+    "def-box": "定義",
+    "thm-box": "定理",
+    "prop-box": "命題",
+    "lemma-box": "補題",
+    "cor-box": "系",
+    "example-box": "例",
+    "remark-box": "注意",
+    "exercise-box": "演習",
+    "diagram-box": "図",
+}
+
+_XREF_RE = re.compile(
+    r"(?:(?P<kind>定義|定理|命題|補題|系|例|注意|演習|図)\s*(?P<num>[0-9]+\.[0-9]+\.[0-9]+'?))"
+    r"|(?:(?:第\s*)?(?P<sec>[0-9]+\.[0-9]+)\s*節)"
+)
+
+
+def _extract_typst_calls(text: str, macro_names: tuple[str, ...]) -> list[tuple[str, str]]:
+    results: list[tuple[str, str]] = []
+    pat = re.compile(r"#(" + "|".join(re.escape(m) for m in macro_names) + r")\s*\(")
+    for m in pat.finditer(text):
+        macro = m.group(1)
+        i = m.end()
+        depth = 1
+        in_str = False
+        while i < len(text) and depth > 0:
+            ch = text[i]
+            if in_str:
+                if ch == "\\":
+                    i += 2
+                    continue
+                if ch == '"':
+                    in_str = False
+            else:
+                if ch == '"':
+                    in_str = True
+                elif ch == "(":
+                    depth += 1
+                elif ch == ")":
+                    depth -= 1
+            i += 1
+        if depth == 0:
+            results.append((macro, text[m.end() : i - 1]))
+    return results
+
+
+def _get_named_str(args: str, key: str) -> str | None:
+    m = re.search(rf'\b{re.escape(key)}\s*:\s*"([^"]*)"', args)
+    return m.group(1) if m else None
+
+
+def build_reference_registries() -> tuple[dict[tuple[str, str], dict[str, str]], dict[str, dict[str, str]]]:
+    block_reg: dict[tuple[str, str], dict[str, str]] = {}
+    section_reg: dict[str, dict[str, str]] = {}
+    macros = tuple(BLOCK_KIND_LABELS.keys())
+    for s in SECTIONS:
+        section_reg[s["code"]] = {"out": s["out"], "title": s["title"]}
+        src_path = ROOT / s["src"]
+        if not src_path.is_file():
+            continue
+        txt = src_path.read_text(encoding="utf-8")
+        for macro, args in _extract_typst_calls(txt, macros):
+            lbl = BLOCK_KIND_LABELS[macro]
+            num = _get_named_str(args, "num")
+            bid = _get_named_str(args, "id")
+            title = _get_named_str(args, "title") or ""
+            if num and bid:
+                block_reg[(lbl, num)] = {"id": bid, "out": s["out"], "title": title}
+    return block_reg, section_reg
+
+
+class _XrefLinker(HTMLParser):
+    VOID_TAGS = {
+        "area", "base", "br", "col", "embed", "hr", "img", "input",
+        "link", "meta", "param", "source", "track", "wbr",
+    }
+    SKIP_TAGS = {"a", "code", "pre", "math", "script", "style", "h1", "h2", "h3", "summary"}
+    SKIP_CLASSES = {"math-box__header", "proof4__header", "doc-hero", "study-notes__header"}
+
+    def __init__(
+        self,
+        current_out: str,
+        root_prefix: str,
+        block_reg: dict[tuple[str, str], dict[str, str]],
+        section_reg: dict[str, dict[str, str]],
+    ) -> None:
+        super().__init__(convert_charrefs=False)
+        self.current_out = current_out
+        self.root_prefix = root_prefix
+        self.block_reg = block_reg
+        self.section_reg = section_reg
+        self.stack: list[tuple[str, bool, str | None]] = []
+        self.out: list[str] = []
+
+    def _in_skip(self) -> bool:
+        return any(item[1] for item in self.stack)
+
+    def _current_box_id(self) -> str | None:
+        for _, _, bid in reversed(self.stack):
+            if bid:
+                return bid
+        return None
+
+    def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        raw = self.get_starttag_text()
+        self.out.append(raw if raw is not None else f"<{tag}/>")
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        raw = self.get_starttag_text()
+        self.out.append(raw if raw is not None else f"<{tag}>")
+        t = tag.lower()
+        if t in self.VOID_TAGS:
+            return
+        attr_map = {k.lower(): (v or "") for k, v in attrs}
+        cls_tokens = set(attr_map.get("class", "").split())
+        is_skip = (t in self.SKIP_TAGS) or bool(cls_tokens & self.SKIP_CLASSES)
+        box_id = attr_map.get("id") if (t == "section" and "math-box" in cls_tokens and attr_map.get("id")) else None
+        self.stack.append((t, is_skip, box_id))
+
+    def handle_endtag(self, tag: str) -> None:
+        self.out.append(f"</{tag}>")
+        t = tag.lower()
+        for i in range(len(self.stack) - 1, -1, -1):
+            if self.stack[i][0] == t:
+                del self.stack[i:]
+                break
+
+    def handle_entityref(self, name: str) -> None:
+        self.out.append(f"&{name};")
+
+    def handle_charref(self, name: str) -> None:
+        self.out.append(f"&#{name};")
+
+    def handle_comment(self, data: str) -> None:
+        self.out.append(f"<!--{data}-->")
+
+    def handle_decl(self, decl: str) -> None:
+        self.out.append(f"<!{decl}>")
+
+    def handle_data(self, data: str) -> None:
+        if self._in_skip() or not data:
+            self.out.append(data)
+            return
+        cur_box_id = self._current_box_id()
+        pos = 0
+        parts: list[str] = []
+        for m in _XREF_RE.finditer(data):
+            parts.append(data[pos : m.start()])
+            matched = m.group(0)
+            kind = m.group("kind")
+            num = m.group("num")
+            sec = m.group("sec")
+            if kind and num:
+                info = self.block_reg.get((kind, num))
+                if info and info["id"] != cur_box_id:
+                    target_id = info["id"]
+                    if info["out"] == self.current_out:
+                        href = f"#{target_id}"
+                    else:
+                        href = f"{self.root_prefix}{info['out']}#{target_id}"
+                    label = f"{kind} {num}"
+                    tip = f"{label}：{info['title']}" if info["title"] else label
+                    parts.append(
+                        f'<a class="xref" href="{html.escape(href, quote=True)}" '
+                        f'data-xref-target="{html.escape(target_id, quote=True)}" '
+                        f'data-xref-label="{html.escape(label, quote=True)}" '
+                        f'title="{html.escape(tip, quote=True)}">{matched}</a>'
+                    )
+                else:
+                    parts.append(matched)
+            elif sec:
+                sinfo = self.section_reg.get(sec)
+                if sinfo and sinfo["out"] != self.current_out:
+                    href = f"{self.root_prefix}{sinfo['out']}"
+                    label = f"{sec} 節"
+                    tip = f"{sec} {sinfo['title']}"
+                    parts.append(
+                        f'<a class="xref" href="{html.escape(href, quote=True)}" '
+                        f'data-xref-label="{html.escape(label, quote=True)}" '
+                        f'title="{html.escape(tip, quote=True)}">{matched}</a>'
+                    )
+                else:
+                    parts.append(matched)
+            else:
+                parts.append(matched)
+            pos = m.end()
+        if pos == 0:
+            self.out.append(data)
+        else:
+            parts.append(data[pos:])
+            self.out.append("".join(parts))
+
+    def get_html(self) -> str:
+        return "".join(self.out)
+
+
+def autolink_references(
+    body_html: str,
+    current_out: str,
+    root_prefix: str,
+    block_reg: dict[tuple[str, str], dict[str, str]],
+    section_reg: dict[str, dict[str, str]],
+) -> str:
+    linker = _XrefLinker(current_out, root_prefix, block_reg, section_reg)
+    linker.feed(body_html)
+    linker.close()
+    return linker.get_html()
+
+
 def build_sidebar(active_out: str | None, root_prefix: str, toc: list[tuple[str, str]]) -> str:
     home_cls = "nav-link active" if active_out is None else "nav-link"
     nav_sections = [
@@ -914,6 +1129,233 @@ PAGE_SCRIPT = """
       }
     });
   });
+
+  // Cross-reference jump stack & one-tap return bar with proof-layer restoration
+  const STACK_KEY = 'mtb-ref-stack';
+  const RESTORE_KEY = 'mtb-ref-restore';
+  const returnBar = document.getElementById('return-bar');
+  const backBtn = document.getElementById('return-bar-back');
+  const backText = document.getElementById('return-bar-text');
+  const backCount = document.getElementById('return-bar-count');
+  const closeBtn = document.getElementById('return-bar-close');
+
+  const readJSON = (key, fallback) => {
+    try {
+      const raw = sessionStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (_e) {
+      return fallback;
+    }
+  };
+  const writeJSON = (key, val) => {
+    try {
+      sessionStorage.setItem(key, JSON.stringify(val));
+    } catch (_e) {}
+  };
+  const removeKey = (key) => {
+    try {
+      sessionStorage.removeItem(key);
+    } catch (_e) {}
+  };
+
+  const getStack = () => {
+    const arr = readJSON(STACK_KEY, []);
+    return Array.isArray(arr) ? arr : [];
+  };
+
+  const flashElement = (el) => {
+    if (!el) return;
+    el.classList.remove('xref-flash');
+    void el.offsetWidth;
+    el.classList.add('xref-flash');
+  };
+
+  const describeOrigin = (el) => {
+    const proof = el.closest('.proof4');
+    if (proof) {
+      const header = proof.querySelector('.proof4__header span');
+      const base = header ? header.textContent.replace(/^証明：/, '').trim() : '証明';
+      const layer = el.closest('details.proof-layer');
+      if (layer) {
+        const badge = layer.querySelector('.layer-badge');
+        const lbl = badge ? badge.textContent.trim() : '';
+        return lbl ? base + '（' + lbl + '）' : base;
+      }
+      return base;
+    }
+    const box = el.closest('.math-box');
+    if (box) {
+      const kind = box.querySelector('.math-box__kind');
+      const base = kind ? kind.textContent.trim() : '本文';
+      const exerFold = el.closest('details.exer-fold');
+      if (exerFold) {
+        const sum = exerFold.querySelector('summary');
+        const s = sum ? sum.textContent.replace(/を表示$/, '').trim() : '';
+        return s ? base + '（' + s + '）' : base;
+      }
+      return base;
+    }
+    if (el.closest('#study-notes')) return '学習メモ';
+    const h1 = document.querySelector('h1.doc-title');
+    return h1 ? h1.textContent.trim() : '元の場所';
+  };
+
+  const captureSnapshot = (link) => {
+    const anchorEl = link.closest('.proof4[id], .math-box[id], .diagram-fold[id], #study-notes');
+    const anchorId = anchorEl ? anchorEl.id : '';
+    let proofLayerClass = '';
+    const layer = link.closest('details.proof-layer');
+    if (layer) {
+      const found = Array.from(layer.classList).find(c => c.startsWith('proof-layer--lv'));
+      if (found) proofLayerClass = found;
+    }
+    const detailsPath = [];
+    if (anchorEl) {
+      const allDetails = Array.from(anchorEl.querySelectorAll('details'));
+      let cur = link.closest('details');
+      while (cur && anchorEl.contains(cur)) {
+        const idx = allDetails.indexOf(cur);
+        if (idx >= 0) detailsPath.unshift(idx);
+        cur = cur.parentElement ? cur.parentElement.closest('details') : null;
+      }
+    }
+    let refIndex = -1;
+    if (anchorEl) {
+      const links = Array.from(anchorEl.querySelectorAll('a.xref'));
+      refIndex = links.indexOf(link);
+    }
+    return {
+      url: location.pathname + location.search,
+      scrollY: window.scrollY || 0,
+      anchorId,
+      proofLayerClass,
+      detailsPath,
+      refIndex,
+      label: describeOrigin(link),
+    };
+  };
+
+  const restoreSnapshot = (snap) => {
+    if (!snap) return;
+    const anchorEl = snap.anchorId ? document.getElementById(snap.anchorId) : null;
+    if (anchorEl) {
+      if (anchorEl.tagName.toLowerCase() === 'details') anchorEl.open = true;
+      if (Array.isArray(snap.detailsPath)) {
+        const allDetails = Array.from(anchorEl.querySelectorAll('details'));
+        snap.detailsPath.forEach(idx => {
+          if (allDetails[idx]) allDetails[idx].open = true;
+        });
+      }
+      if (snap.proofLayerClass) {
+        const lyr = anchorEl.querySelector('details.' + snap.proofLayerClass);
+        if (lyr) lyr.open = true;
+      }
+    }
+    requestAnimationFrame(() => {
+      let target = null;
+      if (anchorEl && typeof snap.refIndex === 'number' && snap.refIndex >= 0) {
+        const links = anchorEl.querySelectorAll('a.xref');
+        if (links[snap.refIndex]) target = links[snap.refIndex];
+      }
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        flashElement(target);
+      } else if (anchorEl) {
+        anchorEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        flashElement(anchorEl);
+      } else if (typeof snap.scrollY === 'number') {
+        window.scrollTo({ top: snap.scrollY, behavior: 'smooth' });
+      }
+    });
+  };
+
+  const renderReturnBar = () => {
+    if (!returnBar || !backText) return;
+    const stack = getStack();
+    if (stack.length === 0) {
+      returnBar.hidden = true;
+      return;
+    }
+    const top = stack[stack.length - 1];
+    backText.textContent = '戻る：' + (top.label || '元の場所');
+    if (backCount) {
+      if (stack.length >= 2) {
+        backCount.textContent = String(stack.length);
+        backCount.hidden = false;
+      } else {
+        backCount.hidden = true;
+      }
+    }
+    returnBar.hidden = false;
+  };
+
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a.xref');
+    if (!link) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    const snap = captureSnapshot(link);
+    const stack = getStack();
+    stack.push(snap);
+    if (stack.length > 20) stack.shift();
+    writeJSON(STACK_KEY, stack);
+
+    const href = link.getAttribute('href') || '';
+    if (href.startsWith('#')) {
+      const target = document.getElementById(href.slice(1));
+      if (target) {
+        e.preventDefault();
+        if (target.tagName.toLowerCase() === 'details') target.open = true;
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        flashElement(target);
+        renderReturnBar();
+        if (history.replaceState) {
+          history.replaceState(null, '', href);
+        }
+      }
+    }
+  });
+
+  if (backBtn) {
+    backBtn.addEventListener('click', () => {
+      const stack = getStack();
+      if (stack.length === 0) {
+        renderReturnBar();
+        return;
+      }
+      const entry = stack.pop();
+      writeJSON(STACK_KEY, stack);
+      const here = location.pathname + location.search;
+      if (entry.url === here) {
+        restoreSnapshot(entry);
+        renderReturnBar();
+      } else {
+        writeJSON(RESTORE_KEY, entry);
+        location.assign(entry.url);
+      }
+    });
+  }
+
+  if (closeBtn) {
+    closeBtn.addEventListener('click', () => {
+      removeKey(STACK_KEY);
+      removeKey(RESTORE_KEY);
+      renderReturnBar();
+    });
+  }
+
+  // On page load: restore prior proof position if returning, or flash hash target
+  const pendingRestore = readJSON(RESTORE_KEY, null);
+  if (pendingRestore) {
+    removeKey(RESTORE_KEY);
+    restoreSnapshot(pendingRestore);
+  } else if (location.hash && location.hash.length > 1) {
+    const hashTarget = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (hashTarget) {
+      if (hashTarget.tagName.toLowerCase() === 'details') hashTarget.open = true;
+      requestAnimationFrame(() => flashElement(hashTarget));
+    }
+  }
+  renderReturnBar();
 })();
 </script>
 """
@@ -964,6 +1406,14 @@ def wrap_page(
         Built with Typst (Native HTML + MathML) &amp; Lean 4 · <code>suupia/MathTextbook</code>
       </footer>
     </div>
+  </div>
+  <div class="return-bar" id="return-bar" hidden role="region" aria-label="元の場所へ戻る">
+    <button class="return-bar__back" id="return-bar-back" type="button">
+      <span aria-hidden="true">↩</span>
+      <span class="return-bar__text" id="return-bar-text">戻る</span>
+      <span class="return-bar__count" id="return-bar-count" hidden></span>
+    </button>
+    <button class="return-bar__close" id="return-bar-close" type="button" aria-label="帰還バーを閉じる">×</button>
   </div>
   {PAGE_SCRIPT}
 </body>
@@ -1161,6 +1611,8 @@ def main() -> int:
     if diagrams_src.is_dir():
         shutil.copytree(diagrams_src, DIST / "assets" / "diagrams")
 
+    block_reg, section_reg = build_reference_registries()
+
     for idx, s in enumerate(SECTIONS):
         print(f"Building {s['src']} -> dist/{s['out']} ...")
         raw_html = compile_typst_html(typst_bin, s["src"])
@@ -1169,10 +1621,12 @@ def main() -> int:
 
         depth = len(Path(s["out"]).parts) - 1
         root_prefix = "../" * depth
+        body_html = autolink_references(body_html, s["out"], root_prefix, block_reg, section_reg)
 
         notes_path = ROOT / s["notes"]
         if notes_path.is_file():
             notes_rendered = render_markdown(notes_path.read_text(encoding="utf-8"))
+            notes_rendered = autolink_references(notes_rendered, s["out"], root_prefix, block_reg, section_reg)
             toc.append(("study-notes", "学習メモ"))
             body_html += f"""
             <section class="study-notes" id="study-notes">
