@@ -17,6 +17,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
+SITE_NAME = "MathTextbook"
+SITE_URL = os.environ.get("SITE_URL", "https://suupia.github.io/MathTextbook").rstrip("/")
+SITE_THEME_COLOR = "#4f46e5"
 
 SECTIONS = [
     # 第1章 集合論
@@ -1701,6 +1704,9 @@ def wrap_page(
     root_prefix: str,
     toc: list[tuple[str, str]],
     show_proof_controls: bool,
+    description: str = "",
+    og_title: str | None = None,
+    og_type: str = "website",
 ) -> str:
     controls = ""
     if show_proof_controls:
@@ -1711,13 +1717,45 @@ def wrap_page(
         <button class="btn" type="button" data-proof-toggle="lv3">Lv.3 Lean 4</button>
         <button class="btn" type="button" data-proof-toggle="close">閉じる</button>
         """
+    page_title = f"{title} — {SITE_NAME}"
+    meta_og_title = og_title or page_title
+    meta_desc = description.strip() or (
+        "Typst ネイティブ MathML と Lean 4 形式証明を組み合わせた、4 層証明付きの代数学・ガロア理論 Web 教科書です。"
+    )
+    if active_out is None:
+        canonical_url = f"{SITE_URL}/"
+    elif active_out.endswith("/index.html"):
+        canonical_url = f"{SITE_URL}/{active_out[:-len('index.html')]}"
+    else:
+        canonical_url = f"{SITE_URL}/{active_out}"
+    og_image_url = f"{SITE_URL}/assets/icon-512.png"
     sidebar = build_sidebar(active_out, root_prefix, toc)
     return f"""<!DOCTYPE html>
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{html.escape(title)} — MathTextbook</title>
+  <title>{html.escape(page_title)}</title>
+  <meta name="description" content="{html.escape(meta_desc, quote=True)}">
+  <meta name="theme-color" content="{SITE_THEME_COLOR}">
+  <link rel="canonical" href="{html.escape(canonical_url, quote=True)}">
+  <link rel="icon" type="image/svg+xml" href="{root_prefix}assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="512x512" href="{root_prefix}assets/icon-512.png">
+  <link rel="apple-touch-icon" sizes="512x512" href="{root_prefix}assets/icon-512.png">
+  <meta property="og:type" content="{html.escape(og_type, quote=True)}">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="{SITE_NAME}">
+  <meta property="og:title" content="{html.escape(meta_og_title, quote=True)}">
+  <meta property="og:description" content="{html.escape(meta_desc, quote=True)}">
+  <meta property="og:url" content="{html.escape(canonical_url, quote=True)}">
+  <meta property="og:image" content="{html.escape(og_image_url, quote=True)}">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta property="og:image:alt" content="MathTextbook — 代数学・ガロア理論 × Lean 4">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="{html.escape(meta_og_title, quote=True)}">
+  <meta name="twitter:description" content="{html.escape(meta_desc, quote=True)}">
+  <meta name="twitter:image" content="{html.escape(og_image_url, quote=True)}">
   <link rel="stylesheet" href="{root_prefix}assets/style.css">
 </head>
 <body data-root-prefix="{root_prefix}">
@@ -1855,6 +1893,9 @@ def build_chapter_pages() -> None:
             root_prefix=root_prefix,
             toc=[],
             show_proof_controls=False,
+            description=summary,
+            og_title=f"{vname} {chap}",
+            og_type="website",
         )
         out_path.parent.mkdir(parents=True, exist_ok=True)
         out_path.write_text(page, encoding="utf-8")
@@ -1937,6 +1978,9 @@ def build_index() -> None:
         root_prefix="",
         toc=[],
         show_proof_controls=False,
+        description=f"Typst ネイティブ MathML と Lean 4 形式証明（全 {total_proofs} 証明）を備えた、全 {len(vols)} 巻・{total_secs} 節の代数学・ガロア理論 Web 教科書。",
+        og_title="MathTextbook — 代数学・ガロア理論 × Lean 4",
+        og_type="website",
     )
     (DIST / "index.html").write_text(page, encoding="utf-8")
 
@@ -1950,7 +1994,10 @@ def main() -> int:
     if DIST.exists():
         shutil.rmtree(DIST)
     (DIST / "assets").mkdir(parents=True, exist_ok=True)
-    shutil.copy2(ROOT / "book" / "assets" / "style.css", DIST / "assets" / "style.css")
+    for asset_name in ("style.css", "favicon.svg", "icon-512.png"):
+        asset_path = ROOT / "book" / "assets" / asset_name
+        if asset_path.is_file():
+            shutil.copy2(asset_path, DIST / "assets" / asset_name)
     diagrams_src = ROOT / "book" / "assets" / "diagrams"
     if diagrams_src.is_dir():
         shutil.copytree(diagrams_src, DIST / "assets" / "diagrams")
@@ -2019,6 +2066,9 @@ def main() -> int:
             root_prefix=root_prefix,
             toc=toc,
             show_proof_controls=True,
+            description=s["description"],
+            og_title=f"{s['code']} {s['title']} — {s['vol']} {s['chapter']}",
+            og_type="article",
         )
         out_path.write_text(page, encoding="utf-8")
 
