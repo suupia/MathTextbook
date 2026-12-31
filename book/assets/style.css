@@ -203,14 +203,51 @@ body {
   gap: 1rem;
 }
 
+.sidebar-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--border);
+}
+
 .brand {
   text-decoration: none;
   color: var(--text);
   display: flex;
   flex-direction: column;
   gap: 0.15rem;
-  padding-bottom: 0.85rem;
-  border-bottom: 1px solid var(--border);
+  min-width: 0;
+  flex: 1;
+}
+
+.sidebar-close {
+  display: none;
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  line-height: 1;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 6px;
+  cursor: pointer;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.sidebar-close:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.sidebar-backdrop {
+  display: none;
 }
 
 .brand-title {
@@ -426,6 +463,24 @@ details.nav-vol > summary.nav-vol__title:hover {
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
   flex-wrap: wrap;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.btn-menu {
+  display: none;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .breadcrumbs {
@@ -1367,7 +1422,39 @@ a.xref:hover {
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
   .sidebar {
-    display: none;
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    height: 100vh;
+    height: 100dvh;
+    max-width: 82vw;
+    z-index: 50;
+    transform: translateX(-105%);
+    transition: transform 0.22s ease;
+    box-shadow: var(--shadow-md);
+  }
+  .sidebar.open {
+    transform: translateX(0);
+  }
+  .sidebar-close {
+    display: inline-flex;
+  }
+  .sidebar-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 45;
+    background: rgba(15, 23, 42, 0.48);
+    backdrop-filter: blur(2px);
+  }
+  .sidebar-backdrop.open {
+    display: block;
+  }
+  .btn-menu {
+    display: inline-flex;
+  }
+  body.sidebar-open {
+    overflow: hidden;
   }
   .content {
     padding: 1.5rem 1.1rem 3rem;

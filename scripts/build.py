@@ -1382,10 +1382,13 @@ def build_sidebar(active_out: str | None, root_prefix: str, toc: list[tuple[str,
         """
     return f"""
     <aside class="sidebar" id="sidebar">
-      <a class="brand" href="{root_prefix}index.html">
-        <span class="brand-title">MathTextbook</span>
-        <span class="brand-sub">代数学・ガロア理論 × Lean 4</span>
-      </a>
+      <div class="sidebar-header">
+        <a class="brand" href="{root_prefix}index.html">
+          <span class="brand-title">MathTextbook</span>
+          <span class="brand-sub">代数学・ガロア理論 × Lean 4</span>
+        </a>
+        <button class="sidebar-close" id="btn-sidebar-close" type="button" aria-label="メニューを閉じる">×</button>
+      </div>
       {"".join(nav_sections)}
       {toc_html}
     </aside>
@@ -1401,6 +1404,30 @@ PAGE_SCRIPT = """
     root.setAttribute('data-theme', saved);
   } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
     root.setAttribute('data-theme', 'dark');
+  }
+  const menuBtn = document.getElementById('btn-menu');
+  const sidebar = document.getElementById('sidebar');
+  const backdrop = document.getElementById('sidebar-backdrop');
+  const sidebarCloseBtn = document.getElementById('btn-sidebar-close');
+  if (menuBtn && sidebar) {
+    const setMenuOpen = (open) => {
+      sidebar.classList.toggle('open', open);
+      if (backdrop) backdrop.classList.toggle('open', open);
+      document.body.classList.toggle('sidebar-open', open);
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    menuBtn.addEventListener('click', () => setMenuOpen(!sidebar.classList.contains('open')));
+    if (backdrop) backdrop.addEventListener('click', () => setMenuOpen(false));
+    if (sidebarCloseBtn) sidebarCloseBtn.addEventListener('click', () => setMenuOpen(false));
+    sidebar.addEventListener('click', (e) => {
+      if (e.target.closest('a')) setMenuOpen(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && sidebar.classList.contains('open')) setMenuOpen(false);
+    });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 900 && sidebar.classList.contains('open')) setMenuOpen(false);
+    });
   }
   const themeBtn = document.getElementById('btn-theme');
   if (themeBtn) {
@@ -1761,9 +1788,19 @@ def wrap_page(
 <body data-root-prefix="{root_prefix}">
   <div class="layout">
     {sidebar}
+    <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
     <div class="main-wrap">
       <header class="topbar">
-        <div class="breadcrumbs">{breadcrumbs_html}</div>
+        <div class="topbar-left">
+          <button class="btn btn-menu" id="btn-menu" type="button" aria-label="メニューを開く" aria-controls="sidebar" aria-expanded="false">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+          <div class="breadcrumbs">{breadcrumbs_html}</div>
+        </div>
         <div class="toolbar">
           {controls}
           <button class="btn" id="btn-theme" type="button">🌙 ダーク</button>
