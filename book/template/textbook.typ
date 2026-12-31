@@ -3,6 +3,14 @@
 // All 11 semantic blocks + automatic Lean 4 snippet extraction via #read()
 // =========================================================================
 
+// Workaround: Typst v0.15 HTML/MathML export drops `math.overline`.
+// Emit a MathML `<mover accent="true">` overline in HTML while keeping native `std.math.overline` for PDF.
+#let overline(body) = context if target() == "html" {
+  math.accent(body, "\u{203E}")
+} else {
+  std.math.overline(body)
+}
+
 #let extract-lean-snippet(lean-file, lean-id) = {
   let raw-text = read("/" + lean-file).replace("\r\n", "\n")
   let begin-marker = "-- @begin:" + lean-id

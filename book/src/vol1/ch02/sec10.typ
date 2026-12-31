@@ -18,7 +18,7 @@
   num: "2.10.1",
   title: "剰余群の普遍性と第 1 準同型定理",
 )[
-  1. *剰余群の普遍性*：$N ⊴ G$ および群準同型 $phi : G -> H$ が $N subset.eq ker(phi)$ を満たすとき、$psi compose pi = phi$ を満たす群準同型 $psi : G \/ N -> H$ が*ただ 1 つ*存在する。
+  1. *剰余群の普遍性*：$N ⊴ G$、自然な射影 $pi : G -> G \/ N$（$pi(g) = g N$）、および群準同型 $phi : G -> H$ が $N subset.eq ker(phi)$ を満たすとき、$psi compose pi = phi$ を満たす群準同型 $psi : G \/ N -> H$ が*ただ 1 つ*存在する。
   2. *第 1 準同型定理*：任意の群準同型 $phi : G -> H$ に対して、$ker(phi) ⊴ G$ であり、誘導される写像
     $
       overline(phi) : G \/ ker(phi) -> op("Im")(phi), quad overline(phi)(x ker(phi)) = phi(x)

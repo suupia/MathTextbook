@@ -106,7 +106,7 @@
   num: "1.2.5",
   title: "商集合の普遍性",
 )[
-  集合 $X$ 上の同値関係 $~$ と写像 $f : X -> Y$ に対して、次は同値である。
+  集合 $X$ 上の同値関係 $~$、自然な射影 $pi : X -> X \/ ~$（$pi(x) = [x]$、定義 1.2.1）、および写像 $f : X -> Y$ に対して、次は同値である。
   1. $f$ は $~$ に関して well-defined である（$forall x, y in X, x ~ y ==> f(x) = f(y)$）。
   2. $overline(f) compose pi = f$ を満たす写像 $overline(f) : X \/ ~ -> Y$ が*ただ 1 つ*存在する。
 
@@ -158,7 +158,7 @@
 )[
   任意の写像 $f : X -> Y$ に対し、$X$ 上の同値関係を $x_1 ~_f x_2 :<==> f(x_1) = f(x_2)$ と定めると、誘導写像
   $ overline(f) : X \/ ~_f -> op("Im")(f), quad overline(f)([x]) = f(x) $
-  は well-defined な*全単射*であり、$iota : op("Im")(f) arrow.hook Y$ を包含写像とするとき $f = iota compose overline(f) compose pi$ が成り立つ。
+  は well-defined な*全単射*であり、$pi : X -> X \/ ~_f$ を自然な射影（$pi(x) = [x]$）、$iota : op("Im")(f) arrow.hook Y$ を包含写像とするとき $f = iota compose overline(f) compose pi$ が成り立つ。
 ]
 
 #proof4(
